@@ -137,7 +137,7 @@ def ingest(source: str, repository: str, dest: Path) -> tuple[dict[str, str], li
         for name, content in files.items():
             out = dest / name
             out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(content, encoding="utf-8")
+            out.write_bytes(content.encode("utf-8"))
         return files, warnings, "fixture-v1"
     owner, repo = parse_github_url(repository)
     try:

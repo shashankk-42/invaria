@@ -10,6 +10,28 @@ from invaria.reasoning import validate_reasoning
 ROOT = Path(__file__).resolve().parents[1]
 
 
+@pytest.mark.parametrize("newline", ["\n", "\r\n"])
+def test_fixture_snapshot_preserves_newlines_and_worker_evidence(tmp_path, monkeypatch, newline):
+    from invaria import ingestion
+    from invaria.worker import isolated_analysis
+
+    fixture_root = tmp_path / "fixture sources"
+    fixture = fixture_root / "bola-vulnerable"
+    fixture.mkdir(parents=True)
+    for source in (ROOT / "fixtures/bola-vulnerable").iterdir():
+        content = source.read_text(encoding="utf-8").replace("\n", newline)
+        (fixture / source.name).write_bytes(content.encode("utf-8"))
+    monkeypatch.setattr(ingestion, "FIXTURES", fixture_root)
+    snapshot = tmp_path / "scan snapshot"
+    files, _, _ = ingestion.ingest("fixture", "bola-vulnerable", snapshot)
+
+    for name in files:
+        assert (snapshot / name).read_bytes() == (fixture / name).read_bytes()
+    result = isolated_analysis(snapshot)
+    assert len(result["findings"]) == 1
+    assert verify(result["findings"][0], files)
+
+
 @pytest.mark.parametrize("family", ["bola", "injection", "secrets"])
 def test_vulnerable_fixed_pairs(family):
     vulnerable = analyze(inventory(ROOT / "fixtures" / f"{family}-vulnerable")[0])

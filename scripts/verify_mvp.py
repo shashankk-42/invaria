@@ -48,7 +48,7 @@ def main():
         caps = {}
         for base in ("http://127.0.0.1:8001", "http://127.0.0.1:3001"):
             # No content-length: exercise actual streamed byte counting.
-            oversized = client.post(base + "/api/scans", content=(b"x" * 1024 * 1024 for _ in range(27)),
+            oversized = client.post(base + "/api/scans", content=(b"x" * 64 * 1024 for _ in range(2)),
                                     headers={"Content-Type": "application/json"})
             assert oversized.status_code == 413, (base, oversized.status_code, oversized.text)
             caps[base] = oversized.status_code
