@@ -122,6 +122,10 @@ export class InvariaStack extends Stack {
     });
     deployRole.addToPolicy(new iam.PolicyStatement({ actions: ["sts:AssumeRole"], resources: [`arn:aws:iam::${this.account}:role/cdk-*`] }));
     deployRole.addToPolicy(new iam.PolicyStatement({ actions: ["ecr:GetAuthorizationToken", "cloudformation:DescribeStacks", "ssm:GetParameter"], resources: ["*"] }));
+    deployRole.addToPolicy(new iam.PolicyStatement({
+      actions: ["ecs:ListClusters", "ecs:ListServices", "ecs:DescribeServices"],
+      resources: ["*"],
+    }));
     deployRole.addToPolicy(new iam.PolicyStatement({ actions: ["ecr:*"], resources: [apiRepository.repositoryArn, webRepository.repositoryArn] }));
     new CfnOutput(this, "GithubDeployRoleArn", { value: deployRole.roleArn });
     if (imageTag === "bootstrap") return;
