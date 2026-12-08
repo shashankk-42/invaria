@@ -156,8 +156,10 @@ export class InvariaStack extends Stack {
       securityGroups: [apiGroup],
       vpcSubnets: { subnetType: ec2.SubnetType.PRIVATE_WITH_EGRESS },
       cloudMapOptions: { name: "api", cloudMapNamespace: cluster.addDefaultCloudMapNamespace({ name: "invaria.local" }) },
-      minHealthyPercent: 100,
-      maxHealthyPercent: 200,
+      // The API holds an exclusive database runner lock, so replacements must
+      // stop the old task before starting the new one.
+      minHealthyPercent: 0,
+      maxHealthyPercent: 100,
       circuitBreaker: { rollback: true },
     });
     api.node.addDependency(database);
