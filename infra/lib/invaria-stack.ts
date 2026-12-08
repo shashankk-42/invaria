@@ -156,8 +156,8 @@ export class InvariaStack extends Stack {
       securityGroups: [apiGroup],
       vpcSubnets: { subnetType: ec2.SubnetType.PRIVATE_WITH_EGRESS },
       cloudMapOptions: { name: "api", cloudMapNamespace: cluster.addDefaultCloudMapNamespace({ name: "invaria.local" }) },
-      minHealthyPercent: 0,
-      maxHealthyPercent: 100,
+      minHealthyPercent: 100,
+      maxHealthyPercent: 200,
       circuitBreaker: { rollback: true },
     });
     api.node.addDependency(database);
@@ -176,8 +176,8 @@ export class InvariaStack extends Stack {
       listenerPort: 80,
       securityGroups: [webGroup],
       taskSubnets: { subnetType: ec2.SubnetType.PRIVATE_WITH_EGRESS },
-      minHealthyPercent: 0,
-      maxHealthyPercent: 100,
+      minHealthyPercent: 100,
+      maxHealthyPercent: 200,
       circuitBreaker: { rollback: true },
     });
     web.loadBalancer.addSecurityGroup(loadBalancerGroup);
