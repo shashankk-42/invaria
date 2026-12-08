@@ -61,7 +61,7 @@ export function SiteFooter() {
           <Link href="/workspace">Workspace</Link>
         </nav>
       </div>
-      <div className="footer-bottom"><span>© 2026 Invaria</span><span>Local developer preview</span></div>
+      <div className="footer-bottom"><span>© 2026 Invaria</span></div>
     </footer>
   );
 }

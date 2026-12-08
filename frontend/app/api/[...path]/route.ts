@@ -10,6 +10,10 @@ function errorResponse(detail: string, status: number) {
 
 async function proxy(request: Request, context: { params: Promise<{ path: string[] }> }) {
   const { path } = await context.params;
+  const origin = request.headers.get('origin');
+  if (origin && (!URL.canParse(origin) || new URL(origin).host !== request.headers.get('host'))) {
+    return errorResponse('Origin is not allowed.', 403);
+  }
   if (path.some(part => part === '..' || part === '.' || /[\\/]/.test(part))) {
     return errorResponse('Invalid API path.', 400);
   }
@@ -59,10 +63,12 @@ async function proxy(request: Request, context: { params: Promise<{ path: string
     cancel() { return reader.cancel(); },
   }) : undefined;
   const headers = new Headers();
-  for (const name of ['content-type', 'authorization', 'origin']) {
+  for (const name of ['content-type']) {
     const value = request.headers.get(name);
     if (value) headers.set(name, value);
   }
+  const serviceToken = process.env.INVARIA_API_TOKEN;
+  if (serviceToken) headers.set('authorization', `Bearer ${serviceToken}`);
   // Fixed origin and encoded path prevent the proxy becoming an arbitrary URL fetcher.
   const base = process.env.INVARIA_API_URL || 'http://127.0.0.1:8000';
   const target = `${base}/api/${path.map(encodeURIComponent).join('/')}${new URL(request.url).search}`;

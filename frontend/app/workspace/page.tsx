@@ -188,6 +188,8 @@ type Scan = {
     status: 'queued' | 'generating' | 'ready' | 'unavailable';
     summary?: string;
     impacts?: BusinessImpact[];
+    covered_count?: number;
+    total_count?: number;
     model?: string;
     sources?: string[];
     message?: string;
@@ -344,7 +346,7 @@ function BusinessImpactOverview({ scan }: { scan: Scan }) {
       {overview?.status === 'ready' ? (
         <>
           <p>{overview.summary}</p>
-          <small>Each finding below includes a plain-language potential business consequence. This context does not prove an issue or change its severity.</small>
+          <small>Gemma explained {overview.covered_count ?? overview.impacts?.length ?? 0} of {overview.total_count ?? scan.findings?.length ?? 0} findings. Review the remaining source evidence. This context does not prove an issue or change its severity.</small>
         </>
       ) : busy ? (
         <output className="business-impact-loading"><LoaderCircle size={16} className="spin" aria-hidden="true" /> Translating potential risks into plain-language business context…</output>

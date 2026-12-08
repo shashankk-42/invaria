@@ -5,7 +5,7 @@ import logging
 from time import monotonic
 from typing import Annotated
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError
 from sqlalchemy import select
 
 from .config import settings
@@ -163,14 +163,17 @@ def generate_business_impact(id):
             scan = db.get(Scan, id)
             documents = db.scalars(select(ScanDocument).where(ScanDocument.scan_id == id)).all()
             context = scrub(business_impact_context(scan, documents))
+            total_findings = len(scan.payload.get("findings", []))
         impacts = []
         deadline = monotonic() + settings.model_job_timeout
-        findings = context["findings"]
+        all_findings = context["findings"]
+        # Keep a demo briefing bounded even for repositories with many findings.
+        # The complete findings and evidence remain available in the scan.
+        findings = all_findings[:12]
         # A large structured response is unreliable on a compact local model.
         # Keep each request small, validate its IDs, then assemble the scan-wide
         # overview below. This does not change the detector's findings.
-        for start in range(0, len(findings), 4):
-            batch = findings[start : start + 4]
+        def explain_batch(batch):
             batch_context = {
                 "repository": context["repository"],
                 "product_overview": context["product_overview"],
@@ -207,7 +210,23 @@ def generate_business_impact(id):
             returned_ids = {item.finding_id for item in batch_overview.impacts}
             if returned_ids != expected_ids or len(batch_overview.impacts) != len(expected_ids):
                 raise ValueError("Model did not return one business impact for every finding in a batch.")
-            impacts.extend(batch_overview.impacts)
+            return batch_overview.impacts
+
+        for start in range(0, len(findings), 4):
+            batch = findings[start : start + 4]
+            try:
+                impacts.extend(explain_batch(batch))
+            except (ValidationError, ValueError):
+                # Compact models can miss a field or ID in a four-item response.
+                # One-item requests recover useful advice without inventing data.
+                for finding in batch:
+                    try:
+                        impacts.extend(explain_batch([finding]))
+                    except (ValidationError, ValueError) as exc:
+                        logger.warning("Business impact item failed for scan %s: %s", id, type(exc).__name__)
+
+        if not impacts:
+            raise ValueError("Model did not return any valid business impacts.")
 
         summary_response = ollama_json(
             "POST", "/api/chat", timeout=deadline - monotonic(),
@@ -220,23 +239,31 @@ def generate_business_impact(id):
                     {"role": "system", "content": (
                         "Write a concise, plain-language overview of the potential business impact described in the supplied advisory items. "
                         "The items are possible static-analysis findings, not confirmed incidents. Do not change severity, claim exploitation, "
-                        "or invent business facts. Return JSON matching the schema."
+                        "or invent business facts. If only a subset was explained, say so. Return JSON matching the schema."
                     )},
                     {"role": "user", "content": json.dumps({
                         "product_overview": context["product_overview"],
+                        "covered_findings": len(impacts),
+                        "total_findings": total_findings,
                         "advisory_items": [item.model_dump() for item in impacts],
                     })},
                 ],
                 "options": {"temperature": 0, "num_predict": 280, "num_ctx": 8192},
             },
         )
+        try:
+            summary = BusinessImpactSummary.model_validate_json(summary_response["message"]["content"]).summary
+        except ValidationError:
+            summary = "Potential consequences were generated for selected findings. Review the source evidence and remaining findings before making a decision."
         impact_overview = BusinessImpactOverview(
-            summary=BusinessImpactSummary.model_validate_json(summary_response["message"]["content"]).summary,
+            summary=summary,
             impacts=impacts,
         )
         update_scan(id, business_impact_overview={
             "status": "ready",
             **impact_overview.model_dump(),
+            "covered_count": len(impacts),
+            "total_count": total_findings,
             "model": settings.reasoning_model,
             "sources": [doc["name"] for doc in context["documents"]],
         })
