@@ -21,7 +21,7 @@ jobs:
     env:
       AWS_REGION: ap-southeast-2
       AWS_ACCOUNT: '523614425700'
-      INVARIA_IMAGE_TAG: ${{ github.sha }}
+      INVARIA_IMAGE_TAG: ${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
       INVARIA_SSH_KEY_NAME: invaria-edi-demo
       INVARIA_OPERATOR_IPV4: ${{ vars.INVARIA_OPERATOR_IPV4 }}
     steps:
