@@ -1,0 +1,108 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - link "Skip to content" [ref=e3] [cursor=pointer]:
+      - /url: "#main-content"
+    - navigation "Main navigation" [ref=e4]:
+      - link "Invaria home" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - text: invaria
+      - generic [ref=e7]:
+        - link "Overview" [ref=e8] [cursor=pointer]:
+          - /url: /
+        - link "Product" [ref=e9] [cursor=pointer]:
+          - /url: /product
+        - link "INVARIANT" [ref=e10] [cursor=pointer]:
+          - /url: /invariant
+        - link "Customers" [ref=e11] [cursor=pointer]:
+          - /url: /customers
+        - link "Pricing" [ref=e12] [cursor=pointer]:
+          - /url: /pricing
+      - link "Open workspace" [ref=e13] [cursor=pointer]:
+        - /url: /workspace
+  - generic [ref=e17]:
+    - generic [ref=e18]:
+      - navigation "Workspace navigation" [ref=e19]:
+        - button "New analysis" [ref=e20] [cursor=pointer]
+        - link "History" [ref=e22] [cursor=pointer]:
+          - /url: "#history"
+        - link "Results" [ref=e23] [cursor=pointer]:
+          - /url: "#results"
+      - generic [ref=e24]: Connecting to engine
+    - main [ref=e26]:
+      - generic [ref=e27]:
+        - generic [ref=e28]:
+          - generic [ref=e29]: INVARIA / APPLICATION SECURITY
+          - heading "Know what your code is telling you." [level=1] [ref=e30]
+          - paragraph [ref=e31]: Scan repositories, trace the evidence, and focus your review on the risks that matter.
+        - generic [ref=e42]:
+          - text: STATIC ANALYSIS
+          - strong [ref=e43]: Evidence first
+      - region "Start analysis" [ref=e44]:
+        - generic [ref=e45]:
+          - generic [ref=e46]: NEW ANALYSIS
+          - generic [ref=e51]: Source is read, never executed
+        - generic [ref=e55]:
+          - generic [ref=e56]:
+            - combobox "Scan source" [ref=e57] [cursor=pointer]:
+              - generic [ref=e58]: Public GitHub
+              - img [aria-hidden]: ▼
+            - textbox [aria-hidden] [ref=e59]: github
+            - textbox "GitHub repository URL" [ref=e60]: https://github.com/shashankk-42/taskforge-decentralized-compute-marketplace
+            - button "Add docs" [ref=e61] [cursor=pointer]
+            - button "Run analysis" [disabled]
+          - generic [ref=e62]:
+            - paragraph [ref=e63]: "Optional business context. Documents are untrusted hints: they never become source evidence or prove a security finding. Redacted text is retained for local AI summaries; you can delete it from Coverage & audit."
+            - group [ref=e64]:
+              - generic "Business-rule templates" [ref=e65] [cursor=pointer]
+          - generic [ref=e66]:
+            - generic [ref=e67]:
+              - checkbox "Include Gemma evidence review Model unavailable" [disabled] [ref=e68]
+              - checkbox [disabled] [aria-hidden] [ref=e69]
+              - text: Include Gemma evidence review
+              - generic [ref=e73]: Model unavailable
+            - generic [ref=e74]: JS / TS / Python · Express · Public repositories
+      - generic [ref=e75]:
+        - complementary [ref=e76]:
+          - generic [ref=e77]:
+            - text: ANALYSIS HISTORY
+            - generic [ref=e78]: "0"
+          - paragraph [ref=e79]: Loading scans…
+          - button "New analysis" [ref=e80] [cursor=pointer]
+          - generic [ref=e82]:
+            - heading "Engine status" [level=3] [ref=e83]
+            - paragraph [ref=e86]:
+              - generic [ref=e87]: AST parser
+              - strong [ref=e88]: Tree-sitter
+            - paragraph [ref=e89]:
+              - generic [ref=e90]: Reasoning
+              - strong [ref=e91]: Not connected
+            - paragraph [ref=e92]:
+              - generic [ref=e93]: Embeddings
+              - strong [ref=e94]: Not connected
+            - generic [ref=e95]: A clean scan reflects supported checks, not a security guarantee.
+        - region "Analysis results" [ref=e96]:
+          - generic [ref=e97]:
+            - generic [ref=e104]: FROM CODE TO CONTEXT
+            - heading "Your first investigation starts here." [level=2] [ref=e105]
+            - paragraph [ref=e106]: Run TaskForge above, or choose a vulnerable fixture to see a complete evidence trail.
+            - generic [ref=e107]:
+              - generic [ref=e108]: Source
+              - generic [ref=e116]: Security graph
+              - generic [ref=e124]: Findings
+  - contentinfo [ref=e128]:
+    - generic [ref=e129]:
+      - link "invaria" [ref=e130] [cursor=pointer]:
+        - /url: /
+      - navigation "Footer navigation" [ref=e132]:
+        - link "Product" [ref=e133] [cursor=pointer]:
+          - /url: /product
+        - link "INVARIANT" [ref=e134] [cursor=pointer]:
+          - /url: /invariant
+        - link "Customers" [ref=e135] [cursor=pointer]:
+          - /url: /customers
+        - link "Pricing" [ref=e136] [cursor=pointer]:
+          - /url: /pricing
+        - link "Workspace" [ref=e137] [cursor=pointer]:
+          - /url: /workspace
+    - generic [ref=e138]: © 2026 Invaria
+  - alert [ref=e140]

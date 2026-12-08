@@ -26,7 +26,7 @@ invaria = "invaria.cli:main"
 where = ["backend"]
 
 [tool.setuptools.package-data]
-invaria = ["knowledge/*.json", "rules/*.yml", "evaluation.json"]
+invaria = ["knowledge/*.json", "rules/*.yml", "evaluation.json", "network/*.json", "network/DECODER_LICENSE", "network/TWOFISH_LICENSE", "network/vendor/twofish/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

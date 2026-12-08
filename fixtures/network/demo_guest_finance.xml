@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PACKETTRACER5>
+  <VERSION>8.2.2-demo</VERSION>
+  <NETWORK>
+    <DEVICES>
+      <DEVICE>
+        <SAVE_REF_ID>save-ref-id:invaria-demo-edge-rtr</SAVE_REF_ID>
+        <ENGINE>
+          <TYPE model="ISR4331">Router</TYPE>
+          <NAME>EDGE-RTR</NAME>
+          <RUNNING_CONFIG>
+            <LINE>hostname EDGE-RTR</LINE>
+            <LINE>no ip domain-lookup</LINE>
+            <LINE>interface GigabitEthernet0/0</LINE>
+            <LINE> no shutdown</LINE>
+            <LINE>interface GigabitEthernet0/0.10</LINE>
+            <LINE> encapsulation dot1Q 10</LINE>
+            <LINE> ip address 10.10.0.1 255.255.255.0</LINE>
+            <LINE>interface GigabitEthernet0/0.20</LINE>
+            <LINE> encapsulation dot1Q 20</LINE>
+            <LINE> ip address 10.20.0.1 255.255.255.0</LINE>
+            <LINE>interface GigabitEthernet0/0.30</LINE>
+            <LINE> encapsulation dot1Q 30</LINE>
+            <LINE> ip address 10.30.0.1 255.255.255.0</LINE>
+            <LINE> ip access-group GUEST-ISOLATION in</LINE>
+            <LINE>interface GigabitEthernet0/0.99</LINE>
+            <LINE> encapsulation dot1Q 99</LINE>
+            <LINE> ip address 10.99.0.1 255.255.255.0</LINE>
+            <LINE>ip access-list extended GUEST-ISOLATION</LINE>
+            <LINE> deny ip 10.30.0.0 0.0.0.255 10.20.0.0 0.0.0.255</LINE>
+            <LINE> deny ip 10.30.0.0 0.0.0.255 10.10.0.0 0.0.0.255</LINE>
+            <LINE> deny ip 10.30.0.0 0.0.0.255 10.99.0.0 0.0.0.255</LINE>
+            <LINE> permit udp 10.30.0.0 0.0.0.255 any eq domain</LINE>
+            <LINE> permit tcp 10.30.0.0 0.0.0.255 any eq 443</LINE>
+            <LINE> deny ip 10.30.0.0 0.0.0.255 any log</LINE>
+            <LINE>ip route 0.0.0.0 0.0.0.0 203.0.113.1</LINE>
+            <LINE>username netadmin password 0 Demo-Only-Do-Not-Use-9482</LINE>
+            <LINE>snmp-server community DemoReadWriteCommunity RW 10.99.0.0 0.0.0.255</LINE>
+            <LINE>line vty 0 4</LINE>
+            <LINE> transport input ssh telnet</LINE>
+            <LINE> login local</LINE>
+          </RUNNING_CONFIG>
+          <STARTUP_CONFIG>
+            <LINE>hostname EDGE-RTR</LINE>
+            <LINE>username breakglass secret 5 $1$DemoHashOnly$NotARealCredential</LINE>
+          </STARTUP_CONFIG>
+        </ENGINE>
+        <WORKSPACE><X>250</X><Y>250</Y></WORKSPACE>
+      </DEVICE>
+      <DEVICE>
+        <SAVE_REF_ID>save-ref-id:invaria-demo-core-sw</SAVE_REF_ID>
+        <ENGINE>
+          <TYPE model="2960-24TT">Switch</TYPE>
+          <NAME>CORE-SW</NAME>
+          <RUNNING_CONFIG>
+            <LINE>hostname CORE-SW</LINE>
+            <LINE>vlan 10</LINE>
+            <LINE> name CORPORATE-PAYROLL</LINE>
+            <LINE>vlan 20</LINE>
+            <LINE> name FINANCE</LINE>
+            <LINE>vlan 30</LINE>
+            <LINE> name GUEST</LINE>
+            <LINE>vlan 99</LINE>
+            <LINE> name IT-MANAGEMENT</LINE>
+            <LINE>interface GigabitEthernet0/1</LINE>
+            <LINE> description 802.1Q uplink to EDGE-RTR</LINE>
+            <LINE> switchport mode trunk</LINE>
+            <LINE>interface FastEthernet0/1</LINE>
+            <LINE> description Guest portal server</LINE>
+            <LINE> switchport mode access</LINE>
+            <LINE> switchport access vlan 30</LINE>
+            <LINE>interface FastEthernet0/2</LINE>
+            <LINE> description Finance ledger database</LINE>
+            <LINE> switchport mode access</LINE>
+            <LINE> switchport access vlan 20</LINE>
+            <LINE>interface FastEthernet0/3</LINE>
+            <LINE> description Payroll and ERP server</LINE>
+            <LINE> switchport mode access</LINE>
+            <LINE> switchport access vlan 10</LINE>
+            <LINE>interface FastEthernet0/4</LINE>
+            <LINE> description Guest user test laptop</LINE>
+            <LINE> switchport mode access</LINE>
+            <LINE> switchport access vlan 30</LINE>
+            <LINE>interface FastEthernet0/5</LINE>
+            <LINE> description IT administrator workstation</LINE>
+            <LINE> switchport mode access</LINE>
+            <LINE> switchport access vlan 99</LINE>
+          </RUNNING_CONFIG>
+        </ENGINE>
+        <WORKSPACE><X>500</X><Y>250</Y></WORKSPACE>
+      </DEVICE>
+      <DEVICE>
+        <SAVE_REF_ID>save-ref-id:invaria-demo-guest-portal</SAVE_REF_ID>
+        <ENGINE><TYPE model="Server-PT">Server-PT</TYPE><NAME>SRV-GUEST-PORTAL</NAME></ENGINE>
+        <IP>10.30.0.10</IP><SUBNET>255.255.255.0</SUBNET><GATEWAY>10.30.0.1</GATEWAY>
+        <WORKSPACE><X>750</X><Y>150</Y></WORKSPACE>
+      </DEVICE>
+      <DEVICE>
+        <SAVE_REF_ID>save-ref-id:invaria-demo-finance</SAVE_REF_ID>
+        <ENGINE><TYPE model="Server-PT">Server-PT</TYPE><NAME>SRV-FINANCE-LEDGER</NAME></ENGINE>
+        <IP>10.20.0.20</IP><SUBNET>255.255.255.0</SUBNET><GATEWAY>10.20.0.1</GATEWAY>
+        <WORKSPACE><X>750</X><Y>270</Y></WORKSPACE>
+      </DEVICE>
+      <DEVICE>
+        <SAVE_REF_ID>save-ref-id:invaria-demo-payroll</SAVE_REF_ID>
+        <ENGINE><TYPE model="Server-PT">Server-PT</TYPE><NAME>SRV-PAYROLL-ERP</NAME></ENGINE>
+        <IP>10.10.0.20</IP><SUBNET>255.255.255.0</SUBNET><GATEWAY>10.10.0.1</GATEWAY>
+        <WORKSPACE><X>750</X><Y>390</Y></WORKSPACE>
+      </DEVICE>
+      <DEVICE>
+        <SAVE_REF_ID>save-ref-id:invaria-demo-guest-laptop</SAVE_REF_ID>
+        <ENGINE><TYPE model="Laptop-PT">Laptop-PT</TYPE><NAME>GUEST-TEST-LAPTOP</NAME></ENGINE>
+        <IP>10.30.0.101</IP><SUBNET>255.255.255.0</SUBNET><GATEWAY>10.30.0.1</GATEWAY>
+        <WORKSPACE><X>750</X><Y>510</Y></WORKSPACE>
+      </DEVICE>
+      <DEVICE>
+        <SAVE_REF_ID>save-ref-id:invaria-demo-it-admin</SAVE_REF_ID>
+        <ENGINE><TYPE model="PC-PT">PC-PT</TYPE><NAME>IT-ADMIN-WS</NAME></ENGINE>
+        <IP>10.99.0.50</IP><SUBNET>255.255.255.0</SUBNET><GATEWAY>10.99.0.1</GATEWAY>
+        <WORKSPACE><X>500</X><Y>510</Y></WORKSPACE>
+      </DEVICE>
+    </DEVICES>
+    <LINKS>
+      <LINK><TYPE>eCopper</TYPE><CABLE><FROM>save-ref-id:invaria-demo-edge-rtr</FROM><PORT>GigabitEthernet0/0</PORT><TO>save-ref-id:invaria-demo-core-sw</TO><PORT>GigabitEthernet0/1</PORT></CABLE></LINK>
+      <LINK><TYPE>eCopper</TYPE><CABLE><FROM>save-ref-id:invaria-demo-core-sw</FROM><PORT>FastEthernet0/1</PORT><TO>save-ref-id:invaria-demo-guest-portal</TO><PORT>FastEthernet0</PORT></CABLE></LINK>
+      <LINK><TYPE>eCopper</TYPE><CABLE><FROM>save-ref-id:invaria-demo-core-sw</FROM><PORT>FastEthernet0/2</PORT><TO>save-ref-id:invaria-demo-finance</TO><PORT>FastEthernet0</PORT></CABLE></LINK>
+      <LINK><TYPE>eCopper</TYPE><CABLE><FROM>save-ref-id:invaria-demo-core-sw</FROM><PORT>FastEthernet0/3</PORT><TO>save-ref-id:invaria-demo-payroll</TO><PORT>FastEthernet0</PORT></CABLE></LINK>
+      <LINK><TYPE>eCopper</TYPE><CABLE><FROM>save-ref-id:invaria-demo-core-sw</FROM><PORT>FastEthernet0/4</PORT><TO>save-ref-id:invaria-demo-guest-laptop</TO><PORT>FastEthernet0</PORT></CABLE></LINK>
+      <LINK><TYPE>eCopper</TYPE><CABLE><FROM>save-ref-id:invaria-demo-core-sw</FROM><PORT>FastEthernet0/5</PORT><TO>save-ref-id:invaria-demo-it-admin</TO><PORT>FastEthernet0</PORT></CABLE></LINK>
+    </LINKS>
+    <DESCRIPTION translate="true">Invaria demo: guest services isolated from finance and payroll data.</DESCRIPTION>
+  </NETWORK>
+</PACKETTRACER5>

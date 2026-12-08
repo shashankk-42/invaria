@@ -1,0 +1,84 @@
+- generic [active] [ref=f3e1]:
+  - banner [ref=f3e2]:
+    - link "Skip to content" [ref=f3e3] [cursor=pointer]:
+      - /url: "#main-content"
+    - navigation "Main navigation" [ref=f3e4]:
+      - link "Invaria home" [ref=f3e5] [cursor=pointer]:
+        - /url: /
+        - text: invaria
+      - button "Open menu" [ref=f3e6] [cursor=pointer]
+  - generic [ref=f3e8]:
+    - navigation "Workspace navigation" [ref=f3e10]:
+      - button "New analysis" [ref=f3e11] [cursor=pointer]
+      - link "History" [ref=f3e13] [cursor=pointer]:
+        - /url: "#history"
+      - link "Results" [ref=f3e14] [cursor=pointer]:
+        - /url: "#results"
+    - main [ref=f3e15]:
+      - generic [ref=f3e17]:
+        - generic [ref=f3e18]: INVARIA / APPLICATION SECURITY
+        - heading "Know what your code is telling you." [level=1] [ref=f3e19]
+        - paragraph [ref=f3e20]: Scan repositories, trace the evidence, and focus your review on the risks that matter.
+      - region "Start analysis" [ref=f3e21]:
+        - generic [ref=f3e22]:
+          - generic [ref=f3e23]: NEW ANALYSIS
+          - generic [ref=f3e28]: Source is read, never executed
+        - generic [ref=f3e32]:
+          - generic [ref=f3e33]:
+            - combobox "Scan source" [ref=f3e34] [cursor=pointer]:
+              - generic [ref=f3e35]: Public GitHub
+              - img [aria-hidden]: ▼
+            - textbox [aria-hidden] [ref=f3e36]: github
+            - textbox "GitHub repository URL" [ref=f3e37]: https://github.com/shashankk-42/taskforge-decentralized-compute-marketplace
+            - button "Add docs" [ref=f3e38] [cursor=pointer]
+            - button "Run analysis" [disabled]
+          - paragraph [ref=f3e40]: "Optional business context. Documents are untrusted hints: they never become source evidence or prove a security finding. Redacted text is retained for local AI summaries; you can delete it from Coverage & audit."
+          - generic [ref=f3e41]:
+            - generic [ref=f3e42]:
+              - checkbox "Include Gemma evidence review Model unavailable" [disabled] [ref=f3e43]
+              - checkbox [disabled] [aria-hidden] [ref=f3e44]
+              - text: Include Gemma evidence review
+              - generic [ref=f3e48]: Model unavailable
+            - generic [ref=f3e49]:
+              - text: JS / TS / Python
+              - generic [ref=f3e50]: ·
+              - text: Express
+              - generic [ref=f3e51]: ·
+              - text: Public repositories
+      - generic [ref=f3e52]:
+        - complementary [ref=f3e53]:
+          - generic [ref=f3e54]:
+            - text: ANALYSIS HISTORY
+            - generic [ref=f3e55]: "0"
+          - paragraph [ref=f3e56]: Loading scans…
+          - button "New analysis" [ref=f3e57] [cursor=pointer]
+        - region "Analysis results" [ref=f3e59]:
+          - generic [ref=f3e60]:
+            - generic [ref=f3e67]: FROM CODE TO CONTEXT
+            - heading "Your first investigation starts here." [level=2] [ref=f3e68]
+            - paragraph [ref=f3e69]: Run TaskForge above, or choose a vulnerable fixture to see a complete evidence trail.
+            - generic [ref=f3e70]:
+              - generic [ref=f3e71]: Source
+              - generic [ref=f3e79]: Security graph
+              - generic [ref=f3e87]: Findings
+  - contentinfo [ref=f3e91]:
+    - generic [ref=f3e92]:
+      - link "invaria" [ref=f3e93] [cursor=pointer]:
+        - /url: /
+      - paragraph [ref=f3e94]: Protect the business logicthat makes your product work.
+      - navigation "Footer navigation" [ref=f3e95]:
+        - link "Product" [ref=f3e96] [cursor=pointer]:
+          - /url: /product
+        - link "INVARIANT" [ref=f3e97] [cursor=pointer]:
+          - /url: /invariant
+        - link "Customers" [ref=f3e98] [cursor=pointer]:
+          - /url: /customers
+        - link "Pricing" [ref=f3e99] [cursor=pointer]:
+          - /url: /pricing
+        - link "Workspace" [ref=f3e100] [cursor=pointer]:
+          - /url: /workspace
+    - generic [ref=f3e101]:
+      - generic [ref=f3e102]: © 2026 Invaria
+      - generic [ref=f3e103]: Built for evidence. Designed for people.
+      - generic [ref=f3e104]: Local-first · Developer preview
+  - alert [ref=f3e105]

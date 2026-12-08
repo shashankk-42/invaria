@@ -2,6 +2,7 @@
 import { EvidenceCinema, type EvidenceTrace } from '@/components/studio/evidence-cinema';
 import { InvariantTemplates } from '@/components/studio/invariant-templates';
 import { InvestigationStudio } from '@/components/studio/investigation-studio';
+import { NetworkTopologyMap } from '@/components/network-topology-map';
 import { useEffect, useState, useCallback, useMemo, useRef, type CSSProperties } from 'react';
 import {
   Shield,
@@ -147,6 +148,14 @@ type UploadedDocument = {
   excerpt: string;
   error?: string;
 };
+type NetworkRuleCoverage = { rule_id: string; status: string; evaluated_units?: number; units?: number; reason?: string; scope?: string };
+type ScanCoverage = {
+  routes?: number; resolved_routes?: number; functions?: number; parsed_files?: number; source_files?: number;
+  devices?: number; parsed_devices?: number; unsupported_devices?: number; configs_available?: number;
+  configs_complete?: number; links?: number; resolved_links?: number; unresolved_links?: number;
+  startup_configs_available?: number;
+  rules_evaluated?: NetworkRuleCoverage[]; rules_skipped?: NetworkRuleCoverage[]; command_families_supported?: string[];
+};
 type Scan = {
   id: string;
   repository: string;
@@ -157,7 +166,11 @@ type Scan = {
   commit?: string;
   duration_seconds?: number;
   summary?: Record<string, number>;
-  coverage?: Record<string, number>;
+  coverage?: ScanCoverage;
+  analysis_domain?: string;
+  artifact?: { name: string; sha256: string; size_bytes: number; packet_tracer_version: string; decoder: string; decoder_commit: string };
+  network?: { devices: { id: string; name: string; type: string; model: string; supported: boolean; config_available: boolean; config_complete: boolean; config: string[]; startup_config_available: boolean; startup_config: string[]; address?: string | null; subnet?: string | null; gateway?: string | null; position?: { x: number; y: number }; management?: Record<string, boolean>; interfaces: { id: string; name: string; address: string | null; subnet: string | null; vlan: number | null; shutdown: boolean }[] }[];
+    links: { id: string; kind: string; endpoints: string[]; resolved: boolean; endpoint_ports?: [string | null, string | null] }[]; vlans: unknown[]; subnets: unknown[] };
   findings?: Finding[];
   review_history?: { id: string; finding_id: string; created_at: string; actor: string; revision: number; before: ReviewFields; after: ReviewFields }[];
   rule_coverage?: { rule_id: string; status: string; evaluated_units: number; scope: string; reason: string }[];
@@ -800,6 +813,7 @@ function ExecutiveSummary({
 }
 
 function name(s: Scan) {
+  if (s.source === 'packet_tracer') return `Packet Tracer · ${s.repository}`;
   if (s.source === 'fixture') return fixtures[s.repository] || s.repository;
   const repository = s.repository.replace('https://github.com/', '');
   return repository === 'shashankk-42/taskforge-decentralized-compute-marketplace'
@@ -880,7 +894,9 @@ export default function Home() {
     [repository, setRepository] = useState(target),
     [fixture, setFixture] = useState('bola-vulnerable');
   const [documents, setDocuments] = useState<File[]>([]);
+  const [topologyFile, setTopologyFile] = useState<File | null>(null);
   const documentInput = useRef<HTMLInputElement>(null);
+  const topologyInput = useRef<HTMLInputElement>(null);
   const sheetBodyRef = useRef<HTMLDivElement>(null);
   const [composerOpen, setComposerOpen] = useState(false);
   const [workspaceSection, setWorkspaceSection] = useState<'history' | 'results'>('results');
@@ -895,6 +911,7 @@ export default function Home() {
     [lens, setLens] = useState<'business' | 'technical'>('business'),
     [tab, setTab] = useState('summary'),
     [executiveArea, setExecutiveArea] = useState(''),
+    [focusedNetworkDeviceId, setFocusedNetworkDeviceId] = useState(''),
     [graphRoute, setGraphRoute] = useState(''),
     [graphNodeId, setGraphNodeId] = useState('');
   const refresh = useCallback(async () => {
@@ -955,6 +972,16 @@ export default function Home() {
     const frame = requestAnimationFrame(() => sheetBodyRef.current?.scrollTo({ top: 0 }));
     return () => cancelAnimationFrame(frame);
   }, [finding?.id]);
+  useEffect(() => {
+    if (!focusedNetworkDeviceId || tab !== 'model' || scan?.analysis_domain !== 'network') return;
+    const frame = requestAnimationFrame(() => {
+      const device = document.getElementById(`network-device-${focusedNetworkDeviceId}`);
+      if (!device) return;
+      device.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      device.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [focusedNetworkDeviceId, tab, scan?.id, scan?.analysis_domain]);
   const filtered = (scan?.findings || []).filter(
     (f) =>
       (category === 'all' || f.category === category) &&
@@ -1113,11 +1140,16 @@ export default function Home() {
     setNotice('');
     try {
       const payload = new FormData();
-      payload.set('source', source);
-      payload.set('repository', source === 'github' ? repository.trim() : fixture);
       payload.set('use_model', String(useModel));
+      if (source === 'packet_tracer') {
+        if (!topologyFile) throw new Error('Choose one Packet Tracer .pkt file to analyze.');
+        payload.set('topology', topologyFile);
+      } else {
+        payload.set('source', source);
+        payload.set('repository', source === 'github' ? repository.trim() : fixture);
+      }
       documents.forEach((document) => payload.append('documents', document));
-      const r = await api<{ id: string }>('/scans', {
+      const r = await api<{ id: string }>(source === 'packet_tracer' ? '/network-scans' : '/scans', {
         method: 'POST',
         body: payload,
       });
@@ -1125,6 +1157,7 @@ export default function Home() {
       setSelected(r.id);
       changeLens('technical', 'findings');
       setDocuments([]);
+      setTopologyFile(null);
       await refresh();
     } catch (e) {
       setError((e as Error).message);
@@ -1295,9 +1328,18 @@ export default function Home() {
                 value={source}
                 onChange={setSource}
                 label="Scan source"
-                options={{ github: 'Public GitHub', fixture: 'Test fixture' }}
+                options={{ github: 'Public GitHub', fixture: 'Test fixture', packet_tracer: 'Packet Tracer' }}
               />
-              {source === 'github' ? (
+              {source === 'packet_tracer' ? (
+                <>
+                  <input ref={topologyInput} className="document-input" type="file" accept=".pkt,application/octet-stream" aria-label="Packet Tracer saved network file" onChange={(event) => {
+                    const file = event.target.files?.[0] || null;
+                    if (file && file.size > 10_000_000) { setError('Packet Tracer files must be 10 MB or smaller.'); setTopologyFile(null); }
+                    else { setError(''); setTopologyFile(file); }
+                  }} />
+                  <Button type="button" variant="outline" onClick={() => topologyInput.current?.click()}><Network size={15} />{topologyFile ? topologyFile.name : 'Choose .pkt file'}</Button>
+                </>
+              ) : source === 'github' ? (
                 <Input
                   required
                   className="repo-input"
@@ -1331,7 +1373,7 @@ export default function Home() {
                 onClick={() => documentInput.current?.click()}
               >
                 <FileCode2 size={15} />
-                Add docs
+                {source === 'packet_tracer' ? 'Add requirements' : 'Add docs'}
                 {documents.length ? <span>{documents.length}</span> : null}
               </Button>
               <Button
@@ -1354,6 +1396,7 @@ export default function Home() {
                 never become source evidence or prove a security finding. Redacted text is retained for local AI summaries; you can delete it from Coverage & audit.
               </p>
               {source === 'github' && <InvariantTemplates />}
+              {source === 'packet_tracer' && <p>One saved .pkt network up to 10 MB. Requirements are untrusted context and never become network evidence.</p>}
               {documents.length > 0 && (
                 <ul aria-label="Documents selected for upload">
                   {documents.map((document) => (
@@ -1387,13 +1430,13 @@ export default function Home() {
                   disabled={!models?.reasoning_ready}
                 />
                 <Sparkles size={14} />
-                Include Gemma evidence review{' '}
+                {source === 'packet_tracer' ? 'Include Gemma network evidence review' : 'Include Gemma evidence review'}{' '}
                 <span>
                   {models?.reasoning_ready ? 'Ready' : 'Model unavailable'}
                 </span>
               </label>
               <small>
-                  JS / TS / Python <b>·</b> Express <b>·</b> Public repositories
+                  {source === 'packet_tracer' ? 'Packet Tracer .pkt · 10 MB maximum' : 'JS / TS / Python · Express · Public repositories'}
               </small>
             </div>
           </form>
@@ -1423,13 +1466,13 @@ export default function Home() {
                     }}
                   >
                     <div>
-                      {s.source === 'fixture' ? (
+                      {s.source === 'packet_tracer' ? <Network size={15} /> : s.source === 'fixture' ? (
                         <FlaskConical size={15} />
                       ) : (
                         <GitFork size={15} />
                       )}
                       <span>
-                        {s.source === 'fixture'
+                        {s.source === 'packet_tracer' ? s.repository : s.source === 'fixture'
                           ? s.repository
                           : s.repository.split('/').at(-1)}
                       </span>
@@ -1526,11 +1569,11 @@ export default function Home() {
                   <div className="result-repository">
                     <span
                       className="repo-icon"
-                      aria-label={scan.source === 'github' ? 'GitHub repository' : 'Test fixture'}
+                      aria-label={scan.source === 'github' ? 'GitHub repository' : scan.source === 'packet_tracer' ? 'Packet Tracer network' : 'Test fixture'}
                     >
                       {scan.source === 'github' ? (
                         <GitHubMark />
-                      ) : (
+                      ) : scan.source === 'packet_tracer' ? <Network size={27} /> : (
                         <FlaskConical size={27} />
                       )}
                     </span>
@@ -1543,6 +1586,7 @@ export default function Home() {
                       <h2>{name(scan)}</h2>
                       <div className="result-meta">
                         <Status value={scan.status} />
+                        {scan.source === 'packet_tracer' && scan.artifact?.sha256 && <span><Fingerprint size={12} />{scan.artifact.sha256.slice(0, 12)}</span>}
                         {scan.commit && (
                           <span>
                             <GitBranch size={12} />
@@ -1621,10 +1665,13 @@ export default function Home() {
                       variant="outline"
                       onClick={() => {
                         setSource(scan.source);
-                        if (scan.source === 'fixture')
+                        if (scan.source === 'packet_tracer') {
+                          setTopologyFile(null);
+                          setNotice('Select the .pkt file again above, then retry the analysis.');
+                        } else if (scan.source === 'fixture')
                           setFixture(scan.repository);
                         else setRepository(scan.repository);
-                        setNotice(
+                        if (scan.source !== 'packet_tracer') setNotice(
                           'Source loaded above. Reattach documents if you want them included, then run analysis.',
                         );
                       }}
@@ -1637,7 +1684,7 @@ export default function Home() {
                   <>
                     {lens === 'technical' && <div className="metrics">
                       <div>
-                        <span>Findings to review</span>
+                        <span>{scan.analysis_domain === 'network' ? 'Findings to review' : 'Findings to review'}</span>
                         <strong>
                           {scan.summary?.total || 0}
                           <small>potential risks</small>
@@ -1661,23 +1708,23 @@ export default function Home() {
                         </strong>
                       </div>
                       <div>
-                        <span>Endpoints mapped</span>
+                        <span>{scan.analysis_domain === 'network' ? 'Devices inventoried' : 'Endpoints mapped'}</span>
                         <strong>
-                          {scan.coverage?.routes || 0}
-                          <small>Express routes</small>
+                          {scan.analysis_domain === 'network' ? (scan.coverage?.devices || 0) : (scan.coverage?.routes || 0)}
+                          <small>{scan.analysis_domain === 'network' ? 'Packet Tracer devices' : 'Express routes'}</small>
                         </strong>
                       </div>
                       <div>
-                        <span>Source files parsed</span>
+                        <span>{scan.analysis_domain === 'network' ? 'Device configs extracted' : 'Source files parsed'}</span>
                         <strong>
-                          {scan.coverage?.parsed_files || 0}
+                          {scan.analysis_domain === 'network' ? (scan.coverage?.configs_available || 0) : (scan.coverage?.parsed_files || 0)}
                           <small>
-                            of {scan.coverage?.source_files || 0} inventoried
+                            {scan.analysis_domain === 'network' ? ' running configs' : `of ${scan.coverage?.source_files || 0} inventoried`}
                           </small>
                         </strong>
                       </div>
                     </div>}
-                    <div className="dashboard-lens" aria-label="Choose dashboard lens">
+                    {scan.analysis_domain !== 'network' && <div className="dashboard-lens" aria-label="Choose dashboard lens">
                       <div>
                         <span>View this scan through</span>
                         <strong>{lens === 'business' ? 'Business risk' : 'Technical evidence'}</strong>
@@ -1686,7 +1733,7 @@ export default function Home() {
                         <button type="button" aria-pressed={lens === 'business'} onClick={() => changeLens('business')}>Business risk</button>
                         <button type="button" aria-pressed={lens === 'technical'} onClick={() => changeLens('technical')}>Technical evidence</button>
                       </div>
-                    </div>
+                    </div>}
                     <Tabs
                       value={tab}
                       onValueChange={(v) => setTab(String(v))}
@@ -1694,7 +1741,13 @@ export default function Home() {
                     >
                       <div className="tabbar">
                         <TabsList variant="line">
-                          {lens === 'business' ? <>
+                          {scan.analysis_domain === 'network' ? <>
+                            <TabsTrigger value="summary"><Activity size={14} /> Overview</TabsTrigger>
+                            <TabsTrigger value="graph"><Network size={14} /> Topology</TabsTrigger>
+                            <TabsTrigger value="model"><FileCode2 size={14} /> Devices</TabsTrigger>
+                            <TabsTrigger value="findings"><Shield size={14} /> Findings <span className="count">{scan.summary?.total || 0}</span></TabsTrigger>
+                            <TabsTrigger value="coverage"><SlidersHorizontal size={14} /> Coverage & audit</TabsTrigger>
+                          </> : lens === 'business' ? <>
                             <TabsTrigger value="studio"><Search size={14} /> Investigation Studio</TabsTrigger>
                             <TabsTrigger value="summary"><Activity size={14} /> Decision briefing</TabsTrigger>
                             <TabsTrigger value="model"><Network size={14} /> Product map</TabsTrigger>
@@ -1711,11 +1764,23 @@ export default function Home() {
                           Source references checked
                         </span>
                       </div>
-                      <TabsContent value="studio">
+                      {scan.analysis_domain !== 'network' && <TabsContent value="studio">
                         <InvestigationStudio key={scan.id} scan={scan} scans={scans} />
-                      </TabsContent>
+                      </TabsContent>}
                       <TabsContent value="model">
-                        {lens === 'business' ? (
+                        {scan.analysis_domain === 'network' ? (
+                          <section className="documentation-audit">
+                            <h3>Device inventory <span className="count">{scan.network?.devices.length || 0}</span></h3>
+                            {scan.network?.devices.map((device) => <article key={device.id} id={`network-device-${device.id}`} tabIndex={-1} className={`network-device ${focusedNetworkDeviceId === device.id ? 'network-device-focused' : ''}`}>
+                              <div><strong>{device.name}</strong><span>{device.type}{device.model ? ` · ${device.model}` : ''}</span><span>{device.config_available ? 'Configuration extracted' : 'Configuration unavailable'}</span><span>{device.supported ? 'Supported command families' : 'Unsupported device semantics'}</span></div>
+                              {(device.address || device.subnet || device.gateway) && <p>Address {device.address || 'unknown'} · Subnet {device.subnet || 'unknown'} · Gateway {device.gateway || 'unknown'}</p>}
+                              {device.management && <p>Telnet explicitly allowed: {device.management.telnet_explicitly_allowed ? 'yes' : 'not observed'} · SSHv2 configured: {device.management.ssh_configured ? 'yes' : 'not observed'}</p>}
+                              {device.interfaces.length > 0 && <div className="documentation-list">{device.interfaces.map((port) => <div key={port.id}><strong>{port.name}</strong><span>{port.address ? `${port.address} · ${port.subnet}` : 'No IP address parsed'}</span><span>{port.vlan ? `VLAN ${port.vlan}` : 'No access VLAN parsed'}</span><span>{port.shutdown ? 'Administratively shut down' : 'No shutdown command observed'}</span></div>)}</div>}
+                              {device.config.length ? <pre>{device.config.join('\n')}</pre> : <p>No running configuration was present in the saved artifact.</p>}
+                              {device.startup_config_available && <details><summary>Startup configuration · redacted</summary><pre>{device.startup_config.join('\n')}</pre></details>}
+                            </article>)}
+                          </section>
+                        ) : lens === 'business' ? (
                           <ProductModel
                             scan={scan}
                             entries={executiveEntries}
@@ -1733,7 +1798,11 @@ export default function Home() {
                         )}
                       </TabsContent>
                       <TabsContent value="summary">
-                        <ExecutiveSummary
+                        {scan.analysis_domain === 'network' ? <section className="audit-grid network-overview">
+                          <article><Activity size={20} /><h3>Saved network overview</h3><p>{scan.artifact?.name}</p><p>Packet Tracer version: {scan.artifact?.packet_tracer_version || 'unknown'}</p><p>Artifact SHA-256: <code>{scan.artifact?.sha256}</code></p></article>
+                          <article><Network size={20} /><h3>Inventory</h3><p>{scan.coverage?.devices || 0} devices · {scan.coverage?.links || 0} physical links</p><p>{scan.coverage?.configs_available || 0} configurations extracted</p><p>{scan.summary?.total || 0} explicit configuration findings</p></article>
+                          <article><ShieldCheck size={20} /><h3>Interpretation</h3><p>This report examines the saved simulation model, not live device state.</p><p>A cable does not prove forwarding or reachability. Review coverage gaps before drawing conclusions.</p></article>
+                        </section> : <ExecutiveSummary
                           scan={scan}
                           entries={executiveEntries}
                           areas={executiveAreas}
@@ -1744,11 +1813,11 @@ export default function Home() {
                             setExecutiveArea('');
                             changeLens('technical', 'findings');
                           }}
-                        />
+                        />}
                       </TabsContent>
                       <TabsContent value="findings">
-                        <ProductOverview key={scan.id} scan={scan} />
-                        <BusinessImpactOverview key={`${scan.id}-business-impact`} scan={scan} />
+                        {scan.analysis_domain !== 'network' && <><ProductOverview key={scan.id} scan={scan} />
+                        <BusinessImpactOverview key={`${scan.id}-business-impact`} scan={scan} /></>}
                         <div className="findings-toolbar">
                           <div className="findings-toolbar-heading">
                             <span>Potential findings</span>
@@ -1774,6 +1843,7 @@ export default function Home() {
                                 all: 'All categories',
                                 authorization: 'Authorization',
                                 business_logic: 'Business flows',
+                                configuration: 'Configuration',
                                 injection: 'Injection',
                                 secrets: 'Secrets',
                               }}
@@ -1866,6 +1936,14 @@ export default function Home() {
                         </div>
                       </TabsContent>
                       <TabsContent value="graph">
+                        {scan.analysis_domain === 'network' ? <NetworkTopologyMap
+                          devices={scan.network?.devices || []}
+                          links={scan.network?.links || []}
+                          onSelectDevice={(deviceId) => {
+                            setFocusedNetworkDeviceId(deviceId);
+                            changeLens('technical', 'model');
+                          }}
+                        /> : <>
                         <div className="graph-toolbar">
                           <div>
                             <h3>Relationship investigation</h3>
@@ -1953,8 +2031,31 @@ export default function Home() {
                             </div>
                           ))}
                         </div>
+                        </>}
                       </TabsContent>
                       <TabsContent value="coverage">
+                        {scan.analysis_domain === 'network' ? <>
+                          <div className="audit-grid">
+                            <article><Activity size={20} /><h3>Extraction coverage</h3>
+                              <p>{scan.coverage?.parsed_devices || 0} / {scan.coverage?.devices || 0} devices parsed · {scan.coverage?.unsupported_devices || 0} unsupported</p>
+                              <p>{scan.coverage?.configs_available || 0} running configurations available · {scan.coverage?.configs_complete || 0} completely extracted · {scan.coverage?.startup_configs_available || 0} startup configurations available</p>
+                              <p>{scan.coverage?.resolved_links || 0} / {scan.coverage?.links || 0} physical links resolved · {scan.coverage?.unresolved_links || 0} unresolved</p>
+                            </article>
+                            <article><ShieldCheck size={20} /><h3>Decoder provenance</h3>
+                              <p>Decoder: {scan.artifact?.decoder} · {scan.artifact?.decoder_commit?.slice(0, 12)}</p>
+                              <p>Packet Tracer version: {scan.artifact?.packet_tracer_version || 'unknown'}</p>
+                              <p>Version compatibility remains subject to authentic Packet Tracer sample validation.</p>
+                            </article>
+                          </div>
+                          <section className="documentation-audit"><h3>Rule coverage</h3>
+                            {(scan.coverage?.rules_evaluated || []).map((rule) => <p key={rule.rule_id}><strong>{rule.rule_id}: evaluated</strong> · {rule.evaluated_units} devices with a complete running configuration.</p>)}
+                            {(scan.coverage?.rules_skipped || []).map((rule) => <p key={rule.rule_id}><strong>{rule.rule_id}: skipped</strong> · {rule.units} devices; {rule.reason}.</p>)}
+                            <h3>Supported command families</h3><p>{(scan.coverage?.command_families_supported || []).join(', ') || 'None'}</p>
+                            <h3>Known limits</h3>{scan.limitations?.map((item) => <p key={item}>{item}</p>)}
+                          </section>
+                          {!!scan.warnings?.length && <div className="coverage-warnings"><h3><CircleAlert size={17} /> Scan notes</h3>{scan.warnings.map((warning, index) => <p key={index}>{warning}</p>)}</div>}
+                          <div className="audit-timeline"><h3>Pipeline audit</h3>{scan.events?.map((event) => <div key={event.stage}><Check size={14} /><strong>{event.stage}</strong><span>{event.message}</span><code>{event.elapsed_seconds}s</code></div>)}</div>
+                        </> : <>
                         <div className="audit-grid">
                           <div>
                             <Activity size={20} />
@@ -2098,6 +2199,7 @@ export default function Home() {
                             </div>
                           ))}
                         </div>
+                        </>}
                       </TabsContent>
                     </Tabs>
                   </>

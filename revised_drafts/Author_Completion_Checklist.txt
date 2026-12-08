@@ -1,0 +1,10 @@
+Before final submission
+
+1. Confirm the exact cold-start behavior, four or five detector fusion, missing-score handling, weights, and category rules against the code.
+2. Supply the canonical schema, feature units, collection interval, provider coverage, and currency handling.
+3. Supply actual dataset counts, class balance, collection dates, generation seeds, exact labeling rule, and the split really used. The 60/20/20 split in the paper is proposed only.
+4. Record model settings, preprocessing, dependency versions, hardware, and supporting test logs.
+5. Run the baseline, recent-method, ablation, and external-validation experiments. Replace pending result cells with measured values and update the responses.
+6. Record annotation procedure, disagreements, and measured failure cases.
+7. Verify author details, conference template, and page limit. Confirm the deadline because the acceptance email contains {Date}.
+8. Recheck page layout before submission.

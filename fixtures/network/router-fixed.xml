@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PACKETTRACER5_ACTIVITY><VERSION>9.0.0.0810</VERSION><PACKETTRACER5><NETWORK><DEVICES>
+  <DEVICE><ENGINE><TYPE model="ISR4321">Router</TYPE><NAME>R1</NAME><RUNNING_CONFIG>
+    <LINE>hostname R1</LINE><LINE>line vty 0 4</LINE><LINE> transport input ssh</LINE>
+    <LINE>username admin secret 5 HashCanary-should-not-be-reported</LINE>
+    <LINE>enable password 7 EncryptedCanary-should-not-be-reported</LINE>
+    <LINE>snmp-server community ReadOnlyCanary RO 10</LINE>
+  </RUNNING_CONFIG></ENGINE></DEVICE>
+</DEVICES></NETWORK></PACKETTRACER5></PACKETTRACER5_ACTIVITY>

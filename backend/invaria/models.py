@@ -11,6 +11,11 @@ class Evidence(BaseModel):
     end_line: int = Field(ge=1)
     snippet: str
     kind: str
+    artifact_sha256: str | None = None
+    device_id: str | None = None
+    config_type: str | None = None
+    xml_locator: str | None = None
+    normalized_text_sha256: str | None = None
 
 
 class Finding(BaseModel):

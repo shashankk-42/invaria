@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "families": [
+    "bola",
+    "business",
+    "injection",
+    "secrets"
+  ],
+  "cases": [
+    [
+      "unchanged",
+      "persistent"
+    ],
+    [
+      "source_line_shift",
+      "persistent"
+    ],
+    [
+      "retained_with_severity_change",
+      "changed"
+    ],
+    [
+      "covered_disappearance",
+      "no_longer_reported"
+    ],
+    [
+      "covered_introduction",
+      "introduced"
+    ],
+    [
+      "irrelevant_warning",
+      "persistent"
+    ],
+    [
+      "missing_relevant_inventory",
+      "unknown"
+    ],
+    [
+      "incompatible_rule_digest",
+      "unknown"
+    ],
+    [
+      "duplicate_identity",
+      "unknown"
+    ],
+    [
+      "path_renamed",
+      "unknown"
+    ],
+    [
+      "missing_rule_coverage",
+      "unknown"
+    ]
+  ]
+}

@@ -4,6 +4,7 @@
 
 - Python 3.11 or newer, with `venv` and `pip`
 - Node.js 24 or newer and npm
+- A C compiler (`gcc`, `clang`, or `tcc`) to build the Packet Tracer decoder
 - Internet access during the first dependency install and for public GitHub scans
 - Ollama and Docker only for their optional features
 
@@ -41,6 +42,7 @@ npm run dev
 ```
 
 On Windows, replace `.venv/bin` with `.venv/Scripts` and `python3` with `python`.
+The development scripts build the pinned decoder library before starting the API. If you start the API manually and want Packet Tracer scans, run `.venv/Scripts/python.exe -m invaria.network.build_decoder` on Windows or `.venv/bin/python -m invaria.network.build_decoder` on macOS/Linux first.
 
 ## First scan
 

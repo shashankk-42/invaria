@@ -11,6 +11,9 @@ if ($Setup -or -not (Test-Path '.venv/Scripts/python.exe')) {
     Pop-Location
 }
 $pythonPath = Join-Path $projectRoot '.venv/Scripts/python.exe'
+if (-not (Test-Path 'backend/invaria/network/pka2xml/libtwofish.dll')) {
+    & $pythonPath -m invaria.network.build_decoder
+}
 $apiProcess = Start-Process -FilePath $pythonPath -ArgumentList '-m uvicorn invaria.api:app --host 127.0.0.1 --port 8000' -WorkingDirectory $projectRoot -WindowStyle Hidden -PassThru
 Write-Host 'Invaria: http://127.0.0.1:3000  |  API docs: http://127.0.0.1:8000/docs'
 try {

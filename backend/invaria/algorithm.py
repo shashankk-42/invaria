@@ -21,6 +21,9 @@ REQUIRED_EVIDENCE = {
     "SEC001": {"secret"},
     "CFG001": {"source"},
     "FBA001": {"source"},
+    "NET001": {"network-config"},
+    "NET002": {"network-config"},
+    "NET003": {"network-config"},
 }
 
 HYPOTHESES = {
@@ -30,6 +33,9 @@ HYPOTHESES = {
     "SEC001": "A credential-like literal is committed in source and may be usable outside the repository.",
     "CFG001": "A credential-like fallback is present in application configuration and may be used when the intended external secret is absent.",
     "FBA001": "An anonymous client session reaches a remote data operation whose authorization policy must be confirmed outside this source snapshot.",
+    "NET001": "A complete saved device configuration explicitly permits Telnet on VTY lines.",
+    "NET002": "A complete saved device configuration explicitly stores a credential in a cleartext IOS command form.",
+    "NET003": "A complete saved device configuration explicitly grants write permission to an SNMP community.",
 }
 
 

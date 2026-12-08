@@ -1,14 +1,17 @@
+import hashlib
 import hmac
 import json
 import logging
+import re
 import shutil
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
+from pathlib import Path, PurePosixPath
 from threading import BoundedSemaphore, Lock
 from uuid import uuid4
 
 import httpx
-from anyio import CancelScope
+from anyio import CancelScope, open_file
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.exceptions import RequestValidationError
@@ -25,6 +28,7 @@ from .documents import save_uploads, write_manifest
 from .http_limits import RequestLimits, is_multipart
 from .ingestion import verify_public_github_repository
 from .models import Feedback, ScanRequest
+from .network.pipeline import execute_network_scan
 from .overview import generate_business_impact, generate_overview
 from .pipeline import execute_scan
 from .policy_templates import policy_templates
@@ -213,6 +217,87 @@ async def create_scan(request: Request):
         if saved_documents:
             await run_in_threadpool(write_manifest, uploads_root, saved_documents)
         await run_in_threadpool(enqueue_scan, request.app.state.executor, scan_id, body, saved_documents)
+        submitted = True
+        return {"id": scan_id, "status": "queued", "documents": len(saved_documents)}
+    except (ClientDisconnect, MultipartParseError) as exc:
+        raise HTTPException(400, "The upload was interrupted or malformed.") from exc
+    except ValueError as exc:
+        raise HTTPException(422, scrub(str(exc))) from exc
+    finally:
+        with CancelScope(shield=True):
+            if not submitted:
+                capacity.release()
+                await run_in_threadpool(shutil.rmtree, uploads_root, ignore_errors=True)
+            form = getattr(request.state, "upload_form", None)
+            if form is not None:
+                await form.close()
+
+
+@app.post("/api/network-scans", status_code=202)
+async def create_network_scan(request: Request):
+    if not capacity.acquire(blocking=False):
+        raise HTTPException(429, "The local scan queue is full. Wait for an existing scan to finish.")
+    scan_id = str(uuid4())
+    uploads_root = settings.data_dir / "uploads" / scan_id
+    submitted = False
+    try:
+        form = await request.form(max_files=settings.max_documents + 1, max_fields=10,
+                                  max_part_size=settings.max_json_bytes)
+        request.state.upload_form = form
+        topology = [item for item in form.getlist("topology")
+                    if hasattr(item, "filename") and hasattr(item, "read") and hasattr(item, "close")]
+        if len(topology) != 1:
+            raise HTTPException(422, "Upload exactly one .pkt file in the topology field.")
+        raw_name = PurePosixPath((topology[0].filename or "").replace("\\", "/")).name.strip()
+        if not raw_name or raw_name in {".", ".."} or any(ord(char) < 32 for char in raw_name):
+            raise HTTPException(422, "Choose a valid Packet Tracer filename.")
+        if Path(raw_name).suffix.lower() != ".pkt":
+            raise HTTPException(422, "Packet Tracer network scans accept one .pkt saved network.")
+        display_name = re.sub(r"[^A-Za-z0-9._ ()-]", "_", raw_name)[:180] or "network.pkt"
+        if not display_name.lower().endswith(".pkt"):
+            display_name = display_name.rsplit(".", 1)[0] + ".pkt"
+        use_model = str(form.get("use_model", "false")).lower() in {"true", "1", "on"}
+        documents = [item for item in form.getlist("documents")
+                     if hasattr(item, "filename") and hasattr(item, "read") and hasattr(item, "close")]
+        uploads_root.mkdir(parents=True, exist_ok=True, mode=0o700)
+        artifact_path = uploads_root / "topology.pkt"
+        digest = hashlib.sha256()
+        size = 0
+        async with await open_file(artifact_path, "xb") as output:
+            while chunk := await topology[0].read(64 * 1024):
+                size += len(chunk)
+                if size > settings.max_packet_tracer_bytes:
+                    raise ValueError("Packet Tracer upload exceeds the 10 MB limit.")
+                digest.update(chunk)
+                await output.write(chunk)
+        await topology[0].close()
+        if size < 32:
+            raise ValueError("Packet Tracer upload is too small to be a saved network.")
+        saved_documents = await save_uploads(documents, uploads_root) if documents else []
+        if saved_documents:
+            await run_in_threadpool(write_manifest, uploads_root, saved_documents)
+        with Session.begin() as db:
+            db.add(Scan(id=scan_id, repository=display_name, source="packet_tracer", payload={
+                "analysis_domain": "network", "schema_version": 1, "use_model": use_model,
+                "target": {"kind": "packet_tracer", "label": display_name, "artifact_sha256": digest.hexdigest()},
+                "artifact": {"name": display_name, "sha256": digest.hexdigest(), "size_bytes": size,
+                             "packet_tracer_version": "pending decode", "decoder": "cisco-pka-to-xml",
+                             "decoder_commit": "efe407c41227d097f9469ed941f71371e7314074"},
+                "documentation": {"trust": "untrusted-hints-only", "documents": [
+                    {"id": d.id, "name": d.name, "extension": d.extension, "size_bytes": d.size_bytes,
+                     "sha256": d.sha256, "status": "queued", "characters_extracted": 0,
+                     "headings": [], "excerpt": ""} for d in saved_documents], "business_context": []},
+            }))
+        def run():
+            try:
+                execute_network_scan(scan_id, artifact_path, display_name, use_model, digest.hexdigest())
+            finally:
+                capacity.release()
+        try:
+            request.app.state.executor.submit(run)
+        except RuntimeError as exc:
+            update_scan(scan_id, status="failed", stage="failed", error="Could not schedule the scan. Please retry.")
+            raise HTTPException(503, "Could not schedule the scan. Please retry.") from exc
         submitted = True
         return {"id": scan_id, "status": "queued", "documents": len(saved_documents)}
     except (ClientDisconnect, MultipartParseError) as exc:
@@ -430,10 +515,13 @@ def export_scan(id: str, format: str = "json"):
     lines = [
         "# Invaria security report",
         "",
-        f"Repository: {plain_text(scan['repository'])}",
-        f"Commit: {plain_text(scan.get('commit', ''))}",
+        (f"Target: {plain_text(scan.get('target', {}).get('label', scan['repository']))}" if scan.get("analysis_domain") == "network"
+         else f"Repository: {plain_text(scan['repository'])}"),
+        *([f"Packet Tracer version: {plain_text(scan.get('artifact', {}).get('packet_tracer_version', 'unknown'))}",
+           f"Artifact SHA-256: {plain_text(scan.get('artifact', {}).get('sha256', ''))}"] if scan.get("analysis_domain") == "network" else [f"Commit: {plain_text(scan.get('commit', ''))}"]),
         "",
-        "Static candidates require manual review; this report is not proof of exploitability.",
+        ("This report examines a saved simulation model, not live state. Physical connections do not prove forwarding or reachability." if scan.get("analysis_domain") == "network"
+         else "Static candidates require manual review; this report is not proof of exploitability."),
         "",
     ]
     algorithm = scan.get("algorithm", {})
@@ -452,6 +540,17 @@ def export_scan(id: str, format: str = "json"):
         lines += [f"- {plain_text(activity)}" for activity in overview.get("activities", [])]
         lines += ["", plain_text(overview["document_context"]), "", "AI-generated context; not a security assessment.", ""]
     documentation = scan.get("documentation", {})
+    if scan.get("analysis_domain") == "network":
+        network = scan.get("network", {})
+        coverage = scan.get("coverage", {})
+        lines += ["## Network inventory", "",
+            f"- Devices: {coverage.get('parsed_devices', 0)} parsed; {coverage.get('unsupported_devices', 0)} unsupported",
+            f"- Configurations: {coverage.get('configs_available', 0)} present; {coverage.get('configs_complete', 0)} complete",
+            f"- Physical links: {coverage.get('resolved_links', 0)} resolved; {coverage.get('unresolved_links', 0)} unresolved",
+            "", "| Device | Type | Interfaces | Configuration |", "| --- | --- | ---: | --- |"]
+        lines += [f"| {plain_text(device.get('name', ''))} | {plain_text(device.get('type', 'unknown'))} | {len(device.get('interfaces', []))} | {'present' if device.get('config_available') else 'unavailable'} |"
+            for device in network.get("devices", [])]
+        lines += ["", "Physical cable links do not prove forwarding or reachability.", ""]
     if documentation.get("documents"):
         lines += ["## Untrusted business documentation", ""]
         lines += [
@@ -508,6 +607,8 @@ def export_scan(id: str, format: str = "json"):
         ]
         for ev in finding["evidence"]:
             lines += [f"{plain_text(ev['file'])}:{ev['line']}", "", fenced(ev["snippet"], "text"), ""]
+        for reference in finding.get("references", []):
+            lines += [f"Guidance: [{plain_text(reference['title'])}]({reference['url']})", ""]
     lines += ["## Review notes and audit", ""]
     for finding in scan.get("findings", []):
         lines += [f"- {finding['id']}: {finding.get('review_status', 'open')}; revision {finding.get('review_revision', 0)}", plain_text(finding.get("review_note", "")), ""]
@@ -517,7 +618,7 @@ def export_scan(id: str, format: str = "json"):
             follow_up = assignment["follow_up"].replace("_", " ")
             lines += [f"  Assignee: {assignee} | Due: {due_date} | Follow-up: {follow_up}", ""]
     # Both exports use the same serialized source; include all caveats and provenance.
-    audit = {key: scan.get(key) for key in ("warnings", "coverage", "rule_coverage", "decisions", "algorithm", "semgrep", "model_status", "llm_runs", "retrieval_modes", "review_history", "analysis_manifest")}
+    audit = {key: scan.get(key) for key in ("warnings", "coverage", "network", "artifact", "target", "rule_coverage", "decisions", "algorithm", "semgrep", "model_status", "llm_runs", "retrieval_modes", "review_history", "analysis_manifest")}
     lines += ["## Audit record", "", fenced(json.dumps(audit, indent=2, default=str), "json"), ""]
     lines += ["## Coverage limitations", "", *["- " + x for x in scan.get("limitations", [])]]
     return Response(

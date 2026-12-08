@@ -77,6 +77,87 @@ def test_api_validation(client):
     assert client.get("/api/health", headers={"host": "hostile.example"}).status_code == 400
 
 
+def test_packet_tracer_upload_is_separate_and_retains_generic_target(client, monkeypatch):
+    import hashlib
+    import shutil
+
+    import invaria.api as api_module
+
+    artifact = b"synthetic-pkt-artifact-" + b"x" * 64
+    digest = hashlib.sha256(artifact).hexdigest()
+
+    def fake_network_worker(scan_id, artifact_path, display_name, use_model, expected_sha256=None):
+        assert expected_sha256 == digest
+        api_module.update_scan(scan_id, status="completed", stage="completed", analysis_domain="network",
+            artifact={"name": display_name, "sha256": digest, "size_bytes": len(artifact),
+                      "packet_tracer_version": "synthetic fixture", "decoder": "test", "decoder_commit": "test"},
+            network={"devices": [], "links": [], "vlans": [], "subnets": []},
+            graph={"nodes": [], "edges": []}, coverage={"devices": 0}, findings=[], summary={"total": 0},
+            warnings=[], limitations=[])
+        shutil.rmtree(artifact_path.parent, ignore_errors=True)
+
+    monkeypatch.setattr(api_module, "execute_network_scan", fake_network_worker)
+    result = client.post("/api/network-scans", data={"use_model": "false"},
+        files={"topology": ("school-network.pkt", artifact, "application/octet-stream"),
+               "documents": ("requirements.md", b"# Network scope\nUntrusted requirement hint", "text/markdown")})
+    assert result.status_code == 202, result.text
+    scan = wait_for_scan(client, result.json()["id"])
+    assert scan["status"] == "completed"
+    assert scan["source"] == "packet_tracer"
+    assert scan["target"] == {"kind": "packet_tracer", "label": "school-network.pkt", "artifact_sha256": digest}
+    assert scan["artifact"]["sha256"] == digest
+    assert "commit" not in scan
+    assert scan["documentation"]["trust"] == "untrusted-hints-only"
+    assert "Target: school\\-network\\.pkt" in client.get(f"/api/scans/{scan['id']}/export?format=markdown").text
+
+
+def test_packet_tracer_upload_rejects_other_extensions(client):
+    result = client.post("/api/network-scans", data={},
+        files={"topology": ("activity.pka", b"x" * 64, "application/octet-stream")})
+    assert result.status_code == 422
+
+
+def test_packet_tracer_synthetic_fixture_completes_upload_review_and_export(client, tmp_path):
+    try:
+        from invaria.network.pka2xml import encrypt_pka
+    except Exception as exc:
+        pytest.skip(f"Pinned decoder native library is not built: {type(exc).__name__}")
+    fixture = Path(__file__).parents[1] / "fixtures" / "network" / "router-vulnerable.xml"
+    artifact = encrypt_pka(fixture.read_bytes())
+    result = client.post("/api/network-scans", data={"use_model": "false"},
+        files={"topology": ("synthetic-topology.pkt", artifact, "application/octet-stream")})
+    assert result.status_code == 202, result.text
+    scan = wait_for_scan(client, result.json()["id"])
+    assert scan["status"] == "completed", scan.get("error")
+    assert scan["analysis_domain"] == "network"
+    assert scan["artifact"]["packet_tracer_version"] == "9.0.0.0810"
+    assert [item["rule_id"] for item in scan["findings"]] == ["NET001", "NET002", "NET003"]
+    report = str(scan) + client.get(f"/api/scans/{scan['id']}/export?format=markdown").text
+    for canary in ("ClearTextCanary-91", "EncryptedCanary-12", "CommunityCanary-55"):
+        assert canary not in report
+    assert "Artifact SHA-256" in report
+    finding = scan["findings"][0]
+    assert finding["algorithm"]["evidence_gate"]["required_kinds"] == ["network-config"]
+    review = client.patch(f"/api/scans/{scan['id']}/findings/{finding['id']}",
+        json={"status": "confirmed", "note": "Verified in the saved network configuration."})
+    assert review.status_code == 200
+    exported = client.get(f"/api/scans/{scan['id']}/export?format=json").json()
+    assert exported["findings"][0]["review_status"] == "confirmed"
+    from invaria.config import settings
+
+    assert not (settings.data_dir / "uploads" / scan["id"]).exists()
+
+
+def test_corrupt_pkt_fails_visibly_instead_of_becoming_empty_report(client):
+    result = client.post("/api/network-scans", data={"use_model": "false"},
+        files={"topology": ("corrupt.pkt", b"not a Packet Tracer network" * 8, "application/octet-stream")})
+    assert result.status_code == 202
+    scan = wait_for_scan(client, result.json()["id"])
+    assert scan["status"] == "failed"
+    assert scan["error"]
+    assert "findings" not in scan
+
+
 def wait_for_scan(client, id):
     for _ in range(100):
         scan = client.get(f"/api/scans/{id}").json()

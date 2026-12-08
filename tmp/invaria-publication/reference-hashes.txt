@@ -1,0 +1,6 @@
+
+Algorithm       Hash                                                                   Path
+---------       ----                                                                   ----
+SHA256          D6A52BA8BAA8A08AD6B2C0413C2D4AA627EE45950ED5145AC1D8F796EA4A6F0E       C:\Users\SHASHANK KAKAD\Download…
+SHA256          42F2322F58CCAFDD08D93C1E266040FB4AEF2C4000B97C8A9AFD07552E4F847C       C:\Users\SHASHANK KAKAD\Download…
+

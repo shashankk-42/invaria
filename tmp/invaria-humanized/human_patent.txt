@@ -1,0 +1,149 @@
+000 [86c] [07/12/26, 9:12:14 PM] Yash Pardeshi: Applicant(s) full name, nationality and address:
+002 [9c] Full Name
+003 [11c] Nationality
+004 [7c] Address
+005 [35c] Vishwakarma Institute of Technology
+007 [6c] Indian
+009 [169c] If you are looking for a property in the area of 666, Upper Indiranagar, Bibwewadi, Pune, Maharashtra, India – 411 037 then you should definitely check the details here.
+010 [22c] Vishwakarma University
+011 [6c] Indian
+012 [202c] This article is based on the survey carried out at the following locations in Pune, Maharashtra, India: Survey No 2, 3, 4, Kondhwa Main Rd, Laxmi Nagar, Betal Nagar, Kondhwa, Maharashtra, India - 411048
+015 [91c] 2. Information from the proposed inventor (confirm inventorship, provide full information):
+017 [1c] ​
+018 [42c] Student's Full Name (Middle name included)
+019 [11c] Nationality
+020 [82c] VIT Address (Given at the beginning, full department name and full institute name)
+021 [7c] Mail ID
+022 [9c] Phone No.
+023 [14c] Shashank Kakad
+024 [6c] Indian
+025 [207c] The Department of Computer Science and Engineering (Data Science) at Vishwakarma Institute of Technology, Pune, is a premier institution dedicated to teaching students about computer science and engineering.
+026 [24c] shashank.kakad24@vit.edu
+028 [14c] Soham Moholkar
+029 [6c] Indian
+030 [207c] The Department of Computer Science and Engineering (Data Science) at Vishwakarma Institute of Technology, Pune, is a premier institution dedicated to teaching students about computer science and engineering.
+031 [25c] soham.moholkar241@vit.edu
+033 [12c] Omkar Kakade
+034 [6c] Indian
+035 [207c] The Department of Computer Science and Engineering (Data Science) at Vishwakarma Institute of Technology, Pune, is a premier institution dedicated to teaching students about computer science and engineering.
+036 [22c] Omkar.kakade24@vit.edu
+038 [13c] Yash Pardeshi
+039 [6c] Indian
+040 [207c] The Department of Computer Science and Engineering (Data Science) at Vishwakarma Institute of Technology, Pune, is a premier institution dedicated to teaching students about computer science and engineering.
+041 [23c] Yash.pardeshi24@vit.edu
+043 [14c] Rupali Mahajan
+044 [6c] Indian
+045 [207c] The Department of Computer Science and Engineering (Data Science) at Vishwakarma Institute of Technology, Pune, is a premier institution dedicated to teaching students about computer science and engineering.
+046 [22c] rupali.mahajan@vit.edu
+051 [98c] Proposed Identified Inventors Signature Table (to be left blank until inventorship is determined):
+057 [14c] Shashank Kakad
+058 [14c] Soham Moholkar
+059 [12c] Omkar Kakade
+060 [13c] Yash Pardeshi
+065 [14c] Rupali Mahajan
+071 [51c] 3. Claiming the invention - Title of the invention:
+073 [129c] A computer-implemented system and method for verifying source evidence or comparison of the static application security findings.
+076 [76c] 4. The technical field of the invention to which this invention pertains is:
+078 [450c] The present invention generally provides for computer-implemented static application security analysis, and more specifically for verifying, recording and comparing source evidence corresponding to security findings of various versions of a software repository. The disclosed system uses snapshot images of sources that are bound, and provides a distinction between source observations, analytical coverage and advisory interpretations to a reviewer.
+080 [13c] 5. Prior art:
+082 [620c] There are a few existing static analysis techniques, such as source-to-operation data flow analysis, and graph-based program queries. Livshits & Lam - Static Analysis of Java Applications for Security Vulnerabilities (USENIX Security Symposium 2005). Yamaguchi et al. present a representation of both syntax and control and data dependence flows and describe a graph traversal over this representation (IEEE Symposium on Security and Privacy, 2014, doi:10.1109/SP.2014.44). These are techniques that have been developed to help us identify and describe weaknesses at the source level that are relevant to the approaches.
+083 [594c] The OASIS Static Analysis Results Interchange Format (SARIF) 2.1.0 specifies the structures for exchanging results of static analysis, source locations, flows of code and baseline states. Both GitHub CodeQL and Semgrep offer code analysis by using queries and rules. This disclosure concerns one specific configuration of a rule specific evidence gate, snapshot validation and a coverage-aware comparison of the related records. Files or routes that are not supported for analysis may show up as the same in the output as files or routes that were analyzed but do not have a reportable finding.
+085 [30c] 6. ​Objective(s) of Invention:
+086 [2c] ​​
+087 [652c] To take a commit identified source snapshot and to get a bounded graph of application operations without running th analyzed application. To allow a candidate to be admitted based on the type of evidence that they submit and the match of each piece of evidence provided with the snapshot. To store source-backed paths, coverage and unresolved conditions and disposition records. To make comparisons between like scans, regardless of line offsets and determine when it is not possible to make a determination. To maintain a connection between optional model explanations and evidence and between optional model explanations and advisory to the reviewer.
+090 [13c] 7. ​Synopsis:
+092 [999c] A repository selection is determined to a source snapshot, and is indexed by the repository-relative file path. A parser infers a graph of supported routes, handlers, data operations and resources. A rule evaluator is used to determine which candidates have references to a source location of relevance. An evidence gate is a gate that is used to verify evidence types required by the evidence type for the rule. A source verifier fetches the line interval specified and then does the redaction that was applied to the evidence creation and check it against the excerpt stored. If a person is accepted, the decision record and a bounded source-linked trace (if any) will be saved. An investigation service reads the saved record and, if it is provided with a baseline that is eligible, it performs analysis-version and coverage checks against the semantic finding identities. The result is displayed in the browser and in a structured export and contains observations, gaps and status of the review.
+093 [75c] [07/12/26, 9:21:37 PM] Yash Pardeshi: 8. ​Description of drawings (if any):
+095 [317c] This is the main data flow from the selection of repository to the acquisition of sources, the parsing of the sources into an isolated set of graphs, the creation of a graph in the data repository, the evaluation and verification of the graphs to find candidates and the output to the reviewer in a saved scan record.
+096 [194c] The verification authority for the duration of analysis is the source snapshot. The scan record is retained with source references, audit information and scan coverage for further investigation.
+098 [266c] The figure 2 shows the candidate's admission. A typed operation graph provides potential observations. The evidence gate can be annotated with declared policy metadata. The source line index provides the excerpt comparison that is carried out by the source verifier.
+099 [232c] If a candidate passes the checks they are kept and may be reviewed (optionally). An evidence and/or a failed gate can provide a rejection reason. The decision ledger contains a decision and the appropriate rule/evidence identifiers.
+101 [255c] Post scan review is shown in figure 3. An investigation service is provided with a stored scan record and possibly a baseline (second) scan record. The service may either return a saved source-linked path or generate a structure comparison of the scanned.
+102 [275c] The comparison includes introduced candidates, persistent candidates, changed and no longer reported cases and excludes unknown cases. The source-linked path is used for finding static structure, and includes evidence identifiers where the path crosses the range of evidence.
+104 [28c] 9. Description of Invention:
+106 [631c] In one embodiment, a browser transmits an identifier of a public repository and/or an embedded test fixture identifier to a request service. The service provides an identifier for the scan, and enqueues the request. The ingestion part takes care of resolving a repository revision, fetching allowed source text and recording the revision and a digest of each source file analyzed. Intake is limited per file, per file count and aggregate limits. All the source text is passed to a parser worker with a time limit. Dependency folders, output and binary artifacts are excluded. Codes for the repository are considered the input data.
+107 [617c] The parser supports and resolves supported JavaScript TypeScript route declarations, supported Express handlers, local helper calls and data operations. Builds a graph of routes, inputs, functions and affected resources or operations. Edge types indicate call relationships and reads, writes or mutations observed. Every location for which there is a data source is specified by a repository-relative file path and a line interval. A coverage record is a record that describes a limited extraction and keeps track of unsupported and unresolved locations in order to be able to explicitly report a lack of observation.
+108 [692c] The evaluator uses the condition specific to the rule to evaluate the extracted structure. A candidate can only use a route and a data lookup if they are object-scope questions. A candidate that is a reference from the mutation to a route can refer to a route and a mutation. Another rule may take as evidence a literal or a redacted source evidence that represents a credential. If business constraints are declared in the repository, the processor can save the declared intent and if named control calls are detected. Observed call records its call without resolving whether or not it was semantically enforced, until a rule is found that captures a condition within the supported analysis.
+109 [729c] The evidence gate matches the kinds of evidence that are observed with the ones that are required for the rule. If it is a source-backed candidate it satisfies that requirement then for each cited file the verifier verifies that the file exists in the analysed inventory, and each range is bounded by the cited file. The verifier reads the range and checks the redacted text against the text excerpted at collection. The source verifier cannot admit a file that is missing, has invalid ranges or inconsistent excerpts. The gate and the results of the verification are registered with the identifiers of the rules, the identifiers of the evidence, and – if applicable – with the control observations and the unresolved conditions.
+110 [519c] The verified evidence bundle and curated guidance is sent to an optional advisory stage. Untrusted context is Business documentation. It can show a 'normal' or motivate a question about what is going on with reviewer. Explicit source citations are checked against recorded locations and evidence references are checked against candidate bundle. The advice may include an explanation to the stored record during the advisory stage. The deterministic result is not lost, even if there is no explanation or it is rejected.
+111 [663c] A graph, reported candidates, coverage, evidence and audit metadata is saved in the saved scan record. A bounded path builder is a path builder that is associated with source evidence identifiers if they exist, and marks an incomplete path. A candidate can be keyed by the rule, route or scope, relative file path and operation, for comparison. If the keys and appropriate coverage are similar between baseline and current scans, then if the keys are removed, so is the result. If there is no compatibility data, or if there is a compatibility information that is ambiguous, or if there is no information that is applicable to it, then the result that is unknown.
+112 [864c] To test the deterministic evaluator in a tested embodiment at revision 7ddce1c29009, six instances of rules were matched in 12 hand-crafted cases. It did not say anything else on them and it pointed out one as outside the supported route model. Six source verified original evidence bundles. All 18 modified bundles were dropped when changed a path, a line bound or an excerpt, each by itself. With a synthetic workload that consisted of 10 to 200 JavaScript files, each with a separate status route per file, the medians ranged from 2.30 to 41.86 ms in 21 runs each for these two modes in the in-process case, and 439.97 to 536.62 ms in 21 runs each for these two modes in the isolated-worker case. The timing doesn't include repository retrieval, inference, storage and the browser. These results are characteristic of the experimented implementation and inputs.
+114 [46c] 10. Most preferred way of doing the invention:
+116 [838c] In a preferred embodiment, the reviewer chooses a repository that is backed by commits and invokes the deterministic analysis from a bounded parser worker. The reviewer reviews the route or operation provided by the source-packed candidate, and the control performed and the conditions that have not been addressed. A subsequent scan of the same repository can be chosen to compare with the previous scan. If versions and appropriate coverage match, the browser displays the appropriate coverage and evidence. A local model can provide an evidence-based explanation that can be requested and a disposition can be saved and exported by the reviewer. The analysis manifest contains file digests, and rule and runtime version information that can be used to audit them. Snapshots of the source may be discarded once they have been processed.
+117 [157c] [08/12/26, 12:08:00 AM] Yash Pardeshi: The claims and the subject matter to which they pertain (CLAIMS) are preliminary and subject to patent counsel review.
+119 [988c] A computer implemented software source review system comprising: one or more processors; and memory for storing instructions that cause the processors to obtain a software source snapshot identified by a revision; derive a typed graph of software application operations from the software source snapshot; generate a software source evidence candidate associated with a rule and with a set of one or more software source evidence records; compare kinds of the software source evidence candidate with kinds of the software source evidence required by the rule; verify a software source evidence excerpt stored in the memory against a line interval in the software source snapshot; and store, responsive to the results of the source evidence and software evidence excerpt verification, a software source evidence candidate with a decision record that includes the rule and a set of supporting software source evidence and a coverage record of the software source evidence candidate analysis.
+120 [449c] 2. The system according to claim 1, wherein the verifying of the excerpt stored comprises a check of the bounds of the line interval, retrieval of a corresponding portion of a source file, identified by a repository relative path, of the line interval, application of the redaction transform to the retrieved portion of the source file, and comparing the redaction transform applied to the retrieved portion of the source file to the stored excerpt.
+121 [315c] 3. The system of claim 1 where the graph is used to identify at least one supported route and a data operation and the decision record contains data evidence which serves as source evidence of said route and operation, an observed control, if any, and a recorded condition that is not solved by the static analysis.
+122 [391c] 4. The system of claim 1, wherein the processors, upon determining a path to an operation in the graph, generate an evidence path step identifier for at least one path step of the path where the source location of the step overlaps an evidence interval and output an incompleteness indication when a supported path to the operation in the graph cannot be determined within a traversal bound.
+123 [430c] 5. The system of claim 1, wherein a finding identity is generated from a rule identifier, a route or scope, a repository-relative source file and an operation; and wherein a comparison of two scan records is performed based on the finding identity but without considering any line offsets, and during the comparison classification, any data about analysis compatibility and coverage relevant to the finding are taken into account.
+124 [272c] 6. The system of claim 5, where an ambiguous matching or an incompatible analysis metadata or missing relevant coverage leads to an unknown classification and not a second scan under compatible analysis and relevant coverage results in a no longer reported classification.
+125 [278c] The system of claim 1, in which an optional language-model explanation is attached to the stored candidate after checking evidence references of the candidate, and an explanation which is not available or not accepted leaves the stored static candidate available for a reviewer.
+126 [760c] 8. A computer-implemented method comprising: acquiring a bounded source text for a software revision; generating a typed application-operation graph from the acquired source text; applying a rule-specific evidence requirement to a candidate generated from the generated application-operation graph; validating a source excerpt at a referenced file and line range against the acquired source text; recording a verified candidate with coverage and decision metadata; comparing the recorded candidate with a second scan by a semantic identity and a relevant coverage check, the second scan being performed on the acquired source text, using a rule-specific evidence requirement applied to a candidate generated from a second generated application-operation graph.
+128 [104c] 12. Suggested contribution in the field of technique (not conclusion on the question of inventive step):
+130 [667c] The proposed contribution is a combination of two checks based on sources of evidence and a subsequent knowledge check based on coverage. The following checks need evidence types relevant to the rule which the candidate is applying. The second compares each of the excerpts to the accepted snapshot. Semantic identity and semantic coverage are used for comparison, which is not just an unchanged line offset, or the lack of an alert. A reviewer can then find a candidate to a source, and know the difference between a candidate that disappeared because of an analysis that was compatible, and one that didn't show up in the analysis because it was covered or updated.
+132 [27c] 13. Industrial application:
+133 [2c]  ​
+134 [496c] The system will enable a review of the application security internally, along with secure development education and review/regression triage for supported application components. It can be used as a local analysis service, reading a revision and storing evidence and rule coverage, and can be deployed to provide evidence reviewable output to maintainers. The method can be used for comparisons prior to and following a revision for cases where the content of the source and analysis are similar.
+136 [13c] 14. Abstract:
+138 [927c] A computer based system analyzes software source with a snapshot identified according to a revision. A parser extracts a typed graph of operations of the application. A rule evaluator is a tool that links a candidate to source evidence, and determines if there are evidence kinds required by a rule. A verifier compares the excerpt, line interval and file cited with the snapshot of the source. If a candidate is accepted, then his/her coverage data and decision record are stored. A review service can provide a bounded path that is linked to a source, and compare a candidate between two scans, without requiring line offsets to be known. A candidate's not being reported is identified by compatibility and relevant coverage checks, while an unknown comparison is identified by the lack of compatibility and the lack of relevant coverage. Advisory language model commentary is connected to verified evidence, but is optional.
+140 [12c] 15. Drawings
+142 [25c] Figure 1 box descriptions
+143 [16c] Reference number
+144 [11c] Description
+145 [3c] 1.1
+146 [75c] There is a browser based selection of Source repository or bundled fixture.
+147 [3c] 1.2
+148 [74c] Identified and bounded sources of inventory and manifest by the committee.
+149 [3c] 1.3
+150 [111c] Workers that can only be used for a limited amount of time to analyse source and to resolve supported handlers.
+151 [3c] 1.4
+152 [64c] Represented routes, handlers and application operations (typed).
+153 [3c] 1.5
+154 [74c] Evaluation of the rules based on the observations from a graph and source.
+155 [3c] 1.6
+156 [57c] Correspondence check on location of sources and cut-outs.
+157 [3c] 1.7
+158 [68c] The saved candidates, decision ledger, evidence, coverage and graph.
+159 [3c] 1.8
+160 [60c] Examine, compare and record dispositions using the reviewer.
+161 [3c] 1.9
+162 [60c] Machine-readable (JSON) or human-readable (Markdown) report.
+164 [8c] Figure 1
+165 [64c] [08/12/26, 12:10:31 AM] Yash Pardeshi: Figure 2 box descriptions
+166 [16c] Reference number
+167 [11c] Description
+168 [3c] 2.1
+169 [72c] A map that displays identified routes, handlers and impacted operations.
+170 [3c] 2.2
+171 [63c] Made business intent declaration and observed control metadata.
+172 [3c] 2.3
+173 [61c] Records of the generation of candidate findings and evidence.
+174 [3c] 2.4
+175 [59c] Look for the evidence type(s) listed in the candidate rule.
+176 [3c] 2.5
+177 [76c] File paths that are "relative" to the repository and available source lines.
+178 [3c] 2.6
+179 [65c] Checking validity of the range and correspondence of the excerpt.
+180 [3c] 2.7
+181 [43c] The reason that the candidate was rejected.
+182 [3c] 2.8
+183 [62c] All the evidence checks are passed and candidates are awarded.
+184 [3c] 2.9
+185 [52c] Optional guidance and model with reference checking.
+186 [4c] 2.10
+187 [69c] Incorporation of decision, rule references and unresolved conditions.
+189 [8c] Figure 2
+190 [25c] Figure 3 box descriptions
+191 [16c] Reference number
+192 [11c] Description
+193 [3c] 3.1
+194 [72c] An ongoing scan record that includes coverage and the source references.
+195 [3c] 3.2
+196 [55c] Comparisons record (optional) for same eligible target.
+197 [3c] 3.3
+198 [79c] Limited search or record comparison by bounds of investigation and/or coverage.
+199 [3c] 3.4
+200 [59c] Extracted linked evidence (where available) and path steps.
+201 [3c] 3.5
+202 [74c] Compares two things using a specific, yet unstated goal of the comparison.
+204 [8c] Figure 3

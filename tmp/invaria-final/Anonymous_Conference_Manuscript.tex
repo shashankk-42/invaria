@@ -1,0 +1,202 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{url}
+\setlength{\emergencystretch}{1.5em}
+\title{When Static Security Findings Disappear Across Express Revisions}
+\author{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Application-security alerts can disappear after a revision because code changed, analysis coverage was lost, or the reports cannot be matched. We present a static-review prototype for Express applications that combines source-excerpt checks and revision comparison with an explicit unknown outcome. A controlled study crosses 11 scenarios with four project-authored fixture families (44 focal cases). A rule–file–line baseline gives 24 exact outcomes and 20 incorrect disappearances. Semantic matching without coverage checks gives 28 and 16, respectively. The complete comparison gives 40 exact outcomes and zero incorrect disappearances, but abstains in 24 cases, including four with an unrelated warning. The excerpt verifier rejects all 18 single-field corruptions and accepts a self-consistent substitute in all six tested bundles. These results characterize controlled source and report changes in a prototype.
+\end{abstract}
+\begin{IEEEkeywords}
+Application security, static analysis, source provenance, evidence verification, Express, scan comparison.
+\end{IEEEkeywords}
+\section{Introduction}
+Static application-security tools report source locations that developers can inspect during review. An important class of findings concerns how a request reaches a private resource or a business-sensitive operation. Authorization depends on the context of that operation. For example, API object-level authorization must be evaluated for the selected object, even if the endpoint already authenticates the requester \cite{r1}, \cite{r2}. A route can also contain a sensitive write whose expected business constraints are only partly visible in the code. An analysis report should describe the observed operation and identify the conditions for which it has insufficient evidence.
+
+Review becomes harder across revisions. A line can move while the underlying operation remains unchanged. Conversely, an alert can disappear because a router no longer resolves, because a relevant file moved, or because the rule set changed. A comparison is useful when it gives a reviewer both a reason for pairing two records and a reason to trust the analysis coverage behind an absence. The need is especially visible in audits that revisit the same components over several commits, where repeated manual reconstruction of routes and evidence can obscure differences in tool behavior.
+
+The prototype addresses that problem with one scan record shared across detection, excerpt verification and review. The static engine extracts supported routes, handlers and operations. The decision layer admits candidates according to required evidence kinds and snapshot correspondence. the review interface reads the resulting graph and coverage to retrieve source-linked paths and compare scans. Optional model output appears as advisory text tied to the same evidence bundle. Figure 1 shows the main path and the advisory branch.
+
+RQ1 asks how matching and coverage checks affect revision decisions. RQ2 asks what excerpt verification establishes when locations or references change. RQ3 measures the cost of static analysis and report comparison. The contribution is the combination of source-backed candidate admission and explicit abstention across revisions, evaluated with controlled changes and two simpler comparison policies.
+
+The unit of analysis is a decision about an existing static candidate. An alert records what an analyzer observed under a particular input and configuration. A fix is a statement about the application that may require tests, a policy specification, or deployment evidence. The prototype can support an alert comparison from its saved records. We use the term no longer reported because it gives the maintainer a precise statement about the output and leaves the remaining security judgment visible.
+
+The workflow targets developers returning to a codebase after a revision. It assumes the analysis host and its saved records are trusted. It does not address a party who can rewrite those records. Uploaded requirements and generated commentary can help a maintainer describe intent. Only the source snapshot supplies the text needed to satisfy evidence checks.
+
+\section{Limitations Of Previous Work}
+\subsection{Graph-based analysis and evidence interchange}
+Security-oriented static data-flow analysis has long represented a potential weakness as a relationship between data sources and sensitive operations \cite{r3}. Code property graphs combine syntax, control flow and data dependence to support structural queries \cite{r4}. the prototype builds a narrower, application-specific graph around recognized Express routes, functions and operations. The reduced scope supports route-centered evidence and bounded traversal. It also limits the findings to the structures recoverable by the parser and supported adapters.
+
+\subsection{Rule engines, coverage, and evaluation}
+CodeQL and Semgrep provide query and rule analysis \cite{r5}, \cite{r6}. SARIF specifies interoperable locations, code flows and baseline states \cite{r7}. FindBugs research tracked warnings using progressively less restrictive matching \cite{r8}. Later work studied source changes and manual labels in warning evolution \cite{r9}. GitHub uses fingerprints to track alerts when lines move and documents limitations when file paths change \cite{r10}. We isolate a complementary question: when does coverage support an inference from the absence of an otherwise linkable alert? The line-based experimental baseline is deliberately simple and does not represent these external tools.
+
+Labeled static-analysis corpora provide repeatable comparisons. The NIST Software Assurance Reference Dataset documents the trade-offs between synthetic cases and examples drawn from production software \cite{r11}. Small constructed cases can isolate a particular behavior and simplify adjudication. They leave application diversity, framework coverage and real-world prevalence uncertain. We use a fixed internal manifest and keep results from that manifest separate from the timing study and software regressions.
+
+Matching and coverage answer distinct questions. Matching says whether two records likely refer to the same operation. Coverage says whether an absent record is interpretable. A matcher can preserve a warning across shifted lines, yet it will still infer disappearance if the next report is empty because extraction failed. The study compares these choices in stages so line-movement errors can be attributed to identity and missing-inventory errors to the coverage decision.
+
+Rule scope also matters when evidence is limited. A route-level alert is tied to a resolved handler and its operation. A file-level alert, such as a credential-like literal, may have no route at all. Evaluation that treats every absent route as unanalyzed would misrepresent the file-only family. Evaluation that ignores routes would miss a failure mode for the other families.
+
+\section{Motivation}
+An engineering review needs to answer three distinct questions about an alert. What operation was observed? Which source locations support that observation? Was the relevant operation within the supported analysis after the revision changed? The first question motivates the typed application graph. The second motivates two admission checks, one for the evidence types required by a rule and one for the excerpt recorded at each location. The third motivates a comparison policy that preserves uncertainty when the evidence base changes. The design targets local source review by a developer who can evaluate the report against application intent and deployment conditions.
+
+Consider two scans of a supported route. A maintainer adds blank lines above the operation, leaving its source excerpt intact. A position-based matcher may split one continuing report into two events. In a different revision the parser can no longer resolve the handler, so both a position matcher and an operation matcher see an empty result. The appropriate outputs differ. The first should preserve the observation, while the second should attach an unknown state to the previous report until relevant analysis is restored.
+
+A comparable ambiguity occurs when a file moves. An operation can still exist under a new path, but saved references and coverage are keyed to distinct paths. The prototype leaves the comparison unresolved rather than pairing by title or rule alone. The experiment records duplicate and split identities as separate outcomes so this conservatism is visible in the evaluation.
+
+We treat the repository, uploaded documents and model output as distinct inputs with different roles. The revision-backed source determines admissible evidence. Business-context uploads can help a reviewer state the intended constraints. Generated explanations are checked for references and are presented with the deterministic record. The analysis host and saved scan record are within the trusted computing boundary for this study.
+
+\section{Proposed Methodology}
+\subsection{Processing architecture}
+The service resolves a selected repository to a commit and inventories eligible source under size and file-count caps. A time-limited subprocess loads Tree-sitter grammars and extracts supported JavaScript and TypeScript structures \cite{r12}. The graph contains routes, handlers, request-derived inputs and affected operations or resources. Edges record relationships such as calls, reads, writes and mutations. A coverage record captures the extracted scope, including unresolved handlers and warnings about unsupported input.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{review-figure-1.png}
+\caption{Static-analysis architecture. Dashed arrows show the optional advisory path.}
+\end{figure}
+\subsection{Evidence admission and revision comparison}
+Candidate admission has two checks. Let E be the evidence records supplied with a candidate and R(r) the evidence kinds required by rule r. The rule gate requires R(r) to be a subset of the observed kinds. For an object-scope candidate, the required kinds are a route and a lookup. A sensitive-write candidate requires a route and a mutation. A recognized identity-scope predicate on a supported lookup can prevent an object-scope candidate from being emitted. For sensitive writes, named calls recorded from declared policy remain observations, with semantic enforcement unresolved.
+
+Each evidence record carries an identifier, relative file path, inclusive line interval, kind and redacted excerpt. The source verifier checks the bounds in the snapshot and compares the stored excerpt with the corresponding source text after the same redaction transform. The result demonstrates that the excerpt can be recovered from the analyzed snapshot. Interpretations about runtime policy and caller identity require further evidence. The decision ledger preserves rule identity, required and observed evidence kinds, control observations and unresolved conditions. Curated guidance can accompany a retained finding. Uploaded business documentation is stored separately as untrusted context and supplies no finding evidence.
+
+The path builder walks bounded graph edges and attaches evidence identifiers to steps when their locations intersect evidence intervals. A comparison key combines rule, route or scope, relative file, and normalized operation. The comparison service first checks common target eligibility, analysis compatibility and relevant coverage. It reports unique compatible pairs as persistent or changed. A one-sided finding may be introduced or no longer reported. A duplicated key, missing metadata, analysis limits or absent relevant coverage yields unknown. This keeps a location shift from being treated as a new finding solely because a line number changed.
+
+The current compatibility predicate requires equal, nonempty manifest entries for algorithm version, baseline-rule digest, dependency versions and Studio schema version. A comparison requires distinct scan identifiers from the same repository or recognized fixture family. Each witness needs its source file present and its rule evaluated in both scans. Route-scoped witnesses additionally require a resolved matching route in both scans. Any scan-wide warning or partial baseline error can prevent a decision even when the witness looks locally intact.
+
+The semantic key combines the rule, route or scope, relative path and operation. The matched signature compares severity, whitespace-normalized evidence excerpts by kind, and policy observations. Human review text, model prose and line offsets are outside that signature. Duplicate keys abstain because multiple matching candidates compete for one identity. Renames can yield two separate unknown rows because the tool does not reconcile moved paths.
+
+The path viewer marks the difference between extracted structure and evidence-bearing steps. It associates a node with an evidence identifier when the source location intersects a recorded interval. A step without this association still represents graph structure. The traversal is bounded, and a path can be absent or incomplete when the budget is reached. These indicators matter because the graph is a source-level abstraction without branch-feasibility proof.
+
+The record of an observed control and the status of a finding are independently visible. For example, a saved scan can show an identity-scope observation alongside a no-longer-reported candidate. A change in reported status does not by itself prove that an access-control rule now holds in deployment. The interface preserves the warning when the underlying route or file is unavailable in one of the scans.
+
+\section{Implementation}
+The prototype uses a Next.js frontend and a FastAPI service with a bounded in-process queue. The analysis worker uses Tree-sitter and returns a typed report to the service. SQLAlchemy stores scan records using SQLite or PostgreSQL. The retained analysis manifest records the commit, source digests and applicable analysis versions. Repository code is never launched. The model-free pipeline produces candidates, evidence, paths and comparisons. A configured local model can add advisory commentary. The service validates the expected response structure and checks explicit evidence references. It retains the deterministic finding when the advisory check fails. The repository includes the evaluator, manifest and regression suite used in this study \cite{r13}.
+
+Supported source ingestion is capped at 2,000 files, 500 KB per file and 20 MB in total. The parser subprocess has a 120-second timeout. The comparison service groups persisted records by semantic key and requires compatible scan metadata. The path viewer presents ordered extracted steps with source links where available. It labels steps without matching evidence and avoids inferring an execution sequence from static structure. Review status and rationale remain tied to the originating scan.
+
+Persisting the scan graph, decision ledger and version manifest together lets the comparison run on saved reports without loading an inference model or fetching code again. It also makes comparison sensitive to the stored fields. Compatible reports can differ in settings outside the compatibility predicate, so equality of the manifest keys is an implementation prerequisite and a limited basis for claiming comparable coverage.
+
+\section{Results}
+\subsection{Evaluation set}
+The version 1 manifest contains 12 hand-authored cases. Six are regression cases from three paired fixtures covering object authorization, injection and literal credentials. Six additional cases are frozen in the repository, including a sensitive-write case and a case outside the supported route model. The frozen subset is useful for repeatability but was authored for the project. Its labels have no independent reviewer.
+
+We ran the evaluator at the recorded revision with Python 3.11.9 on Windows 11 (build 26300), on an Intel Core i7-13650HX. The manifest SHA-256 begins d064af57b36f914c. The evaluator invokes the in-process engine using saved file maps or bundled fixture inventories. Model inference, retrieval, Semgrep and the HTTP stack were outside this evaluation. To test evidence integrity, we verified each emitted candidate, then independently changed the first evidence record’s file path, end line, or excerpt and reran the verifier for each altered copy.
+
+\subsection{Controlled comparison corpus}
+The primary corpus crosses four bundled fixture families with eleven scripted source or report changes. The families cover object scope, sensitive writes, injection and literal credentials. Each ordered pair has one prespecified focal candidate. The scenario labels were stored before scoring and describe the intended comparison outcome. No historical repository pairs were independently annotated. Source-line shifts and path moves are generated from fixture inventories and reanalyzed. Changes in severity, ambiguity and analysis metadata are report-level interventions.
+
+The positive controls include unchanged records, a source line shift, a same-identity severity change, a covered disappearance and a covered introduction. The conditions expected to yield unknown are missing relevant inventory, a different rule digest, duplicate identity, path rename and absent rule coverage. An unrelated warning is labeled persistent because it leaves the focal evidence and applicable scope unchanged. The rename is evaluated from the baseline witness, and any new-side output is recorded as an extra row.
+
+The line baseline groups warnings by rule, evidence file and start line and applies the production signature for linked rows. It abstains on duplicate keys. The identity-only comparison uses the production semantic key and duplicate handling while disabling compatibility and coverage in the harness. The full variant executes the production comparison unchanged. The three conditions receive the same precomputed reports and differ in the matching and admissibility decisions, so detector behavior is held constant.
+
+The design does not characterize all types of repository change. The source scenarios use deterministic path and position transformations so each input can be regenerated. Metadata changes model conditions visible to the comparator after source analysis. They do not measure how frequently the parser naturally loses coverage. Using both intervention types tests the interface between analysis and comparison while keeping the causal change identifiable.
+
+\subsection{Metrics}
+The regression evaluator matches expected and returned rule IDs as multisets within each case. This establishes rule-instance agreement. An operation-level label is unavailable, so a correct rule can match even when the reported source location is disputed. An unsupported route case contributes no true negative.
+
+For timing, we generated 10, 25, 50, 100 and 200 files, each declaring one independent Express GET status route returning a constant JSON object. We ran a direct in-process call on preloaded strings and called the normal worker on the same files saved to disk. The worker timing includes process launch, inventory, analysis, JSON serialization, and decoding into the returned result. Each condition used three warm-ups and 21 timed repetitions. We shuffled the timed conditions with seed 20261207, ran them serially, and measured elapsed wall time. We report the median and nearest-rank 95th percentile. The benchmark checked resolved route count and zero findings on every execution.
+
+For RQ1 we report exact focal-row agreement across 44 cases, decided cases, correct decisions among the decided cases, total abstentions, incorrect disappearances and extra output rows. An abstention matches an expected unknown and is deemed avoidable when the scenario supplies a decidable label. A disappearance is incorrect whenever the prespecified label is different. Additional rows are counted separately to keep one scored observation per pair.
+
+For RQ2 we test offsets by moving the source and all cited ranges together, and by leaving the ranges stale after moving the source. We then substitute a self-consistent excerpt from a distinct file while leaving the candidate interpretation unchanged. For RQ3 we time 31 shuffled batches of all 44 already prepared pairs, after three warm-up batches. The comparison p95 is the 30th sorted value, with no acquisition, detector or persistence work in the timed loop.
+
+\subsection{Measured outcomes}
+The line baseline gives 24 exact outcomes and produces 20 incorrect disappearances. Four disappearances follow line movement. Matching by operation restores those four links and gives the identity-only variant 28 exact outcomes. Its remaining 16 incorrect disappearances follow incompatible rule metadata, missing inventory, absent rule coverage or a path rename. In each group, matching alone is insufficient to interpret the missing counterpart.
+
+The complete configuration gives 40 exact outcomes. All 20 decided cases match the scenario labels, with zero incorrect disappearances. Of the 24 abstentions, 20 are expected unknown outcomes. In four unrelated-warning cases the full policy withholds a persistent decision. This quantifies the cost of using any scan warning as a conservative guard. The result is high conditional agreement on a limited subset, so the abstention denominator is essential.
+
+Each family has six, seven and ten exact outcomes out of eleven for the line, identity-only and full configurations. The line baseline emits eight extra rows across the 44 pairs. The identity-only and full variants each emit four. All four extra full-comparison rows come from renamed paths and are unknown. These results show why one-sided event counts should be read alongside focal-row agreement. A conservative decision can avoid an erroneous disappearance and still leave a reviewer with two records to reconcile.
+
+\begin{table}[!t]
+\caption{Focal decisions across 44 controlled cases}
+\centering\footnotesize\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Method & Exact & Decided & Correct\textsuperscript{1} & Abstain & False abs. \\
+\midrule
+Rule–file–line & 24 & 40 & 20 & 4 & 20 \\
+Semantic only & 28 & 40 & 24 & 4 & 16 \\
+Full comparison & 40 & 20 & 20 & 24 & 0 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\raggedright\scriptsize \textsuperscript{1} Correct among decided cases. False abs. counts incorrect no-longer-reported decisions.\par
+\end{table}
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{review-figure-2.png}
+\caption{Focal outcomes by comparator. Extra rows are excluded.}
+\end{figure}
+\subsection{Interpretation of source evidence}
+All six bundles were accepted when source and intervals moved together. All six were rejected when the intervals remained stale. The verifier also accepted the self-consistent alternate file and excerpt in all six bundles. A verifier that checks correspondence has no basis to reject that substitution on semantic grounds. The test exposes the boundary clearly: recovering an excerpt from the snapshot does not prove that its content establishes the candidate.
+
+The regression manifest matched all six expected rule instances and produced no extra instances. Eleven of twelve cases were supported. These are regression outcomes against project-authored labels. All six original evidence bundles passed verification. Changing a file path, line bound or excerpt independently caused all 18 altered bundles to be rejected.
+
+The local software suite recorded 91 passes and one skipped PostgreSQL integration test. Its checks include persistence, export, evidence path data and comparisons with partial coverage. These tests contribute no observations to the 44-case experiment.
+
+\subsection{Component cost}
+\begin{table}[!t]
+\caption{Excerpt verification and component timing}
+\centering\footnotesize\setlength{\tabcolsep}{2.3pt}
+\begin{tabularx}{\columnwidth}{@{}Xll@{}}
+\toprule
+Check or timing scope & Observed result & Denominator \\
+\midrule
+Original / shifted refs accepted & 6 / 6 each & 6 each \\
+Invalid edits rejected & 18 / 18 & 18 edits \\
+Stale ranges rejected & 6 / 6 & 6 bundles \\
+Consistent substitutes accepted & 6 / 6 & 6 bundles \\
+Direct analysis p50, 10 $\to$ 200 & 2.30 $\to$ 41.86 ms & 21 per size \\
+Worker p50, 10 $\to$ 200 & 439.97 $\to$ 536.62 ms & 21 per size \\
+44-pair batch p50 / p95 & 53.97 / 58.23 ms & 31 batches \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright\scriptsize Shifted references use consistently updated source and intervals. Timing ranges show the 10- and 200-file endpoints.\par
+\end{table}
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{review-figure-3.png}
+\caption{Median and 95th-percentile latency by execution mode. Panels use separate vertical scales.}
+\end{figure}
+The 20-fold increase in both files and routes raised median direct analysis from 2.30 to 41.86 ms and median worker time from 439.97 to 536.62 ms (Table I and Fig. 3). The large separation between their medians on small inputs is consistent with the scope of the worker measurement, which includes a fresh Python process along with file inventory and report transfer. The measurement does not attribute the gap to individual worker operations. Each route in this workload is independent, so the growth observed here characterizes simple parsing and graph construction.
+
+The 44-pair batch had a median of 53.97 ms and a nearest-rank p95 of 58.23 ms. This includes matching, graph indexing, collecting related control observations, and returning the structured result. It uses fixture-sized saved reports. The parser microbenchmark and the comparison batch both exclude source retrieval, advisory inference, persistence and the browser, so the figures should be interpreted as component costs.
+
+The timing protocols use different units. The parser study times one input at a specified size. The comparison study times a batch of saved scan pairs. Neither measures an end-to-end browser review or target repository retrieval.
+
+\section{Discussion And System Limitations}
+The labels describe the intended outcomes of controlled transformations. Four reused fixture families underlie all 44 observations, and several scenarios directly exercise known policy branches. The scenario frequencies cannot estimate how often teams encounter those conditions. The experiment reports exact counts and does not treat the cases as independent draws from an application population.
+
+The parser supports a subset of Express and common data-operation patterns. Dynamic route assembly, aliasing, external access controls and database policies can limit coverage. Traversal bounds restrict saved paths, and a source-linked path records extracted structure. It does not establish branch feasibility or runtime reachability. In cross-revision comparison the operation key can become ambiguous or change after a rename. Compatibility and coverage checks intentionally leave such comparisons unresolved when matching evidence is insufficient.
+
+The strongest trade-off is between preserving a helpful conclusion and avoiding an unsupported one. A later comparator could attach each warning to an affected file, rule, or route and then abstain only where it intersects a witness. The four unrelated-warning cases motivate testing that approach. It remains unmeasured. Likewise, repository rename metadata could improve identity across paths, but the comparison would need a criterion for cases that mix a move with an operation change.
+
+Construct validity depends on the selected evidence anchor. A position-based key can split identity after a line shift, while a semantic key can collapse multiple operations under the same identifiers. The duplicate case detects one such ambiguity but does not quantify the prevalence of collisions. Controlling the focal row and reporting extra rows separately avoids interpreting output cardinality as a direct count of underlying issues.
+
+External validation would preselect revision pairs from eligible Express repositories and have two reviewers independently label operation locations, persistence, and coverage before seeing comparator output. Reports should retain disagreements, adjudication decisions and cases outside scope. A reviewer study would address time-to-resolution and whether uncertainty changes decisions. Neither was conducted. The release materials contain the frozen controlled manifest, source digests, scripts, environment and raw measurements needed for a separate team to extend the evaluation.
+
+\section{Conclusion}
+The prototype couples deterministic source-excerpt verification with an explicit rule for abstaining across incompatible or incomplete scans. Semantic matching corrected the false disappearances due to line motion. Coverage checks removed the remaining false disappearances in the focal cases and withheld four otherwise persistent comparisons with unrelated warnings.
+
+The excerpt check rejected stale references while accepting self-consistent substitute text. Its guarantee is correspondence with the scanned source. The comparison checks qualify which revision conclusions the saved analyses can support. Independent repository histories and a reviewer study are required to measure generalizability and triage effectiveness.
+
+\begin{thebibliography}{13}
+\bibitem{r1} OWASP Foundation, “API1:2023 Broken Object Level Authorization,” OWASP API Security Top 10, 2023. \url{https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/}
+\bibitem{r2} MITRE, “CWE-639: Authorization Bypass Through User-Controlled Key,” Common Weakness Enumeration. \url{https://cwe.mitre.org/data/definitions/639.html}
+\bibitem{r3} V. B. Livshits and M. S. Lam, “Finding security vulnerabilities in Java applications with static analysis,” in Proc. 14th USENIX Security Symp., 2005, pp. 271–286.
+\bibitem{r4} F. Yamaguchi, N. Golde, D. Arp, and K. Rieck, “Modeling and discovering vulnerabilities with code property graphs,” in Proc. IEEE Symp. Security and Privacy, 2014, pp. 590–604, doi: 10.1109/SP.2014.44.
+\bibitem{r5} GitHub, “About code scanning with CodeQL,” GitHub Docs. \url{https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-code-scanning}
+\bibitem{r6} Semgrep, “Overview of taint analysis,” Semgrep Docs. \url{https://docs.semgrep.dev/writing-rules/data-flow/taint-mode/overview}
+\bibitem{r7} OASIS, Static Analysis Results Interchange Format (SARIF), Version 2.1.0, OASIS Standard, Mar. 2020.
+\bibitem{r8} J. Spacco, D. Hovemeyer, and W. Pugh, “Tracking defect warnings across versions,” in Proc. MSR, 2006, pp. 133–136, doi: 10.1145/1137983.1138014.
+\bibitem{r9} J. Li and J. Yang, “Tracking the evolution of static code warnings: The state-of-the-art and a better approach,” arXiv:2210.02651, rev. 2024. \url{https://arxiv.org/abs/2210.02651}
+\bibitem{r10} GitHub, “SARIF support for code scanning,” GitHub Docs. \url{https://docs.github.com/en/code-security/reference/code-scanning/sarif-files/sarif-support}
+\bibitem{r11} P. E. Black, The Software Assurance Reference Dataset (SARD), NIST IR 8561, Jan. 2025, doi: 10.6028/NIST.IR.8561.
+\bibitem{r12} Tree-sitter, “Introduction,” Tree-sitter Documentation. \url{https://tree-sitter.github.io/tree-sitter/}
+\bibitem{r13} Anonymous study artifact, controlled case manifest and reproduction scripts. A metrics supplement accompanies the manuscript. Identifying repository details are withheld for review.
+\end{thebibliography}
+\end{document}

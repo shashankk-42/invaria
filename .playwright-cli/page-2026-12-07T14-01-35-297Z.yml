@@ -1,0 +1,176 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - link "Skip to content" [ref=e3] [cursor=pointer]:
+      - /url: "#main-content"
+    - navigation "Main navigation" [ref=e4]:
+      - link "Invaria home" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - text: invaria
+      - generic [ref=e6]:
+        - link "Overview" [ref=e7] [cursor=pointer]:
+          - /url: /
+        - link "Product" [ref=e8] [cursor=pointer]:
+          - /url: /product
+        - link "INVARIANT" [ref=e9] [cursor=pointer]:
+          - /url: /invariant
+        - link "Customers" [ref=e10] [cursor=pointer]:
+          - /url: /customers
+        - link "Pricing" [ref=e11] [cursor=pointer]:
+          - /url: /pricing
+      - link "Open workspace" [ref=e12] [cursor=pointer]:
+        - /url: /workspace
+  - main [ref=e16]:
+    - generic [ref=e17]:
+      - generic [ref=e18]:
+        - generic [ref=e19]: INVARIANT-POWERED BUSINESS RISK REVIEW
+        - heading "Protect the business logic that makes your product work." [level=1] [ref=e21]
+        - paragraph [ref=e22]: Invaria connects observed code paths to the product operations they could affect, then gives every reviewer the evidence needed to make a confident call.
+        - generic [ref=e23]:
+          - link "Try the local preview" [ref=e24] [cursor=pointer]:
+            - /url: /workspace?lens=business
+          - link "Meet INVARIANT" [ref=e28] [cursor=pointer]:
+            - /url: /invariant
+        - generic [ref=e31]: Evidence-first. Local model. Human-reviewed.
+      - generic "Illustrative authorization fixture report" [ref=e33]:
+        - generic [ref=e34]:
+          - generic [ref=e39]: invaria / workspace
+          - generic [ref=e40]: ILLUSTRATIVE REPORT
+        - generic [ref=e41]:
+          - complementary [ref=e42]:
+            - generic [ref=e43]: invaria
+            - generic [ref=e44]:
+              - text: Findings
+              - generic [ref=e47]: "1"
+            - generic [ref=e48]: Security graph
+            - generic [ref=e53]: Coverage & audit
+            - generic [ref=e59]: YOUR CODE. YOUR CONTEXT.
+          - generic [ref=e60]:
+            - generic [ref=e61]:
+              - generic [ref=e62]:
+                - generic [ref=e63]: AUTHORIZATION FIXTURE
+                - heading "Every finding. A clear reason." [level=3] [ref=e64]
+              - generic [ref=e65]: Complete
+            - generic [ref=e68]:
+              - generic [ref=e69]:
+                - strong [ref=e70]: "01"
+                - generic [ref=e71]: Potential finding
+              - generic [ref=e72]:
+                - strong [ref=e73]: "02"
+                - generic [ref=e74]: Evidence references
+              - generic [ref=e75]:
+                - strong [ref=e76]: "01"
+                - generic [ref=e77]: Endpoint mapped
+            - generic [ref=e82]:
+              - strong [ref=e83]: More context. Better decisions.
+              - paragraph [ref=e84]: Understand the product before you investigate the risk.
+            - generic [ref=e85]:
+              - generic [ref=e90]:
+                - strong [ref=e91]: Who can access this order?
+                - paragraph [ref=e92]: GET /api/orders/:id · controller.ts
+              - generic [ref=e93]: HIGH
+            - generic [ref=e97]:
+              - generic [ref=e98]: "03"
+              - code [ref=e99]: const order = await Order.findByPk(req.params.id);
+            - generic [ref=e100]:
+              - generic [ref=e101]: Source references checked
+              - generic [ref=e104]: Ready for human review
+      - generic [ref=e105]:
+        - generic [ref=e106]: FROM CODE PATH TO BUSINESS CONSEQUENCE
+        - generic [ref=e107]: Designed for people who ship product
+    - region "Invaria capabilities" [ref=e110]:
+      - generic [ref=e111]: BUILT FOR A REVIEW THAT CONNECTS
+      - generic [ref=e112]: Source paths
+      - generic [ref=e117]: Evidence gates
+      - generic [ref=e123]:
+        - generic [ref=e124]: ◇
+        - text: Local Gemma
+      - generic [ref=e125]: Human decisions
+    - generic [ref=e129]:
+      - generic [ref=e130]:
+        - generic [ref=e131]: BEYOND A LINE NUMBER
+        - heading "Show the operation. Explain the exposure." [level=2] [ref=e132]: Show the operation.Explain the exposure.
+      - paragraph [ref=e133]: A generic finding says a line of code looks risky. Invaria shows the request path, the sensitive product operation, the potential business consequence, and the exact evidence behind that review.
+    - region "Why Invaria" [ref=e134]:
+      - article [ref=e135]:
+        - generic [ref=e136]: "01"
+        - heading "Reason about product rules." [level=3] [ref=e142]
+        - paragraph [ref=e143]: INVARIANT looks for request-controlled changes to sensitive values and states—the operations your customers, revenue, and product promises depend on.
+        - link "How INVARIANT works" [ref=e144] [cursor=pointer]:
+          - /url: /invariant
+      - article [ref=e148]:
+        - generic [ref=e149]: "02"
+        - heading "Keep every claim inspectable." [level=3] [ref=e155]
+        - paragraph [ref=e156]: Potential risks stay connected to the route, operation, evidence gate, assumptions, and controls a reviewer can actually inspect.
+        - link "How INVARIANT works" [ref=e157] [cursor=pointer]:
+          - /url: /invariant
+      - article [ref=e161]:
+        - generic [ref=e162]: "03"
+        - heading "Explain the consequence clearly." [level=3] [ref=e168]
+        - paragraph [ref=e169]: Local Gemma translates evidence into advisory business context. It never turns a possibility into proof.
+        - link "How INVARIANT works" [ref=e170] [cursor=pointer]:
+          - /url: /invariant
+    - generic [ref=e174]:
+      - generic [ref=e175]:
+        - generic [ref=e176]: ONE SCAN. TWO LENSES.
+        - heading "Business clarity with technical proof." [level=2] [ref=e177]: Business claritywith technical proof.
+        - paragraph [ref=e178]: Start with what the risk could mean, then move directly into the evidence.
+      - generic [ref=e179]:
+        - article [ref=e180]:
+          - generic [ref=e181]: "01"
+          - generic [ref=e182]:
+            - heading "Map the product path." [level=3] [ref=e183]
+            - paragraph [ref=e184]: Bring a supported repository. Invaria maps routes, inputs, operations, and data access.
+        - article [ref=e187]:
+          - generic [ref=e188]: "02"
+          - generic [ref=e189]:
+            - heading "Test an invariant." [level=3] [ref=e190]
+            - paragraph [ref=e191]: INVARIANT applies an evidence gate before a candidate becomes a review-ready potential risk.
+        - article [ref=e194]:
+          - generic [ref=e195]: "03"
+          - generic [ref=e196]:
+            - heading "Choose the next step." [level=3] [ref=e197]
+            - paragraph [ref=e198]: Business risk gives the plain-language consequence; technical evidence provides the source trail.
+    - generic [ref=e202]:
+      - generic [ref=e203]:
+        - generic [ref=e204]: WHO IT IS FOR
+        - heading "Built around the operations your product cannot get wrong." [level=2] [ref=e205]: Built around the operationsyour product cannot get wrong.
+      - generic [ref=e206]:
+        - article [ref=e207]:
+          - heading "AI-built SaaS" [level=3] [ref=e211]
+          - paragraph [ref=e212]: Move quickly without losing sight of tenant boundaries, ownership, and server-side rules.
+        - article [ref=e213]:
+          - heading "Commerce & marketplaces" [level=3] [ref=e218]
+          - paragraph [ref=e219]: Review the sensitive paths around discounts, inventory, orders, refunds, and account balances.
+        - article [ref=e220]:
+          - heading "Regulated products" [level=3] [ref=e223]
+          - paragraph [ref=e224]: Give security and product reviewers one evidence trail for the business operations that matter.
+      - link "See the customer fit" [ref=e225] [cursor=pointer]:
+        - /url: /customers
+    - generic [ref=e230]:
+      - generic [ref=e231]:
+        - generic [ref=e232]: CLARITY STARTS HERE
+        - heading "Protect the logic. Keep the evidence." [level=2] [ref=e233]
+        - paragraph [ref=e234]: Bring a repository. Leave with a clearer next step.
+      - link "Start an analysis" [ref=e235] [cursor=pointer]:
+        - /url: /workspace
+  - contentinfo [ref=e239]:
+    - generic [ref=e240]:
+      - link "invaria" [ref=e241] [cursor=pointer]:
+        - /url: /
+      - paragraph [ref=e242]: Protect the business logicthat makes your product work.
+      - navigation "Footer navigation" [ref=e243]:
+        - link "Product" [ref=e244] [cursor=pointer]:
+          - /url: /product
+        - link "INVARIANT" [ref=e245] [cursor=pointer]:
+          - /url: /invariant
+        - link "Customers" [ref=e246] [cursor=pointer]:
+          - /url: /customers
+        - link "Pricing" [ref=e247] [cursor=pointer]:
+          - /url: /pricing
+        - link "Workspace" [ref=e248] [cursor=pointer]:
+          - /url: /workspace
+    - generic [ref=e249]:
+      - generic [ref=e250]: © 2026 Invaria
+      - generic [ref=e251]: Built for evidence. Designed for people.
+      - generic [ref=e252]: Local-first · Developer preview
+  - alert [ref=e253]

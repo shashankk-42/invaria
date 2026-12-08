@@ -1,6 +1,6 @@
 # Invaria
 
-Invaria reviews public JavaScript and TypeScript repositories for potential authorization, business-flow, injection, and credential risks. It maps supported Express routes to source evidence, presents business and technical review views, and saves human decisions. Optional local Gemma review adds advisory context.
+Invaria reviews public JavaScript and TypeScript repositories for potential authorization, business-flow, injection, and credential risks. It also examines saved Cisco Packet Tracer `.pkt` networks for inventory, topology, and explicit configuration issues. It maps evidence, presents review views, and saves human decisions. Optional local Gemma review adds advisory context.
 
 The security decision policy is **INVARIANT** (Invariant-based Networked Verification and Attack-path Reasoning). Its implementation and the next evaluation gates are described in [docs/INVARIANT_ENGINE.md](docs/INVARIANT_ENGINE.md).
 
@@ -81,6 +81,11 @@ Local and Docker APIs can run concurrently on their different ports. **Use one A
 4. Enable **Include Gemma evidence review** and rerun a vulnerable fixture. The advisory review appears alongside the original static evidence.
 5. Scan `https://github.com/shashankk-42/taskforge-decentralized-compute-marketplace`. Inspect its endpoint graph and coverage before reviewing candidates.
 6. Confirm or dismiss a finding with a note. Reload and export JSON or Markdown; the review remains saved.
+7. Select **Packet Tracer**, upload one saved `.pkt` file (up to 10 MB), and optionally attach network requirements. Review **Overview / Topology / Devices / Findings / Coverage & audit**. The decoder is pinned, but compatibility has not yet been checked against authentic Packet Tracer files; provide versioned samples before relying on a supported-version claim.
+
+### Packet Tracer decoder setup
+
+The Windows/macOS/Linux development scripts build the pinned Twofish decoder library when they start (requires `gcc`, `clang`, or `tcc`). Docker builds it into the API image. To build it manually, run `.venv/Scripts/python.exe -m invaria.network.build_decoder` on Windows or `.venv/bin/python -m invaria.network.build_decoder` on macOS/Linux. The `.pkt` file is deleted after analysis; the report retains the artifact hash, decoder provenance, and redacted configuration excerpts. `.pka` activities, `.pkz` packages, simulation, and reachability/policy reasoning are outside this release.
 
 ## Optional business documentation
 
@@ -115,6 +120,11 @@ Public GitHub URL or bundled fixture
   → Evidence/reference verification
   → SQLAlchemy persistence (PostgreSQL or local SQLite)
   → Next.js dashboard, review feedback, JSON/Markdown report
+
+Saved Packet Tracer .pkt + optional untrusted requirements
+  → bounded upload + SHA-256 → isolated pinned decoder → bounded XML validation
+  → normalized device/interface/VLAN/subnet/link model + redacted configuration evidence
+  → NET001–NET003 rules + optional evidence-bound Gemma review → report/review/export
 ```
 
 | Component | Implementation |
@@ -141,6 +151,7 @@ Uploaded document metadata and bounded extracted text are retained in a separate
 - **Injection:** direct request input and basic local aliases reaching query text, eval or shell execution. Separate SQL value parameters are treated differently from executable statement text.
 - **Secrets:** credential-like string assignments with redacted evidence. A candidate may be a test credential and requires review.
 - **Parsing:** static Express routes, basic named handlers and relative imports, bounded local call following, route prefixes for simple mounts, Prisma/SQL schema names.
+- **Packet Tracer:** saved-network inventory, explicit physical links, interface addresses/VLANs when present, and explicit Telnet, cleartext-credential, and SNMP write-community observations. It does not establish that a device is live or reachable, and a physical link is not an attack path. Decoder compatibility remains unverified until authentic versioned samples are checked against Packet Tracer itself.
 
 The engine is **not a complete interprocedural taint or state-machine analyzer**. Dynamic routers, complex module exports, parameter passing across functions, post-query authorization guards, full control-flow dominance, database row policies, custom sanitizers, external identity providers, semantic validation of business controls, and multi-step state transitions may be missed. Unsupported handlers and parsing failures are reported in coverage. A zero-finding result is not a security certificate.
 

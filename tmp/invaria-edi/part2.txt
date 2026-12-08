@@ -1,0 +1,166 @@
+# 5 PROJECT PLAN
+## 5.1 Project Estimate
+### 5.1.1 Reconciled Estimates
+The planning estimate groups work into source analysis, implementation, review and evaluation. It is a reconstructed effort estimate for an academic prototype. The minimum demonstration covers bounded input, persistent analysis, verified evidence and export. Optional model work is estimated separately from the deterministic acceptance path.
+@table estimates
+### 5.1.2 Project Resources
+Resources include the four student contributors, their guide, a local workstation, Docker and PostgreSQL, the Invaria repository, bundled fixtures and the research artifacts. Optional model weights support advisory output.
+## 5.2 Risk Management
+### 5.2.1 Risk Identification
+The most important engineering risks are incomplete extraction, unsupported conclusions from advisory text, and mismatched analysis across revisions. Operational risks include oversized inputs, a stalled model, database unavailability and interrupted jobs. Academic risks include overstating controlled results, reproducing misleading illustrations and confusing a paper draft with a publication.
+
+### 5.2.2 Risk Analysis
+Incomplete coverage is significant because a scan can otherwise appear clean when the relevant operation was never evaluated. A fabricated or misplaced source location undermines reviewability. A version incompatibility can turn the loss of a candidate into a misleading disappearance. Resource failures affect both the availability of the workstation and the quality of a demo.
+@table risks
+## 5.2.3 Overview of Risk Mitigation, Monitoring and Management
+The processing path mitigates resource risks with file limits, bounded worker execution and a queued status model. It mitigates incorrect source claims through excerpt checks and explicit reference verification. Compatibility and coverage checks keep some revision comparisons from producing unsupported decisions. Separating model output from deterministic data reduces the consequence of unreliable commentary.
+
+Monitoring in the prototype relies on health endpoints, model availability, scan status, worker events, warnings, and the saved audit record. A failed stage is investigated before retrying. Persistence permits a reviewer to distinguish a failed job from an older completed report. For a scheduled academic demonstration, the team should confirm the API and database, open a completed fixture and check that the screenshots correspond to the claimed configuration.
+
+Residual risks remain in unsupported routers, external policies and uncertain model interpretation. Scope warnings can also be too broad and lead to extra abstentions. These residual issues are reviewed as future work rather than hidden by a broader success claim. The project uses negative controls, paired fixtures and exported evidence to detect regressions in the mechanisms already implemented.
+## 5.3 Project Schedule
+### 5.3.1 Project Task Set
+The reconstructed task set starts with scope definition and a source inventory, then builds extraction and the analysis model. The next tasks are evidence admission, report storage and workspace review. Investigation Studio depends on the stored graph, analysis manifest, coverage and finding schema. Benchmarking depends on fixed fixture labels and a repeatable measurement harness.
+
+### 5.3.2 Task Network
+A project work item can run in parallel when its inputs are defined. For example, presentation design can begin before model enrichment, but a real evidence view depends on the scanner report contract. Comparison requires saved scans and compatible metadata. Evaluation depends on stable versions of both the record format and the comparison behavior.
+@fig tasks
+The main dependency chain runs through inventory, extraction, verified finding, saved review and comparison. Optional guidance and explanatory models support the review branch. They are outside the deterministic critical path.
+## 5.3.3 Timeline Chart
+Repository history anchors the development phases. The initial MVP was recorded on 23 September 2026. The INVARIANT and workspace update was recorded on 5 October 2026. The Investigation Studio and local workflow hardening commit was recorded on 6 December 2026. These points are revision dates. They do not certify timesheets or the dates of every intermediate activity.
+@fig timeline
+The sequence illustrates how deliverables built on one another. The early source scanner allowed paired fixture output to be reviewed. The next stage strengthened the rule and reporting basis. Studio then reused the saved data for investigation and comparison. Report preparation consolidates the implementation, known limitations, live demonstrations and measured tests.
+## 5.4 Team Organization
+### 5.4.1 Team Structure
+The EDI report records Shashank Kakad, Soham Moholkar, Omkar Kakade and Yash Pardeshi as the student team. Prof Nitin Sakhare is the faculty guide. The working plan divides responsibilities into source analysis and review, API and persistence, workspace and demonstration, and testing and documentation. Individual allocations require team confirmation wherever no signed allocation record is available.
+
+### 5.4.2 Management Reporting and Communication
+Progress can be reported by demonstrating a working slice and recording its scope. A developer identifies the change and expected result, a second reviewer checks a fixture or output, and the team records any outstanding risk. Test output and revision identifiers provide a common reference for evaluation. A pending issue remains visible until its evidence has been checked.
+@table governance
+The faculty review can use a short sequence covering objectives, components, one saved finding, one comparison, the benchmark limitations and the next iteration. The EDI certificate and publication status remain administrative records separate from technical test completion.
+# 6 PROJECT IMPLEMENTATION
+## 6.1 Overview of Project Modules
+Source intake accepts a public GitHub repository or a bundled fixture and creates a bounded source inventory. The worker parses JavaScript and TypeScript through Tree-sitter and uses recognized Express patterns to connect routes, handlers and operations. It produces candidate findings, a graph and analysis coverage.
+
+The evidence gate admits candidates with the required evidence kinds and retains redacted source references whose excerpts compare with the analyzed snapshot. The API stores the result and exposes it to the browser. The workspace provides review actions and export. Investigation Studio consumes saved records for questions, playback and comparisons. Optional guidance and model review are separate supporting components.
+@table modules
+The pipeline's stage boundaries help diagnose faults. Acquisition limits apply before analysis. Source consistency belongs to candidate admission. Version and coverage checks belong to later comparison. A problem in an optional explanation should not cause an admitted deterministic finding to disappear.
+## 6.2 Tools and Technologies Used
+Python hosts the API, service logic, source analysis and persistence. FastAPI provides typed API endpoints and response handling. Next.js and React render the workspace. Tree-sitter and the language grammars support parsing JavaScript and TypeScript. SQLAlchemy provides access to PostgreSQL or SQLite. Docker Compose packages the demonstration services.
+
+PostgreSQL is the observed running database. The pgvector extension is used in the configured retrieval arrangement. Ollama hosted the local reasoning and embedding models in the live environment, and the availability endpoint reported both capabilities ready at the start of report preparation. This readiness observation describes service availability. It does not measure model explanation quality.
+
+The test harness uses pytest for backend checks. Playwright captured the live application screens used in Chapter 8. Docker health and HTTP responses establish reachability of the observed service. The test and screenshot evidence do not imply that all containers, parser variants, operating systems or model configurations were benchmarked.
+@table toolchain
+## 6.3 Algorithm Details
+### 6.3.1 Source Intake and Typed Graph Extraction
+The service validates the source selection and acquires the source in a bounded form. In the observed configuration, source intake is capped at 2,000 eligible files, 500,000 bytes per file and 20,000,000 total source bytes. Unsupported extensions, artifacts and unsuitable paths are skipped under the inventory policy. Analysis receives eligible text under the isolated worker's timeout.
+
+Route extraction identifies supported Express declarations and selected mount relationships. The parser resolves supported handlers and local helper relationships. The engine maps these observations into typed vertices and edges, preserving relevant source coordinates. Coverage reports how much of the available structure was recognized. When a chain cannot be resolved, it remains incomplete rather than being automatically connected.
+@fig intake
+Extraction is intentionally bounded. Dynamic registration and complex call shapes can evade statically recognized patterns. The report's route count therefore supports interpretation of a scan only for the input and configuration that produced it.
+## 6.3.2 INVARIANT Candidate Admission and Excerpt Checks
+The analyzer evaluates a supported pattern and proposes a finding with evidence kinds tied to its rule. The rule policy checks for required evidence before the finding is admitted as source-backed. For an object-scope question the report can carry a route and affected lookup. Sensitive-write candidates carry the relevant mutation context. The rule-specific checks are part of why an admissible candidate has an inspectable basis.
+
+Evidence verification retrieves text by relative path and valid line interval, applies the same redaction used when collecting the excerpt and compares the result. Missing files, invalid ranges and inconsistent text fail correspondence. The stored decision record can distinguish accepted findings, observations and warnings.
+@fig gate
+This check is about source correspondence. It does not validate semantic entailment, satisfy policies enforced outside the input or show that a particular caller could reach a runtime branch. A human reviewer remains responsible for that wider assessment.
+## 6.3.3 Business Policy and Advisory Context
+A supported business-flow rule can identify a request-controlled value arriving at a sensitive state or financial mutation. A repository-local declaration can document the intended control. The analysis can record whether a named call or policy marker appears on the recognized path. Its presence alone does not establish authorization, atomicity, idempotency or policy enforcement.
+
+The document pipeline extracts bounded context such as headings and excerpts. Uploaded documents are expressly untrusted. They may describe business intent or support review questions, while candidate source evidence remains tied to the actual code snapshot. This boundary avoids treating documentation statements as proof of how a deployed system behaves.
+
+Curated guidance and local Gemma operate downstream of the deterministic finding. Embedding-based retrieval may be available in the PostgreSQL setup, with an explicitly labeled category fallback in the SQLite setup. An explanation is checked for its structure and evidence references. A rejected, unavailable or unsupported explanation leaves the original deterministic result intact. The system does not fine-tune a model as part of a scan.
+@table trust
+## 6.3.4 Investigation and Static Path Playback
+Investigation Studio accepts a supported intent and parameters for a route, resource or optional baseline. It derives the answer from stored findings, coverage and graph data. If the question could refer to multiple entities, the interface requests a selection. The returned conclusion distinguishes an observed fact, a candidate requiring review or unknown.
+
+The path builder traverses supported relationships from the selected graph start. It limits traversal to eight hops and 5,000 visits in the default traversal routine and returns a bounded set of paths. A source evidence identifier attaches when the step location lies within an available interval. A path can contain extracted structural context without excerpts at every step. The UI distinguishes such context in playback and retains manual navigation.
+@fig path
+The step list is a static projection for review. It does not record network traffic or represent an executed request. Disconnected nodes are not joined to make a plausible-looking sequence. Legacy evidence can still be reviewed without being presented as a complete stored graph path.
+## 6.3.5 Coverage-Aware Comparison
+The comparison first checks that both saved records come from the same eligible repository or recognized fixture family and represent two distinct scans. It uses a semantic key from the rule, route or scope, relative file and operation. Line offsets do not determine identity. A matched pair can be persistent or changed according to the deterministic signature.
+
+Compatibility requires common analysis version information, rule digest, package mapping and Studio schema. Relevant coverage includes source inventory and evaluated rule status and requires a resolved route for route-scoped observations. Missing file or route coverage, duplicate identity or a scan-wide warning can cause abstention. The application preserves unknown rather than interpreting an unobserved operation as cleared.
+@table states
+The conservative guard has a measured cost. The research study observed unrelated warnings that prevented four otherwise persistent decisions. The comparison page can also display recognized same-query scope as an observation. It does not treat that observation or a no-longer-reported status as complete proof of authorization.
+## 6.3.6 Persistence, Review and Export
+Scan records contain report data and version metadata needed for review. Uploaded-document metadata belongs to a separate table. Review events preserve a local human decision linked to the scan and finding. Investigation and comparison jobs also have their own stored records and can be reopened after completion.
+
+The JSON export preserves structured observations and supporting metadata. The Markdown export presents a human-readable account for a report or review. Neither format is intended to expose unbounded input content. Source snapshots can be removed after processing. Retaining a representative excerpt and source digest helps explain the result while leaving full replay dependent on reproducing the source acquisition and tool versions.
+
+Failure handling distinguishes a retry from a completed prior record. A new scan does not silently overwrite an existing result. An interrupted job can be marked failed, after which a fresh request can be submitted. The result, review notes and advisory explanations remain separate so later edits to a reviewer decision are not mistaken for changes to the original static evidence.
+# 7 SOFTWARE TESTING
+## 7.1 Type of Testing
+The project suite includes unit, integration and regression checks. At unit level, evidence, policy, extraction and graph logic are exercised with controlled inputs. API tests cover expected scan lifecycle behavior, review, persistence and export. Studio checks cover distinct states for ambiguity, unavailable evidence and version or scope incompatibility. PostgreSQL integration is opt-in where test credentials and services are configured.
+
+Fixture checks are particularly useful for paired behavior. They establish whether tests continue to see an expected rule observation on a positive fixture and whether the corresponding control case changes the observed output. Negative controls help identify false associations and unexpected evidence acceptance. These tests target defined implementation behavior, not a statistical estimate of vulnerabilities in real applications.
+
+Browser captures and API health are demonstration evidence. They are recorded separately from the controlled comparison corpus.
+@table testtypes
+## 7.2 Test Cases & Test Results
+### 7.2.1 Functional Acceptance Tests
+A fresh run of the repository's pytest suite during report preparation returned 91 passes and one skipped opt-in PostgreSQL integration test. Two dependency deprecation warnings were reported. The running PostgreSQL service separately responded through the application's health endpoint. A reachable demonstration database and an executed integration test are different forms of verification.
+@table functionaltests
+The test scenarios support the requirements in Chapter 3. Candidate and coverage assertions are tied to controlled fixture inputs. The report treats all static candidates as observations for review, even when the test suite expects the tool to report them. A visually successful screen and a passing automated assertion each answer a different acceptance question.
+## 7.2.2 Evidence Integrity Tests
+The benchmark checked six original source-evidence bundles. All six passed verification. It independently altered the stored path, range bound or excerpt for each bundle. All 18 changed records were rejected. A subsequent control moved the source and updated the corresponding ranges. All six consistently shifted records were accepted. With old ranges left in place, all six stale records were rejected. [13]
+
+A valid alternate file and excerpt were then substituted while the finding interpretation was kept unchanged. The verifier accepted all six self-consistent alternatives. The result is consistent with the component's underlying purpose. It verifies a reference against the snapshot but cannot determine whether a different valid line semantically supports the original conclusion.
+@table integrity
+## 7.2.3 Revision Comparison Test Design
+The comparison study crossed four bundled fixture families with eleven scripted conditions for 44 focal cases. The families cover object scope, sensitive writes, injections and credential-like literals. Changes include stable reports, source movement, different severity, covered appearance or disappearance, missing or incompatible coverage, duplicate identity and a renamed path. Cases with an unrelated warning test the cost of a scan-wide guard. [13]
+
+The line baseline matches rule, file and start line. The semantic-only variant uses the production identity and matched signature while disabling the coverage and compatibility guards in the harness. The full variant uses the production comparison. All three start with the same saved reports. The study scores one focal outcome per case and reports extra output rows separately to avoid silently double-counting split identities.
+
+The labels define the intended behavior of each project-authored transformation. They were not independently annotated historical repositories. This affects external validity, particularly how common the scenarios are, how labels are contested and which code shapes are represented. The main result is a controlled comparison of policy behavior under explicit, repeatable conditions.
+## 7.2.4 Performance and Reproducibility
+The parser microbenchmark used five input sizes from 10 to 200 files, with one independent status route per file. Direct mode called the analyzer on preloaded strings. Isolated mode included running the worker on saved files, process startup, inventory and transfer of the report. Measurements used three warm-ups and 21 timed runs for each condition. Reported metrics are the median and nearest-rank 95th percentile. [13]
+
+The comparison workload measured 31 batches of all 44 already prepared pairs after three warm-up batches. It excludes source retrieval, database persistence, optional model inference and UI interaction. The separation matters because parser and comparison timings track different work. They cannot be added and reported as end-to-end dashboard latency.
+@table workloads
+The reproduction package records the code revision, case manifest, pinned dependencies, scripts and raw outputs. Its timing data describe one host and can vary with CPU scheduling, runtime versions and I/O. Deterministic comparison outcomes should be checked against the frozen case labels when the study is repeated.
+# 8 RESULTS
+## 8.1 Outcomes
+The software suite passed 91 tests, with one opt-in integration case skipped. The analyzer regression manifest matched six expected rule instances across 12 authored cases with no extra instances. Eleven cases were supported by the applicable route model. Those counts are reported as agreement with the case manifest rather than as precision and recall in the field.
+
+In the primary controlled study, exact comparison outcomes improved from 24 of 44 with line matching to 28 with semantic-only matching and 40 with the full comparison. The number of incorrect disappearances fell from 20 to 16 and then to zero. The full policy abstained on 24 cases, including four where an unrelated warning prevented an otherwise persistent decision. [13]
+@table comparisons
+@fig comparisonplot
+## 8.1.1 Timing and Evidence Outcomes
+The controlled parser study found median direct analysis of 2.30 ms for ten status routes and 41.86 ms for two hundred. The isolated worker median increased from 439.97 ms to 536.62 ms over the same range. The 44-pair comparison batch median was 53.97 ms and the reported nearest-rank p95 was 58.23 ms. These measurements characterize different components and input sets. [13]
+@fig timings
+The integrity results show both useful rejection and the limit of correspondence. Invalid citations and stale intervals were rejected in the tested controls. A valid alternate excerpt was accepted when its text matched its cited source. Interpretation of a candidate still requires checking whether the evidence establishes the reported operation in context.
+## 8.2 Screen Shots
+### 8.2.1 Completed Scan in the Workspace
+The saved authorization fixture provides a compact demonstration of the application. The workspace shows that the scan has completed and presents the resulting candidate for review. The capture is taken from the running service using a bundled fixture. It is a product demonstration and is separate from the controlled research counts.
+@fig livefindings
+The summary makes the scope of the result visible. The user can move from the scan to evidence, graph and coverage views rather than relying on a severity label alone. The fixture's report is a static candidate for human review.
+## 8.2.2 Source Evidence and Static Investigation
+The investigation view lets a reviewer inspect source-linked observations and navigate the extracted route or operation relationship. The selected fixture has a small graph, so the relationship can be read without displaying unrelated workspace history. The visual is captured from the local project and is converted to monochrome for the report.
+@fig liveevidence
+Where the UI shows a source reference, the reviewer can locate its corresponding excerpt or available structure. The path is a representation of extracted code. It does not demonstrate that a request was executed against the target.
+## 8.2.3 Saved Revision Comparison
+The comparison screen uses a completed pair from the bundled authorization fixture family. It indicates that the earlier candidate is no longer reported under compatible observed analysis. It records the direction of the comparison and the scope of the result. This state is distinct from concluding that an application has complete authorization.
+@fig livecompare
+The demonstration illustrates the interface of the production comparator. The measured results above combine multiple fixture families and more changes than this single screen. In particular, ambiguity and unavailable coverage can prevent a comparable conclusion even after both scan jobs complete.
+# 9 CONCLUSIONS
+## 9.1 Conclusions
+Invaria delivers a local workflow for extracting supported application structure, verifying source evidence, reporting coverage, and reviewing static findings. The saved report model lets these observations be used in the workspace and Investigation Studio. A maintainer can inspect the supporting source and compare compatible scans without relying on the optional model.
+
+The controlled research study supports the intended behavior of the comparison guard. Compared with line matching and semantic matching alone, the full configuration reduced incorrect disappearance claims in the measured focal cases. The same study made its conservative cost visible through four avoidable abstentions when scan-wide warnings did not affect the focal operation. The project exposes this tradeoff rather than treating a high conditional agreement among decided cases as universal correctness.
+
+Testing and demonstrations established that the expected local workflow functions for the tested scenarios. The main evidential limits remain supported extraction, controlled fixture labels and the absence of independent revision annotation. The project therefore supports developer review and academic demonstration with explicit scope, rather than certification of an application's security.
+## 9.2 Future Work
+A first priority is to make warning scope more precise. If an issue can be attached to a specific file, rule or route, a future comparison could withhold a decision only where that scope intersects the witness. The four unrelated warning cases provide a concrete regression set for measuring recovery without reintroducing unsupported disappearances.
+
+A second priority is a frozen study of actual repository histories. Two independent reviewers should label location-level issues and comparison changes before observing tool output. Adjudication, coverage exclusions and project-level outcomes should be published with the study. This would support a stronger account of how the current policies behave across normal source changes and framework diversity.
+
+Further engineering opportunities include rename-aware matching with conservative tie handling, broader route adapters, durable processing for approved deployment scenarios, and an explicit evaluation of optional advisory explanations. Deployment beyond a trusted host would require authentication, tenant boundaries and stronger operational isolation. Those items are future scope rather than capabilities demonstrated here.
+## 9.3 Applications
+A developer team can use the project to organize a static review of a supported application. The combination of a finding, source excerpt and an analysis record makes it possible to communicate why a situation merits inspection. A feature owner can use the business view to understand the product operation while a developer inspects the same observation in technical terms.
+
+In academic use, an instructor can show how source syntax becomes a small application graph, how a rule is admitted by evidence and why an absent candidate needs coverage context. Paired fixtures provide repeatable input. The separate benchmark shows why results from a controlled dataset should be accompanied by counts, denominators and limitations.
+
+The saved comparison and export flow also support local regression triage. Developers can investigate how the report changed after a revision and preserve the relevant observations for discussion. When the analyzer does not have comparable coverage, the unknown result highlights where a maintainer needs to inspect the revision or restore a supported analysis path.
+

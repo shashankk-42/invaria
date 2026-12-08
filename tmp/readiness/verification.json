@@ -1,0 +1,173 @@
+{
+  "policy_reproductions": [
+    {
+      "case": "baseline",
+      "rules": [
+        "BFL001"
+      ]
+    },
+    {
+      "case": "empty_controls",
+      "rules": []
+    },
+    {
+      "case": "string_only",
+      "rules": []
+    }
+  ],
+  "redaction": {
+    "assignment": "password='[REDACTED]'",
+    "short": "password='short'",
+    "url": "const connection='postgres://demo:examplelongsecret@db/app';"
+  },
+  "health": {
+    "status": "ok",
+    "database": "postgresql",
+    "version": "0.1.0",
+    "mode": "local-development"
+  },
+  "models": {
+    "reachable": true,
+    "reasoning_model": "gemma4:e4b",
+    "reasoning_ready": true,
+    "embedding_model": "embeddinggemma",
+    "embedding_ready": true,
+    "installed_models": [
+      "gemma4:e4b",
+      "embeddinggemma:latest",
+      "qwen3-coder:latest"
+    ]
+  },
+  "fixtures": [
+    {
+      "case": "bola-vulnerable",
+      "id": "c820af46-199f-44b3-ac7a-891ec3f36001",
+      "status": "completed",
+      "summary": {
+        "total": 1,
+        "critical": 0,
+        "high": 1,
+        "medium": 0,
+        "low": 0
+      },
+      "semgrep": {
+        "status": "completed",
+        "findings": 0,
+        "errors": 0
+      },
+      "retrieval_modes": [
+        "pgvector"
+      ]
+    },
+    {
+      "case": "bola-fixed",
+      "id": "e06f6973-dcaa-47f0-91cc-5e56e5e2af41",
+      "status": "completed",
+      "summary": {
+        "total": 0,
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0
+      },
+      "semgrep": {
+        "status": "completed",
+        "findings": 0,
+        "errors": 0
+      },
+      "retrieval_modes": []
+    },
+    {
+      "case": "injection-vulnerable",
+      "id": "03663b4a-9da9-4ed3-882e-45ffca094ed4",
+      "status": "completed",
+      "summary": {
+        "total": 1,
+        "critical": 0,
+        "high": 1,
+        "medium": 0,
+        "low": 0
+      },
+      "semgrep": {
+        "status": "completed",
+        "findings": 1,
+        "errors": 0
+      },
+      "retrieval_modes": [
+        "pgvector"
+      ]
+    },
+    {
+      "case": "injection-fixed",
+      "id": "18f9ef41-3c05-4a25-9022-f9f58ba169ac",
+      "status": "completed",
+      "summary": {
+        "total": 0,
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0
+      },
+      "semgrep": {
+        "status": "completed",
+        "findings": 0,
+        "errors": 0
+      },
+      "retrieval_modes": []
+    },
+    {
+      "case": "secrets-vulnerable",
+      "id": "552ab1a1-c6b1-4cab-bb3b-fb79cd5526f2",
+      "status": "completed",
+      "summary": {
+        "total": 1,
+        "critical": 0,
+        "high": 1,
+        "medium": 0,
+        "low": 0
+      },
+      "semgrep": {
+        "status": "completed",
+        "findings": 0,
+        "errors": 0
+      },
+      "retrieval_modes": [
+        "pgvector"
+      ]
+    },
+    {
+      "case": "secrets-fixed",
+      "id": "c5ca412b-81ce-4c5f-b29f-8e94fcd9a32b",
+      "status": "completed",
+      "summary": {
+        "total": 0,
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0
+      },
+      "semgrep": {
+        "status": "completed",
+        "findings": 0,
+        "errors": 0
+      },
+      "retrieval_modes": []
+    }
+  ],
+  "live_model": {
+    "id": "63fbbd20-0bd0-48e8-99c1-945bcc975567",
+    "status": "completed",
+    "model_status": "completed",
+    "llm_runs": [
+      {
+        "finding_id": "9a14a1dfdcf03f74d897",
+        "status": "accepted",
+        "model": "gemma4:e4b"
+      }
+    ],
+    "retrieval_modes": [
+      "pgvector"
+    ],
+    "warnings": []
+  }
+}

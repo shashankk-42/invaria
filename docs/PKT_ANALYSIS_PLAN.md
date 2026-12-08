@@ -1,6 +1,16 @@
 # Packet Tracer examination: research and implementation plan
 
-Research date: 3 October 2026. Status: proposal; no PKT parser or analysis feature has been implemented or validated.
+Research date: 3 October 2026. Current status: first-release examiner implemented; authentic-file compatibility validation remains open.
+
+## Implementation status — 8 December 2026
+
+The first-release examiner is now implemented in `backend/invaria/network/`, exposed at `POST /api/network-scans`, and available in the workspace as **Packet Tracer**. The decoder source is pinned to `jeamxn/cisco-pka-to-xml` commit `efe407c41227d097f9469ed941f71371e7314074`; the vendored decompressor enforces the declared 64 MiB limit and rejects length mismatches. Its MIT notice and the vendored Twofish MIT notice are included.
+
+Implemented: bounded 10 MB upload, isolated worker with time/memory/output limits, XML structure limits and external-entity rejection, network inventory/topology/config extraction, redacted device configuration evidence, NET001–NET003, evidence verification, optional advisory model review with untrusted requirement documents, persistence, review, Markdown/JSON export, and the Overview / Topology / Devices / Findings / Coverage UI. Tests cover normalized XML fixtures, security-rule positive/negative cases, upload flow, and a synthetic encode/decode round trip.
+
+**Compatibility is not yet validated against authentic Packet Tracer files.** No consented `.pkt` samples from Packet Tracer were available in this workspace. The upstream's version claims and synthetic round trips do not establish compatibility. Collect real saved networks from the versions in use, compare extracted inventory/configurations with Packet Tracer, and complete Windows/Linux compatibility and packaging checks before publishing a supported-version matrix. Unsupported or malformed uploads fail visibly. ACL policy reasoning and bounded reachability remain a separate later release as scoped below.
+
+Local sample update: the Packet Tracer 8.2.2 installation includes legacy saved examples. `hr-isp-vlans-ip-static.pkt` (embedded version `7.2.0.0000`) decoded as 13 devices with all 8 cable links resolved after adding `SAVE_REF_ID` support. `asa_acl_nat.pkt` (embedded version `6.1.0.0026`) decoded as 13 devices, but its 12 links remain unresolved. These were decoder smoke checks, not Packet Tracer GUI comparisons or proof of 8.x/9.x compatibility. `fixtures/network/demo_guest_finance.pkt` is a synthetic upload/evidence demo, not a Packet Tracer-authored file.
 
 ## Recommendation and scope
 

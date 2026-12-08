@@ -1,0 +1,171 @@
+# 1 INTRODUCTION
+## 1.1 Overview
+Invaria is a local-first application security review tool. It accepts a public GitHub repository or a bundled fixture, inventories eligible source and constructs a typed graph around supported routes, handlers and operations. A deterministic rule engine identifies candidates for review. The workspace links each reported candidate to relevant source excerpts, graph relationships and coverage indicators. Reviewers use the same saved findings through business and technical views. [1]
+
+A useful review connects the observation to the operation it concerns. For a route serving private records, the reviewer wants to identify the selected object, the conditions visible in code and the places where those conditions are applied. A single source line can lose its connection to the route or caller. An extracted graph and a source-linked report make that context inspectable together.
+
+The running deployment includes the browser workspace, a Python API and worker, a database, and an optional local model service. The prototype also supports a deterministic SQLite setup. This report uses implementation sources, completed local fixture runs and measured results from the separate research study. Those sources represent different kinds of evidence.
+@fig overview
+## 1.2 Motivation
+Maintainers often need to reason about product behavior that spans routing, handlers, storage and policy. An application can recognize a requester yet leave open whether that requester may access the specific object. A sensitive write can have a named control whose semantics cannot be established from the visible call. Recording an observed control and the unresolved conditions helps preserve that distinction during review. [2]
+
+A second motivation is reviewing a codebase after it has changed. A potential finding can move down a file as comments are added. It can also disappear because the route no longer resolves or the applicable rule did not evaluate. Treating every absent alert as resolved confuses changes in the application with changes in the analyzer's coverage. Investigation Studio makes supported comparisons explicit and preserves an unknown outcome.
+
+The business view explains which product operation may be affected. The technical view helps a reviewer open source references and investigate extracted relationships. The two views share the underlying scan instead of generating independent security judgments. A teaching demonstration can therefore follow one bundled case from source submission to evidence review while keeping the limits of static analysis visible.
+## 1.3 Problem Definition and Objectives
+The project addresses the review of static findings across source snapshots. The central problem is to provide enough evidence for a maintainer to verify an observation and to identify when a later report cannot support the same conclusion. A source excerpt needs a valid file and interval. A comparison needs related scans, a stable operation identity and enough coverage in both scans.
+
+The objectives are to ingest bounded source inputs, recognize supported application structure, apply rule-specific evidence requirements, check excerpts, persist reviewable findings and expose uncertainty. A further objective is to keep core work available when no model is present. Optional inference can help explain an already checked observation using available references.
+
+An acceptable report preserves the difference between observation, provisional interpretation and human disposition. A maintainer should be able to trace an observation back to a saved location, understand applicable coverage and reopen the decision record. The project validates this behavior with fixtures and locally stored scan records. Detection accuracy across independently annotated histories remains open.
+@table objectives
+## 1.4 Project Scope & Limitations
+The rich graph model focuses on supported JavaScript and TypeScript Express patterns. Supplemental checks can contribute direct observations without implying a general request-flow model for other frameworks. Target files are parsed as data. The tool does not install target dependencies, start the target program or establish runtime reachability. A source-linked path describes extracted structure.
+
+The running project is a local trusted-workstation deployment. It does not provide organization sign-in, tenant isolation or a durable distributed worker lease. Input caps, redaction and timeout behavior address local processing risks. They do not remove the prerequisites for a publicly hosted service.
+### 1.5 Methodologies of Problem Solving
+Development proceeded in vertical slices. The first connected intake, route extraction and reporting. Later revisions added evidence gates, business-policy observations, persistent reviews and model-reference checks. Investigation Studio reused saved scan data to answer questions and compare related results.
+
+Evaluation follows those boundaries. Parser and rule fixtures check recognition, source and expected conditions. API and persistence tests check lifecycle and exports. The research study compares results under controlled changes. Browser captures show what appeared in the demonstration and are not population-level detection measurements.
+# 2 LITERATURE SURVEY
+## 2.1 Application Security and Object-Level Authorization
+OWASP identifies broken object-level authorization as a risk where a caller can select a record without a suitable authorization decision for that record. MITRE describes a related weakness involving authorization bypass through a user-controlled key. These sources explain why a route's authentication status cannot stand in for a resource-level check. [2], [3]
+
+For static analysis, the source of the object identifier and the conditions applied at the data operation are useful evidence. External controls or deployment policies can still change the security outcome. Invaria reports recognized observations when available and marks the remaining enforcement question for review.
+
+A sensitive write has a different policy context. Conditions may include how states change, whether a caller is permitted and whether the operation is atomic or idempotent. A named control may be observed while its actual semantic effect is unresolved. The project retains the observation and the unresolved condition rather than treating a call name as proof of a policy.
+## 2.2 Static Data Flow and Graph Representations
+Livshits and Lam showed that static data-flow reasoning can help identify security weaknesses in Java applications. This motivates Invaria's review of connections between request-derived values and supported operations. The project uses a bounded JavaScript and TypeScript model with different analysis assumptions. [4]
+
+Code property graphs combine syntactic, control-flow and dependence information so program relationships can be queried. Invaria constructs a narrower route-centered representation that stores supported calls, reads, writes and mutations. The design makes application structure available to a maintainer but does not implement full program analysis. [5]
+
+Tree-sitter supplies syntax trees for the supported languages. Framework-specific interpretation still depends on extractor logic. Successfully parsing a file therefore does not prove that the analyzer recognized every route or resolved every handler. The coverage record is the project's mechanism for describing that difference. [6]
+@table related
+## 2.3 Static Analysis Tools and Reporting
+CodeQL uses a code database and queries over program structure. Semgrep provides syntax-oriented rules and other analysis modes. The tools establish context for source-based checks and illustrate why configuration and framework support affect practical coverage. Invaria can include a separate Semgrep baseline in some deployments. The research study does not compare detector quality against those tools. [7], [8]
+
+SARIF defines interoperable static analysis output, including locations, code flows and baseline states. It demonstrates the importance of holding result identity and evidence in a structured format. Invaria currently exposes its own JSON and Markdown exports. The comparison UI consumes the project's saved report schema. [9]
+
+For the report design, a short human-readable summary helps a maintainer decide what to investigate next. A machine-readable record lets tools or reviewers inspect the associated coverage and source metadata. The attachment of evidence and scope to a finding helps readers interpret both forms of output.
+## 2.4 Tracking Findings Across Revisions
+Warning tracking predates the project. Research on FindBugs studied matching across software versions. Later work examined changes and manual labeling in the evolution of warnings. GitHub documentation also describes fingerprints that preserve alerts through some source edits and limitations when a file path changes. [10], [11], [12]
+
+Invaria focuses on whether the two analyses support a conclusion once a finding is matched or is present only on one side. Matching can preserve an observation after a line shift. Coverage can make a disappearance meaningful within the analyzed scope, or leave it unknown when the relevant rule or file is unavailable. These decisions address distinct sources of error. [13]
+
+A rename can still break an identity that includes a relative path. An ambiguous key can admit multiple possible matches. The application abstains rather than inventing a unique partner. This can make review more conservative while increasing the number of results that still need human attention.
+## 2.5 Evaluation Evidence and Research Gap
+The NIST Software Assurance Reference Dataset describes test collections assembled from both constructed cases and production software. Constructed cases let a researcher isolate an expected effect. A representative external estimate requires an appropriate sample, supporting labels and an explicit account of unsupported cases. [14]
+
+The Invaria paper uses project-authored fixtures and controlled source or report changes. It provides a repeatable comparison of three policies and reports abstentions alongside exact decisions. Those observations characterize the implementation under the selected conditions. They do not establish general detection accuracy or reviewer productivity. [13]
+
+The project's contribution is an integrated local workflow for linking evidence, recording coverage and qualifying conclusions across revisions. Its next empirical step is to freeze eligible historical pairs and compare the tool's decisions with independently reviewed operation-level labels. The literature sets the context for those questions without expanding claims beyond the measured prototype.
+# 3 SOFTWARE REQUIREMENTS SPECIFICATION
+## 3.1 Assumptions and Dependencies
+The primary user is a trusted local reviewer who can select a supported repository and interpret an alert. The host, installed software and saved database records are assumed to be under that reviewer's control. Public input requires network access and an available repository. Bundled fixtures provide a stable alternative for tests and demonstrations.
+
+JavaScript and TypeScript extraction depends on supported Tree-sitter grammars. The frontend depends on the local API. The full demonstration requires a database and Docker services, while model-assisted explanations additionally depend on host-local Ollama and installed models. Deterministic scanning must remain usable without those optional models.
+
+The application must handle missing data and incomplete analysis explicitly. A retrieval error must not produce a completed scan. An old record can remain visible even if it lacks metadata required for current Studio comparisons. CPU, storage, memory and external access vary by host. Timing values describe the measured environment instead of creating universal performance promises.
+## 3.2 Functional Requirements
+### 3.2.1 Submission and Analysis
+FR-01 accepts an eligible source selection and creates a distinct scan record. FR-02 inventories eligible code under configured size and time limits. FR-03 extracts supported routes and operations and records analysis coverage. The browser must provide status while work proceeds asynchronously and show an intelligible failure when analysis cannot complete.
+
+### 3.2.2 Evidence Review and Export
+FR-04 requires a reported deterministic candidate to carry a rule, source evidence and the applicable decision record. FR-05 checks the excerpt against the analyzed snapshot. FR-06 lets a reviewer inspect findings, record a local disposition and export JSON or Markdown. Review decisions remain linked to the original scan.
+@table functional
+## 3.2.3 Investigation and Comparison
+FR-07 provides supported questions about access, sensitive writes, request paths and revision changes. The interface requests an entity when several routes match and uses unknown if the required basis is absent. Playback presents the saved static path and identifies steps without supporting excerpts.
+
+FR-08 compares distinct completed scans from the same repository or supported fixture family. The result displays introduced, persistent, changed, no longer reported or unknown. The workflow retains saved report provenance and does not carry a review disposition over simply because two findings share a key.
+
+FR-09 makes model explanations optional and checks their explicit evidence references. An unavailable or rejected model response must leave the deterministic result available. FR-10 treats uploaded business documents as bounded context with separate extraction status. They cannot serve as code excerpts or enter the source evidence graph.
+## 3.3 External Interface Requirements
+### 3.3.1 User Interfaces
+The workspace provides scan submission, status, findings, graph, coverage and Investigation Studio. The business lens emphasizes product consequence. The technical lens exposes the evidence and analysis record. Saved work can be reopened.
+
+### 3.3.2 Hardware Interfaces
+The project uses workstation CPU, memory and storage. Host acceleration can support optional local inference. The project does not rely on a dedicated sensor or board.
+
+### 3.3.3 Software Interfaces
+The frontend communicates with FastAPI over HTTP and JSON. SQLAlchemy and the configured driver support persistence. A local Ollama adapter supports optional inference. Public repository fetching supplies source to the bounded inventory workflow.
+
+### 3.3.4 Communication Interfaces
+The verified dashboard uses loopback port 3001 and the API uses port 8001. The deployment connects internally to PostgreSQL and optionally to host-local Ollama. JSON and Markdown support portable review exports.
+@table interfaces
+## 3.4 Nonfunctional Requirements
+### 3.4.1 Performance Requirements
+Intake and analysis must respect file and runtime limits. Project timings should identify input size, execution mode and measured latency. The local queue is sized for bounded workstation use.
+
+### 3.4.2 Safety Requirements
+Target source is input data. It is parsed without execution or dependency installation. Output should distinguish a source observation from proof of runtime behavior, and errors should remain visible.
+
+### 3.4.3 Security Requirements
+Repository source and uploaded documents are untrusted inputs. They remain distinct from application configuration and curated guidance. Redaction applies to relevant display and export fields. The deployment is designed for access on a trusted local host.
+
+### 3.4.4 Software Quality Attributes
+Evidence should be inspectable, reports should retain enough metadata for later audit, and deterministic behavior should remain available when optional model output is unavailable. Modular extraction, review and persistence support regression checks.
+@table nfr
+## 3.5 System Requirements
+### 3.5.1 Database Requirements
+The demonstration uses PostgreSQL and provides pgvector for optional retrieval. SQLite supports static local use without a separate server. Scan structures reside in a stored JSON payload. Uploaded documents, review events and Studio jobs have distinct relational records.
+
+### 3.5.2 Software Requirements
+The development setup documents Python 3.11 or later and Node.js 24 or later. Docker Compose packages the dashboard, API and database for the verified demonstration. Tree-sitter supplies JavaScript and TypeScript parsing. Ollama and its models are optional dependencies.
+
+### 3.5.3 Hardware Requirements
+A workstation needs sufficient storage and memory for dependencies, processing and local persistence. The benchmark host used an Intel Core i7-13650HX with Python 3.11.9. This describes the measurement environment rather than a certified minimum. Local model memory varies with the model configuration.
+@table deployment
+## 3.6 Analysis Models and SDLC
+An incremental SDLC fits the project because each vertical slice can be demonstrated and tested on its own. The first increment produced a repository-to-report path. Later increments improved evidence admission, business-policy observations and saved review. Studio introduced questions and comparison over the same persisted data. The report bases this reconstruction on source history and published project documentation.
+
+The main entities are the input snapshot, scan, finding, evidence record, review event and Studio job. The important system state changes occur around asynchronous work. Submission creates queued work, the worker moves it into running, and completion or failure is persisted. A later review adds human context to a completed scan. A comparison reads completed scans and records a separate result.
+
+Acceptance proceeds from engine tests through API and storage checks and then a live fixture demonstration. Important criteria include excerpt integrity, informative partial coverage, deterministic operation when inference is unavailable, and safe comparison under missing coverage.
+@fig incremental
+# 4 SYSTEM DESIGN
+## 4.1 System Architecture
+The browser, API, worker and storage have separate responsibilities. Next.js renders the workspace. FastAPI validates and queues requests. The worker acquires supported source, inventories and parses it, identifies potential findings and stores verified outputs where available. The browser reads the report, graph, coverage and review decisions.
+
+Curated guidance and model inference form a supporting branch. A business document follows a separate bounded extraction workflow and is marked as untrusted context. Model output may contribute an explanation with verifiable references. Deterministic scanning and review remain available when optional services are unavailable.
+@fig architecture
+Persisted reports retain evidence and analysis metadata. The source snapshot used during analysis may be ephemeral, so a complete replay can require reacquiring the original inputs and versions.
+## 4.2 Mathematical Model
+Represent a scan graph by G, with vertices for recognized routes, handlers, operations or resources. Directed edges represent extracted relationships. An evidence record gives a relative path, a valid line interval, an evidence kind and a redacted excerpt. The candidate gate checks that the required evidence kinds are present. Source verification then compares the stored excerpt to the redacted text of its stated interval.
+
+The excerpt condition has a limited meaning. A source line can be recovered from the snapshot even when the interpretation is weak. A controlled substitute can satisfy correspondence without establishing the candidate. For that reason the tool retains evidence kinds, provenance and uncertainty separately.
+
+Comparison groups candidate observations by rule and operation identity, including the relative file and route scope where available. It checks that both scans can support the comparison before assigning a status. Ambiguity and insufficient coverage produce unknown. Appendix A bounds the complexity of graph traversal under a fixed representation rather than making a statement about all program behavior.
+@table predicates
+## 4.3 Data Flow Diagrams
+### 4.3.1 Context and Level 1 Data Flow
+At the boundary, the local reviewer provides a repository or fixture and may add business context. External systems supply public source and optional advisory inference. The output is a reviewable scan or investigation record that can be displayed or exported.
+@fig context
+@fig dfd1
+Level 1 separates intake, analysis, persistence and review. The upload path does not feed the source inventory. Optional model commentary receives a bounded review bundle and does not update the underlying deterministic evidence.
+## 4.3.2 Level 2 Evidence Processing
+Level 2 expands static processing into inventory, parsing, candidate generation and admission. The same source inventory supplies the parser and the excerpt check. Structural recognition provides route and operation relationships. Rule and source checks determine which candidates can be shown as backed by source evidence.
+@fig dfd2
+A retained source coordinate can later connect a graph step to the corresponding excerpt. Structural steps without evidence remain visible as structural context. The design exposes that distinction in saved playback.
+## 4.4 Entity Relationship Diagrams
+The relational database stores scans, scan documents, review events and Studio jobs. A scan can have multiple documents and review events. A Studio job identifies a selected scan and may also reference a baseline. Findings, evidence and graphs remain in JSON payloads as implemented. They are logical subrecords, not separate relational tables.
+@fig erd
+Business-document extraction metadata is persisted separately. Review events refer to the finding identifier in the parent scan. A comparison stores its own result so either input scan can be read later with its original review state.
+## 4.5 UML Diagrams
+### 4.5.1 Use Case Diagram
+The local reviewer submits a scan, examines findings and coverage, opens a source-linked path, records a disposition and exports a report. Investigation Studio accepts a supported question or two scans for comparison. Advisory commentary is available when the configured provider can return a valid response.
+@fig usecase
+Public repository access and local inference are supporting systems. A user can still select a fixture and inspect its deterministic report without either an external repository download or a model call.
+## 4.5.2 Sequence Diagram
+A submission returns a scan identifier once the API validates and enqueues the request. The worker acquires supported source, parses and evaluates it, and stores a terminal outcome. The browser polls status and loads the saved output after completion.
+@fig sequence
+A comparison reads the two saved results rather than asking the scanner to run either target. The new comparison job records the outcome and the compatibility information used in its analysis.
+## 4.5.3 Component and Deployment Diagrams
+The container deployment separates the browser-facing dashboard, API and PostgreSQL service. The API coordinates the worker and stores analysis output. Host-local Ollama supports optional reasoning and embeddings. The API and dashboard are exposed on local development ports.
+@fig deploy
+The deployment shown is the verified local configuration. A lighter SQLite mode uses the same API and report contract for deterministic analysis. The project does not treat this deployment as a multi-user service topology.
+## 4.5.4 State Machine Diagram
+A queued item moves into running when the worker claims it. The job completes when a result is persisted. Retrieval, parsing and processing failures create a visible failed state. After restart, an interrupted computation can be marked failed rather than remaining indefinitely marked running.
+@fig state
+@fig classes
+Finding review and scan comparison are distinct from job progression. A reviewer may leave a finding unreviewed, add a disposition or produce a separate comparison without changing the facts recorded by the underlying scan.
+

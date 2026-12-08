@@ -28,7 +28,8 @@ class Settings(BaseSettings):
     max_document_total_bytes: int = 25_000_000
     max_document_characters: int = 750_000
     document_timeout: int = 45
-    max_request_bytes: int = 27_000_000
+    max_request_bytes: int = 38_000_000
+    max_packet_tracer_bytes: int = 10_000_000
     max_json_bytes: int = 64 * 1024
     request_body_timeout: int = 60
     deployment: Literal["local", "production"] = "local"

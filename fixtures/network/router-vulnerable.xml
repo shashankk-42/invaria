@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PACKETTRACER5_ACTIVITY><VERSION>9.0.0.0810</VERSION><PACKETTRACER5><NETWORK><DEVICES>
+  <DEVICE><ENGINE><TYPE model="ISR4321">Router</TYPE><NAME>R1</NAME><RUNNING_CONFIG>
+    <LINE>hostname R1</LINE>
+    <LINE>interface GigabitEthernet0/0</LINE>
+    <LINE> ip address 10.1.0.1 255.255.255.0</LINE>
+    <LINE>line vty 0 4</LINE>
+    <LINE> transport input telnet ssh</LINE>
+    <LINE> login local</LINE>
+    <LINE>username admin password 0 ClearTextCanary-91</LINE>
+    <LINE>enable password 7 EncryptedCanary-12</LINE>
+    <LINE>snmp-server community CommunityCanary-55 RW 10</LINE>
+  </RUNNING_CONFIG><STARTUP_CONFIG><LINE>username backup secret 5 StartupHashCanary-33</LINE></STARTUP_CONFIG></ENGINE></DEVICE>
+  <DEVICE><ENGINE><TYPE model="2960">Switch</TYPE><NAME>SW1</NAME><RUNNING_CONFIG>
+    <LINE>hostname SW1</LINE><LINE>interface FastEthernet0/1</LINE><LINE> switchport access vlan 20</LINE>
+    <LINE>line vty 0 4</LINE><LINE> transport input ssh</LINE>
+  </RUNNING_CONFIG></ENGINE></DEVICE>
+  <DEVICE><ENGINE><TYPE model="CUSTOM-1">Custom Appliance</TYPE><NAME>AP1</NAME></ENGINE></DEVICE>
+</DEVICES><LINKS>
+  <LINK><ENDPOINT1><DEVICE>R1</DEVICE><PORT>GigabitEthernet0/0</PORT></ENDPOINT1><ENDPOINT2><DEVICE>SW1</DEVICE><PORT>FastEthernet0/1</PORT></ENDPOINT2></LINK>
+  <LINK><ENDPOINT1><DEVICE>R1</DEVICE><PORT>Unknown0</PORT></ENDPOINT1><ENDPOINT2><DEVICE>Missing</DEVICE><PORT>Unknown0</PORT></ENDPOINT2></LINK>
+</LINKS></NETWORK></PACKETTRACER5></PACKETTRACER5_ACTIVITY>

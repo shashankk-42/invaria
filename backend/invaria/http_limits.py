@@ -22,7 +22,7 @@ class RequestLimits:
             return await self.app(scope, receive, send)
         headers = scope.get("headers", [])
         content_type = next((value for name, value in headers if name == b"content-type"), b"")
-        multipart = scope["method"] == "POST" and scope["path"].rstrip("/") == "/api/scans"
+        multipart = scope["method"] == "POST" and scope["path"].rstrip("/") in {"/api/scans", "/api/network-scans"}
         limit = settings.max_request_bytes
         if not (multipart and is_multipart(content_type.decode("latin-1"))):
             limit = min(limit, settings.max_json_bytes)

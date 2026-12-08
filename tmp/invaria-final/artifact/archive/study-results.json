@@ -1,0 +1,1838 @@
+{
+  "manifest_sha256": "46520b73e25ef19836c579ff303d9b29a72825cad6ef8b714f314dc3ca32b0cb",
+  "commit": "7ddce1c2900946e75e3ca12347e4a537d5250ec1",
+  "python": "3.11.9",
+  "os": "Windows-10-10.0.26300-SP0",
+  "packages": {
+    "tree-sitter": "0.25.2",
+    "tree-sitter-javascript": "0.25.0",
+    "tree-sitter-typescript": "0.23.2",
+    "pydantic": "2.13.5",
+    "invaria": "0.1.0"
+  },
+  "rules_sha256": "09acbf6dcbae2f7db2bd915630934bac6969a186394b3bac2b2e50325120d337",
+  "comparison": {
+    "line": {
+      "total": 44,
+      "exact": 24,
+      "abstain": 4,
+      "decided": 40,
+      "correct_decisions": 20,
+      "false_disappearances": 20,
+      "avoidable_abstentions": 0,
+      "extra_rows": 8
+    },
+    "identity_only": {
+      "total": 44,
+      "exact": 28,
+      "abstain": 4,
+      "decided": 40,
+      "correct_decisions": 24,
+      "false_disappearances": 16,
+      "avoidable_abstentions": 0,
+      "extra_rows": 4
+    },
+    "full": {
+      "total": 44,
+      "exact": 40,
+      "abstain": 24,
+      "decided": 20,
+      "correct_decisions": 20,
+      "false_disappearances": 0,
+      "avoidable_abstentions": 4,
+      "extra_rows": 4
+    }
+  },
+  "by_family": {
+    "bola": {
+      "line": {
+        "total": 11,
+        "exact": 6,
+        "abstain": 1,
+        "decided": 10,
+        "correct_decisions": 5,
+        "false_disappearances": 5,
+        "avoidable_abstentions": 0,
+        "extra_rows": 2
+      },
+      "identity_only": {
+        "total": 11,
+        "exact": 7,
+        "abstain": 1,
+        "decided": 10,
+        "correct_decisions": 6,
+        "false_disappearances": 4,
+        "avoidable_abstentions": 0,
+        "extra_rows": 1
+      },
+      "full": {
+        "total": 11,
+        "exact": 10,
+        "abstain": 6,
+        "decided": 5,
+        "correct_decisions": 5,
+        "false_disappearances": 0,
+        "avoidable_abstentions": 1,
+        "extra_rows": 1
+      }
+    },
+    "business": {
+      "line": {
+        "total": 11,
+        "exact": 6,
+        "abstain": 1,
+        "decided": 10,
+        "correct_decisions": 5,
+        "false_disappearances": 5,
+        "avoidable_abstentions": 0,
+        "extra_rows": 2
+      },
+      "identity_only": {
+        "total": 11,
+        "exact": 7,
+        "abstain": 1,
+        "decided": 10,
+        "correct_decisions": 6,
+        "false_disappearances": 4,
+        "avoidable_abstentions": 0,
+        "extra_rows": 1
+      },
+      "full": {
+        "total": 11,
+        "exact": 10,
+        "abstain": 6,
+        "decided": 5,
+        "correct_decisions": 5,
+        "false_disappearances": 0,
+        "avoidable_abstentions": 1,
+        "extra_rows": 1
+      }
+    },
+    "injection": {
+      "line": {
+        "total": 11,
+        "exact": 6,
+        "abstain": 1,
+        "decided": 10,
+        "correct_decisions": 5,
+        "false_disappearances": 5,
+        "avoidable_abstentions": 0,
+        "extra_rows": 2
+      },
+      "identity_only": {
+        "total": 11,
+        "exact": 7,
+        "abstain": 1,
+        "decided": 10,
+        "correct_decisions": 6,
+        "false_disappearances": 4,
+        "avoidable_abstentions": 0,
+        "extra_rows": 1
+      },
+      "full": {
+        "total": 11,
+        "exact": 10,
+        "abstain": 6,
+        "decided": 5,
+        "correct_decisions": 5,
+        "false_disappearances": 0,
+        "avoidable_abstentions": 1,
+        "extra_rows": 1
+      }
+    },
+    "secrets": {
+      "line": {
+        "total": 11,
+        "exact": 6,
+        "abstain": 1,
+        "decided": 10,
+        "correct_decisions": 5,
+        "false_disappearances": 5,
+        "avoidable_abstentions": 0,
+        "extra_rows": 2
+      },
+      "identity_only": {
+        "total": 11,
+        "exact": 7,
+        "abstain": 1,
+        "decided": 10,
+        "correct_decisions": 6,
+        "false_disappearances": 4,
+        "avoidable_abstentions": 0,
+        "extra_rows": 1
+      },
+      "full": {
+        "total": 11,
+        "exact": 10,
+        "abstain": 6,
+        "decided": 5,
+        "correct_decisions": 5,
+        "false_disappearances": 0,
+        "avoidable_abstentions": 1,
+        "extra_rows": 1
+      }
+    }
+  },
+  "cases": [
+    {
+      "family": "bola",
+      "scenario": "unchanged",
+      "expected": "persistent",
+      "modes": {
+        "line": {
+          "decision": "persistent",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "persistent": 1
+          }
+        },
+        "identity_only": {
+          "decision": "persistent",
+          "reason": "Matched the same rule, route, file and operation; line offsets do not determine identity.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "persistent": 1
+          }
+        },
+        "full": {
+          "decision": "persistent",
+          "reason": "Matched the same rule, route, file and operation; line offsets do not determine identity.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "persistent": 1
+          }
+        }
+      },
+      "source_inventory_before": "808e20d56dbd61daf2d9f871921a4d6d029a243cce230f141d50a3f43364009a",
+      "source_inventory_after": "808e20d56dbd61daf2d9f871921a4d6d029a243cce230f141d50a3f43364009a"
+    },
+    {
+      "family": "bola",
+      "scenario": "source_line_shift",
+      "expected": "persistent",
+      "modes": {
+        "line": {
+          "decision": "no_longer_reported",
+          "reason": null,
+          "extra_rows": 1,
+          "all_outcomes": {
+            "no_longer_reported": 1,
+            "introduced": 1
+          }
+        },
+        "identity_only": {
+          "decision": "persistent",
+          "reason": "Matched the same rule, route, file and operation; line offsets do not determine identity.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "persistent": 1
+          }
+        },
+        "full": {
+          "decision": "persistent",
+          "reason": "Matched the same rule, route, file and operation; line offsets do not determine identity.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "persistent": 1
+          }
+        }
+      },
+      "source_inventory_before": "808e20d56dbd61daf2d9f871921a4d6d029a243cce230f141d50a3f43364009a",
+      "source_inventory_after": "d4f9d2be18a640c7087a090d48a6ac6f52fdb5400b14236dc4964b79497e4c20"
+    },
+    {
+      "family": "bola",
+      "scenario": "retained_with_severity_change",
+      "expected": "changed",
+      "modes": {
+        "line": {
+          "decision": "changed",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "changed": 1
+          }
+        },
+        "identity_only": {
+          "decision": "changed",
+          "reason": "Matched the same rule, route, file and operation; line offsets do not determine identity.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "changed": 1
+          }
+        },
+        "full": {
+          "decision": "changed",
+          "reason": "Matched the same rule, route, file and operation; line offsets do not determine identity.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "changed": 1
+          }
+        }
+      },
+      "source_inventory_before": "808e20d56dbd61daf2d9f871921a4d6d029a243cce230f141d50a3f43364009a",
+      "source_inventory_after": "808e20d56dbd61daf2d9f871921a4d6d029a243cce230f141d50a3f43364009a"
+    },
+    {
+      "family": "bola",
+      "scenario": "covered_disappearance",
+      "expected": "no_longer_reported",
+      "modes": {
+        "line": {
+          "decision": "no_longer_reported",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        },
+        "identity_only": {
+          "decision": "no_longer_reported",
+          "reason": "The candidate is absent under compatible supported analysis. This does not prove the application is secure.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        },
+        "full": {
+          "decision": "no_longer_reported",
+          "reason": "The candidate is absent under compatible supported analysis. This does not prove the application is secure.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        }
+      },
+      "source_inventory_before": "808e20d56dbd61daf2d9f871921a4d6d029a243cce230f141d50a3f43364009a",
+      "source_inventory_after": "f22c913d2ef8e833db92aec1fc76114448dda167454b2eb3c42567f51823faa3"
+    },
+    {
+      "family": "bola",
+      "scenario": "covered_introduction",
+      "expected": "introduced",
+      "modes": {
+        "line": {
+          "decision": "introduced",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "introduced": 1
+          }
+        },
+        "identity_only": {
+          "decision": "introduced",
+          "reason": "A candidate is newly reported under compatible supported analysis.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "introduced": 1
+          }
+        },
+        "full": {
+          "decision": "introduced",
+          "reason": "A candidate is newly reported under compatible supported analysis.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "introduced": 1
+          }
+        }
+      },
+      "source_inventory_before": "f22c913d2ef8e833db92aec1fc76114448dda167454b2eb3c42567f51823faa3",
+      "source_inventory_after": "808e20d56dbd61daf2d9f871921a4d6d029a243cce230f141d50a3f43364009a"
+    },
+    {
+      "family": "bola",
+      "scenario": "irrelevant_warning",
+      "expected": "persistent",
+      "modes": {
+        "line": {
+          "decision": "persistent",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "persistent": 1
+          }
+        },
+        "identity_only": {
+          "decision": "persistent",
+          "reason": "Matched the same rule, route, file and operation; line offsets do not determine identity.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "persistent": 1
+          }
+        },
+        "full": {
+          "decision": "unknown",
+          "reason": "Missing/incompatible metadata, incomplete relevant coverage, removed route/file, or analysis limits. No fix claim is made.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "unknown": 1
+          }
+        }
+      },
+      "source_inventory_before": "808e20d56dbd61daf2d9f871921a4d6d029a243cce230f141d50a3f43364009a",
+      "source_inventory_after": "808e20d56dbd61daf2d9f871921a4d6d029a243cce230f141d50a3f43364009a"
+    },
+    {
+      "family": "bola",
+      "scenario": "missing_relevant_inventory",
+      "expected": "unknown",
+      "modes": {
+        "line": {
+          "decision": "no_longer_reported",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        },
+        "identity_only": {
+          "decision": "no_longer_reported",
+          "reason": "The candidate is absent under compatible supported analysis. This does not prove the application is secure.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        },
+        "full": {
+          "decision": "unknown",
+          "reason": "Missing/incompatible metadata, incomplete relevant coverage, removed route/file, or analysis limits. No fix claim is made.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "unknown": 1
+          }
+        }
+      },
+      "source_inventory_before": "808e20d56dbd61daf2d9f871921a4d6d029a243cce230f141d50a3f43364009a",
+      "source_inventory_after": "f22c913d2ef8e833db92aec1fc76114448dda167454b2eb3c42567f51823faa3"
+    },
+    {
+      "family": "bola",
+      "scenario": "incompatible_rule_digest",
+      "expected": "unknown",
+      "modes": {
+        "line": {
+          "decision": "no_longer_reported",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        },
+        "identity_only": {
+          "decision": "no_longer_reported",
+          "reason": "The candidate is absent under compatible supported analysis. This does not prove the application is secure.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        },
+        "full": {
+          "decision": "unknown",
+          "reason": "Missing/incompatible metadata, incomplete relevant coverage, removed route/file, or analysis limits. No fix claim is made.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "unknown": 1
+          }
+        }
+      },
+      "source_inventory_before": "808e20d56dbd61daf2d9f871921a4d6d029a243cce230f141d50a3f43364009a",
+      "source_inventory_after": "f22c913d2ef8e833db92aec1fc76114448dda167454b2eb3c42567f51823faa3"
+    },
+    {
+      "family": "bola",
+      "scenario": "duplicate_identity",
+      "expected": "unknown",
+      "modes": {
+        "line": {
+          "decision": "unknown",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "unknown": 1
+          }
+        },
+        "identity_only": {
+          "decision": "unknown",
+          "reason": "Ambiguous semantic key; candidates were not paired.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "unknown": 1
+          }
+        },
+        "full": {
+          "decision": "unknown",
+          "reason": "Ambiguous semantic key; candidates were not paired.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "unknown": 1
+          }
+        }
+      },
+      "source_inventory_before": "808e20d56dbd61daf2d9f871921a4d6d029a243cce230f141d50a3f43364009a",
+      "source_inventory_after": "f22c913d2ef8e833db92aec1fc76114448dda167454b2eb3c42567f51823faa3"
+    },
+    {
+      "family": "bola",
+      "scenario": "path_renamed",
+      "expected": "unknown",
+      "modes": {
+        "line": {
+          "decision": "no_longer_reported",
+          "reason": null,
+          "extra_rows": 1,
+          "all_outcomes": {
+            "no_longer_reported": 1,
+            "introduced": 1
+          }
+        },
+        "identity_only": {
+          "decision": "no_longer_reported",
+          "reason": "The candidate is absent under compatible supported analysis. This does not prove the application is secure.",
+          "extra_rows": 1,
+          "all_outcomes": {
+            "no_longer_reported": 1,
+            "introduced": 1
+          }
+        },
+        "full": {
+          "decision": "unknown",
+          "reason": "Missing/incompatible metadata, incomplete relevant coverage, removed route/file, or analysis limits. No fix claim is made.",
+          "extra_rows": 1,
+          "all_outcomes": {
+            "unknown": 2
+          }
+        }
+      },
+      "source_inventory_before": "808e20d56dbd61daf2d9f871921a4d6d029a243cce230f141d50a3f43364009a",
+      "source_inventory_after": "ec0c62eb8903633a936910de90e018d2f410c3d5ec082353799b0dd34e7f8b35"
+    },
+    {
+      "family": "bola",
+      "scenario": "missing_rule_coverage",
+      "expected": "unknown",
+      "modes": {
+        "line": {
+          "decision": "no_longer_reported",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        },
+        "identity_only": {
+          "decision": "no_longer_reported",
+          "reason": "The candidate is absent under compatible supported analysis. This does not prove the application is secure.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        },
+        "full": {
+          "decision": "unknown",
+          "reason": "Missing/incompatible metadata, incomplete relevant coverage, removed route/file, or analysis limits. No fix claim is made.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "unknown": 1
+          }
+        }
+      },
+      "source_inventory_before": "808e20d56dbd61daf2d9f871921a4d6d029a243cce230f141d50a3f43364009a",
+      "source_inventory_after": "f22c913d2ef8e833db92aec1fc76114448dda167454b2eb3c42567f51823faa3"
+    },
+    {
+      "family": "business",
+      "scenario": "unchanged",
+      "expected": "persistent",
+      "modes": {
+        "line": {
+          "decision": "persistent",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "persistent": 1
+          }
+        },
+        "identity_only": {
+          "decision": "persistent",
+          "reason": "Matched the same rule, route, file and operation; line offsets do not determine identity.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "persistent": 1
+          }
+        },
+        "full": {
+          "decision": "persistent",
+          "reason": "Matched the same rule, route, file and operation; line offsets do not determine identity.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "persistent": 1
+          }
+        }
+      },
+      "source_inventory_before": "c0701a6f5516ca4bfb6625ef5705a1b00f5eddcb08639234f4758bc80848bcf6",
+      "source_inventory_after": "c0701a6f5516ca4bfb6625ef5705a1b00f5eddcb08639234f4758bc80848bcf6"
+    },
+    {
+      "family": "business",
+      "scenario": "source_line_shift",
+      "expected": "persistent",
+      "modes": {
+        "line": {
+          "decision": "no_longer_reported",
+          "reason": null,
+          "extra_rows": 1,
+          "all_outcomes": {
+            "no_longer_reported": 1,
+            "introduced": 1
+          }
+        },
+        "identity_only": {
+          "decision": "persistent",
+          "reason": "Matched the same rule, route, file and operation; line offsets do not determine identity.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "persistent": 1
+          }
+        },
+        "full": {
+          "decision": "persistent",
+          "reason": "Matched the same rule, route, file and operation; line offsets do not determine identity.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "persistent": 1
+          }
+        }
+      },
+      "source_inventory_before": "c0701a6f5516ca4bfb6625ef5705a1b00f5eddcb08639234f4758bc80848bcf6",
+      "source_inventory_after": "817040092f17272434f950f7be3b01247478ff53da7e7cd2a517335ebb48c985"
+    },
+    {
+      "family": "business",
+      "scenario": "retained_with_severity_change",
+      "expected": "changed",
+      "modes": {
+        "line": {
+          "decision": "changed",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "changed": 1
+          }
+        },
+        "identity_only": {
+          "decision": "changed",
+          "reason": "Matched the same rule, route, file and operation; line offsets do not determine identity.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "changed": 1
+          }
+        },
+        "full": {
+          "decision": "changed",
+          "reason": "Matched the same rule, route, file and operation; line offsets do not determine identity.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "changed": 1
+          }
+        }
+      },
+      "source_inventory_before": "c0701a6f5516ca4bfb6625ef5705a1b00f5eddcb08639234f4758bc80848bcf6",
+      "source_inventory_after": "c0701a6f5516ca4bfb6625ef5705a1b00f5eddcb08639234f4758bc80848bcf6"
+    },
+    {
+      "family": "business",
+      "scenario": "covered_disappearance",
+      "expected": "no_longer_reported",
+      "modes": {
+        "line": {
+          "decision": "no_longer_reported",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        },
+        "identity_only": {
+          "decision": "no_longer_reported",
+          "reason": "The candidate is absent under compatible supported analysis. This does not prove the application is secure.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        },
+        "full": {
+          "decision": "no_longer_reported",
+          "reason": "The candidate is absent under compatible supported analysis. This does not prove the application is secure.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        }
+      },
+      "source_inventory_before": "c0701a6f5516ca4bfb6625ef5705a1b00f5eddcb08639234f4758bc80848bcf6",
+      "source_inventory_after": "270da5913a0fd3c0e83abac0fbe0a937c8af200b08cdc5c9a9aedf609fb0a857"
+    },
+    {
+      "family": "business",
+      "scenario": "covered_introduction",
+      "expected": "introduced",
+      "modes": {
+        "line": {
+          "decision": "introduced",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "introduced": 1
+          }
+        },
+        "identity_only": {
+          "decision": "introduced",
+          "reason": "A candidate is newly reported under compatible supported analysis.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "introduced": 1
+          }
+        },
+        "full": {
+          "decision": "introduced",
+          "reason": "A candidate is newly reported under compatible supported analysis.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "introduced": 1
+          }
+        }
+      },
+      "source_inventory_before": "270da5913a0fd3c0e83abac0fbe0a937c8af200b08cdc5c9a9aedf609fb0a857",
+      "source_inventory_after": "c0701a6f5516ca4bfb6625ef5705a1b00f5eddcb08639234f4758bc80848bcf6"
+    },
+    {
+      "family": "business",
+      "scenario": "irrelevant_warning",
+      "expected": "persistent",
+      "modes": {
+        "line": {
+          "decision": "persistent",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "persistent": 1
+          }
+        },
+        "identity_only": {
+          "decision": "persistent",
+          "reason": "Matched the same rule, route, file and operation; line offsets do not determine identity.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "persistent": 1
+          }
+        },
+        "full": {
+          "decision": "unknown",
+          "reason": "Missing/incompatible metadata, incomplete relevant coverage, removed route/file, or analysis limits. No fix claim is made.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "unknown": 1
+          }
+        }
+      },
+      "source_inventory_before": "c0701a6f5516ca4bfb6625ef5705a1b00f5eddcb08639234f4758bc80848bcf6",
+      "source_inventory_after": "c0701a6f5516ca4bfb6625ef5705a1b00f5eddcb08639234f4758bc80848bcf6"
+    },
+    {
+      "family": "business",
+      "scenario": "missing_relevant_inventory",
+      "expected": "unknown",
+      "modes": {
+        "line": {
+          "decision": "no_longer_reported",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        },
+        "identity_only": {
+          "decision": "no_longer_reported",
+          "reason": "The candidate is absent under compatible supported analysis. This does not prove the application is secure.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        },
+        "full": {
+          "decision": "unknown",
+          "reason": "Missing/incompatible metadata, incomplete relevant coverage, removed route/file, or analysis limits. No fix claim is made.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "unknown": 1
+          }
+        }
+      },
+      "source_inventory_before": "c0701a6f5516ca4bfb6625ef5705a1b00f5eddcb08639234f4758bc80848bcf6",
+      "source_inventory_after": "270da5913a0fd3c0e83abac0fbe0a937c8af200b08cdc5c9a9aedf609fb0a857"
+    },
+    {
+      "family": "business",
+      "scenario": "incompatible_rule_digest",
+      "expected": "unknown",
+      "modes": {
+        "line": {
+          "decision": "no_longer_reported",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        },
+        "identity_only": {
+          "decision": "no_longer_reported",
+          "reason": "The candidate is absent under compatible supported analysis. This does not prove the application is secure.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        },
+        "full": {
+          "decision": "unknown",
+          "reason": "Missing/incompatible metadata, incomplete relevant coverage, removed route/file, or analysis limits. No fix claim is made.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "unknown": 1
+          }
+        }
+      },
+      "source_inventory_before": "c0701a6f5516ca4bfb6625ef5705a1b00f5eddcb08639234f4758bc80848bcf6",
+      "source_inventory_after": "270da5913a0fd3c0e83abac0fbe0a937c8af200b08cdc5c9a9aedf609fb0a857"
+    },
+    {
+      "family": "business",
+      "scenario": "duplicate_identity",
+      "expected": "unknown",
+      "modes": {
+        "line": {
+          "decision": "unknown",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "unknown": 1
+          }
+        },
+        "identity_only": {
+          "decision": "unknown",
+          "reason": "Ambiguous semantic key; candidates were not paired.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "unknown": 1
+          }
+        },
+        "full": {
+          "decision": "unknown",
+          "reason": "Ambiguous semantic key; candidates were not paired.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "unknown": 1
+          }
+        }
+      },
+      "source_inventory_before": "c0701a6f5516ca4bfb6625ef5705a1b00f5eddcb08639234f4758bc80848bcf6",
+      "source_inventory_after": "270da5913a0fd3c0e83abac0fbe0a937c8af200b08cdc5c9a9aedf609fb0a857"
+    },
+    {
+      "family": "business",
+      "scenario": "path_renamed",
+      "expected": "unknown",
+      "modes": {
+        "line": {
+          "decision": "no_longer_reported",
+          "reason": null,
+          "extra_rows": 1,
+          "all_outcomes": {
+            "introduced": 1,
+            "no_longer_reported": 1
+          }
+        },
+        "identity_only": {
+          "decision": "no_longer_reported",
+          "reason": "The candidate is absent under compatible supported analysis. This does not prove the application is secure.",
+          "extra_rows": 1,
+          "all_outcomes": {
+            "introduced": 1,
+            "no_longer_reported": 1
+          }
+        },
+        "full": {
+          "decision": "unknown",
+          "reason": "Missing/incompatible metadata, incomplete relevant coverage, removed route/file, or analysis limits. No fix claim is made.",
+          "extra_rows": 1,
+          "all_outcomes": {
+            "unknown": 2
+          }
+        }
+      },
+      "source_inventory_before": "c0701a6f5516ca4bfb6625ef5705a1b00f5eddcb08639234f4758bc80848bcf6",
+      "source_inventory_after": "2e29fcf922be7b4035fd1922cb7f24a1376aace93b39764f4d7f5a0c27c3243d"
+    },
+    {
+      "family": "business",
+      "scenario": "missing_rule_coverage",
+      "expected": "unknown",
+      "modes": {
+        "line": {
+          "decision": "no_longer_reported",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        },
+        "identity_only": {
+          "decision": "no_longer_reported",
+          "reason": "The candidate is absent under compatible supported analysis. This does not prove the application is secure.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        },
+        "full": {
+          "decision": "unknown",
+          "reason": "Missing/incompatible metadata, incomplete relevant coverage, removed route/file, or analysis limits. No fix claim is made.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "unknown": 1
+          }
+        }
+      },
+      "source_inventory_before": "c0701a6f5516ca4bfb6625ef5705a1b00f5eddcb08639234f4758bc80848bcf6",
+      "source_inventory_after": "270da5913a0fd3c0e83abac0fbe0a937c8af200b08cdc5c9a9aedf609fb0a857"
+    },
+    {
+      "family": "injection",
+      "scenario": "unchanged",
+      "expected": "persistent",
+      "modes": {
+        "line": {
+          "decision": "persistent",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "persistent": 1
+          }
+        },
+        "identity_only": {
+          "decision": "persistent",
+          "reason": "Matched the same rule, route, file and operation; line offsets do not determine identity.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "persistent": 1
+          }
+        },
+        "full": {
+          "decision": "persistent",
+          "reason": "Matched the same rule, route, file and operation; line offsets do not determine identity.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "persistent": 1
+          }
+        }
+      },
+      "source_inventory_before": "3f476a89a4484f8fa7327a331543bd25b846e9bbeff85b3499e2bc58b7ce0cd0",
+      "source_inventory_after": "3f476a89a4484f8fa7327a331543bd25b846e9bbeff85b3499e2bc58b7ce0cd0"
+    },
+    {
+      "family": "injection",
+      "scenario": "source_line_shift",
+      "expected": "persistent",
+      "modes": {
+        "line": {
+          "decision": "no_longer_reported",
+          "reason": null,
+          "extra_rows": 1,
+          "all_outcomes": {
+            "no_longer_reported": 1,
+            "introduced": 1
+          }
+        },
+        "identity_only": {
+          "decision": "persistent",
+          "reason": "Matched the same rule, route, file and operation; line offsets do not determine identity.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "persistent": 1
+          }
+        },
+        "full": {
+          "decision": "persistent",
+          "reason": "Matched the same rule, route, file and operation; line offsets do not determine identity.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "persistent": 1
+          }
+        }
+      },
+      "source_inventory_before": "3f476a89a4484f8fa7327a331543bd25b846e9bbeff85b3499e2bc58b7ce0cd0",
+      "source_inventory_after": "53f6663ffc9438f9ee0a7e916a89248737650cb4197cf38fab7647c5410c30ff"
+    },
+    {
+      "family": "injection",
+      "scenario": "retained_with_severity_change",
+      "expected": "changed",
+      "modes": {
+        "line": {
+          "decision": "changed",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "changed": 1
+          }
+        },
+        "identity_only": {
+          "decision": "changed",
+          "reason": "Matched the same rule, route, file and operation; line offsets do not determine identity.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "changed": 1
+          }
+        },
+        "full": {
+          "decision": "changed",
+          "reason": "Matched the same rule, route, file and operation; line offsets do not determine identity.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "changed": 1
+          }
+        }
+      },
+      "source_inventory_before": "3f476a89a4484f8fa7327a331543bd25b846e9bbeff85b3499e2bc58b7ce0cd0",
+      "source_inventory_after": "3f476a89a4484f8fa7327a331543bd25b846e9bbeff85b3499e2bc58b7ce0cd0"
+    },
+    {
+      "family": "injection",
+      "scenario": "covered_disappearance",
+      "expected": "no_longer_reported",
+      "modes": {
+        "line": {
+          "decision": "no_longer_reported",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        },
+        "identity_only": {
+          "decision": "no_longer_reported",
+          "reason": "The candidate is absent under compatible supported analysis. This does not prove the application is secure.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        },
+        "full": {
+          "decision": "no_longer_reported",
+          "reason": "The candidate is absent under compatible supported analysis. This does not prove the application is secure.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        }
+      },
+      "source_inventory_before": "3f476a89a4484f8fa7327a331543bd25b846e9bbeff85b3499e2bc58b7ce0cd0",
+      "source_inventory_after": "064bfc909f9f6c5454d750c997b71b87c1c63d5e84c1b29f3c42e981f69f031f"
+    },
+    {
+      "family": "injection",
+      "scenario": "covered_introduction",
+      "expected": "introduced",
+      "modes": {
+        "line": {
+          "decision": "introduced",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "introduced": 1
+          }
+        },
+        "identity_only": {
+          "decision": "introduced",
+          "reason": "A candidate is newly reported under compatible supported analysis.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "introduced": 1
+          }
+        },
+        "full": {
+          "decision": "introduced",
+          "reason": "A candidate is newly reported under compatible supported analysis.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "introduced": 1
+          }
+        }
+      },
+      "source_inventory_before": "064bfc909f9f6c5454d750c997b71b87c1c63d5e84c1b29f3c42e981f69f031f",
+      "source_inventory_after": "3f476a89a4484f8fa7327a331543bd25b846e9bbeff85b3499e2bc58b7ce0cd0"
+    },
+    {
+      "family": "injection",
+      "scenario": "irrelevant_warning",
+      "expected": "persistent",
+      "modes": {
+        "line": {
+          "decision": "persistent",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "persistent": 1
+          }
+        },
+        "identity_only": {
+          "decision": "persistent",
+          "reason": "Matched the same rule, route, file and operation; line offsets do not determine identity.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "persistent": 1
+          }
+        },
+        "full": {
+          "decision": "unknown",
+          "reason": "Missing/incompatible metadata, incomplete relevant coverage, removed route/file, or analysis limits. No fix claim is made.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "unknown": 1
+          }
+        }
+      },
+      "source_inventory_before": "3f476a89a4484f8fa7327a331543bd25b846e9bbeff85b3499e2bc58b7ce0cd0",
+      "source_inventory_after": "3f476a89a4484f8fa7327a331543bd25b846e9bbeff85b3499e2bc58b7ce0cd0"
+    },
+    {
+      "family": "injection",
+      "scenario": "missing_relevant_inventory",
+      "expected": "unknown",
+      "modes": {
+        "line": {
+          "decision": "no_longer_reported",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        },
+        "identity_only": {
+          "decision": "no_longer_reported",
+          "reason": "The candidate is absent under compatible supported analysis. This does not prove the application is secure.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        },
+        "full": {
+          "decision": "unknown",
+          "reason": "Missing/incompatible metadata, incomplete relevant coverage, removed route/file, or analysis limits. No fix claim is made.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "unknown": 1
+          }
+        }
+      },
+      "source_inventory_before": "3f476a89a4484f8fa7327a331543bd25b846e9bbeff85b3499e2bc58b7ce0cd0",
+      "source_inventory_after": "064bfc909f9f6c5454d750c997b71b87c1c63d5e84c1b29f3c42e981f69f031f"
+    },
+    {
+      "family": "injection",
+      "scenario": "incompatible_rule_digest",
+      "expected": "unknown",
+      "modes": {
+        "line": {
+          "decision": "no_longer_reported",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        },
+        "identity_only": {
+          "decision": "no_longer_reported",
+          "reason": "The candidate is absent under compatible supported analysis. This does not prove the application is secure.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        },
+        "full": {
+          "decision": "unknown",
+          "reason": "Missing/incompatible metadata, incomplete relevant coverage, removed route/file, or analysis limits. No fix claim is made.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "unknown": 1
+          }
+        }
+      },
+      "source_inventory_before": "3f476a89a4484f8fa7327a331543bd25b846e9bbeff85b3499e2bc58b7ce0cd0",
+      "source_inventory_after": "064bfc909f9f6c5454d750c997b71b87c1c63d5e84c1b29f3c42e981f69f031f"
+    },
+    {
+      "family": "injection",
+      "scenario": "duplicate_identity",
+      "expected": "unknown",
+      "modes": {
+        "line": {
+          "decision": "unknown",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "unknown": 1
+          }
+        },
+        "identity_only": {
+          "decision": "unknown",
+          "reason": "Ambiguous semantic key; candidates were not paired.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "unknown": 1
+          }
+        },
+        "full": {
+          "decision": "unknown",
+          "reason": "Ambiguous semantic key; candidates were not paired.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "unknown": 1
+          }
+        }
+      },
+      "source_inventory_before": "3f476a89a4484f8fa7327a331543bd25b846e9bbeff85b3499e2bc58b7ce0cd0",
+      "source_inventory_after": "064bfc909f9f6c5454d750c997b71b87c1c63d5e84c1b29f3c42e981f69f031f"
+    },
+    {
+      "family": "injection",
+      "scenario": "path_renamed",
+      "expected": "unknown",
+      "modes": {
+        "line": {
+          "decision": "no_longer_reported",
+          "reason": null,
+          "extra_rows": 1,
+          "all_outcomes": {
+            "introduced": 1,
+            "no_longer_reported": 1
+          }
+        },
+        "identity_only": {
+          "decision": "no_longer_reported",
+          "reason": "The candidate is absent under compatible supported analysis. This does not prove the application is secure.",
+          "extra_rows": 1,
+          "all_outcomes": {
+            "introduced": 1,
+            "no_longer_reported": 1
+          }
+        },
+        "full": {
+          "decision": "unknown",
+          "reason": "Missing/incompatible metadata, incomplete relevant coverage, removed route/file, or analysis limits. No fix claim is made.",
+          "extra_rows": 1,
+          "all_outcomes": {
+            "unknown": 2
+          }
+        }
+      },
+      "source_inventory_before": "3f476a89a4484f8fa7327a331543bd25b846e9bbeff85b3499e2bc58b7ce0cd0",
+      "source_inventory_after": "14baf18504868acf14c8f3bf9fb9db83cd209e1d259d9254162b71292dca34f2"
+    },
+    {
+      "family": "injection",
+      "scenario": "missing_rule_coverage",
+      "expected": "unknown",
+      "modes": {
+        "line": {
+          "decision": "no_longer_reported",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        },
+        "identity_only": {
+          "decision": "no_longer_reported",
+          "reason": "The candidate is absent under compatible supported analysis. This does not prove the application is secure.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        },
+        "full": {
+          "decision": "unknown",
+          "reason": "Missing/incompatible metadata, incomplete relevant coverage, removed route/file, or analysis limits. No fix claim is made.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "unknown": 1
+          }
+        }
+      },
+      "source_inventory_before": "3f476a89a4484f8fa7327a331543bd25b846e9bbeff85b3499e2bc58b7ce0cd0",
+      "source_inventory_after": "064bfc909f9f6c5454d750c997b71b87c1c63d5e84c1b29f3c42e981f69f031f"
+    },
+    {
+      "family": "secrets",
+      "scenario": "unchanged",
+      "expected": "persistent",
+      "modes": {
+        "line": {
+          "decision": "persistent",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "persistent": 1
+          }
+        },
+        "identity_only": {
+          "decision": "persistent",
+          "reason": "Matched the same rule, route, file and operation; line offsets do not determine identity.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "persistent": 1
+          }
+        },
+        "full": {
+          "decision": "persistent",
+          "reason": "Matched the same rule, route, file and operation; line offsets do not determine identity.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "persistent": 1
+          }
+        }
+      },
+      "source_inventory_before": "6e3fd949ad556092b7c3ed4c276eeaefc5c84e50e1d24b499064ebf9671d6745",
+      "source_inventory_after": "6e3fd949ad556092b7c3ed4c276eeaefc5c84e50e1d24b499064ebf9671d6745"
+    },
+    {
+      "family": "secrets",
+      "scenario": "source_line_shift",
+      "expected": "persistent",
+      "modes": {
+        "line": {
+          "decision": "no_longer_reported",
+          "reason": null,
+          "extra_rows": 1,
+          "all_outcomes": {
+            "no_longer_reported": 1,
+            "introduced": 1
+          }
+        },
+        "identity_only": {
+          "decision": "persistent",
+          "reason": "Matched the same rule, route, file and operation; line offsets do not determine identity.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "persistent": 1
+          }
+        },
+        "full": {
+          "decision": "persistent",
+          "reason": "Matched the same rule, route, file and operation; line offsets do not determine identity.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "persistent": 1
+          }
+        }
+      },
+      "source_inventory_before": "6e3fd949ad556092b7c3ed4c276eeaefc5c84e50e1d24b499064ebf9671d6745",
+      "source_inventory_after": "baee28aa014b79a855647e2e4888d058433530984e731e4b4d5023d8495a2f3f"
+    },
+    {
+      "family": "secrets",
+      "scenario": "retained_with_severity_change",
+      "expected": "changed",
+      "modes": {
+        "line": {
+          "decision": "changed",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "changed": 1
+          }
+        },
+        "identity_only": {
+          "decision": "changed",
+          "reason": "Matched the same rule, route, file and operation; line offsets do not determine identity.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "changed": 1
+          }
+        },
+        "full": {
+          "decision": "changed",
+          "reason": "Matched the same rule, route, file and operation; line offsets do not determine identity.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "changed": 1
+          }
+        }
+      },
+      "source_inventory_before": "6e3fd949ad556092b7c3ed4c276eeaefc5c84e50e1d24b499064ebf9671d6745",
+      "source_inventory_after": "6e3fd949ad556092b7c3ed4c276eeaefc5c84e50e1d24b499064ebf9671d6745"
+    },
+    {
+      "family": "secrets",
+      "scenario": "covered_disappearance",
+      "expected": "no_longer_reported",
+      "modes": {
+        "line": {
+          "decision": "no_longer_reported",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        },
+        "identity_only": {
+          "decision": "no_longer_reported",
+          "reason": "The candidate is absent under compatible supported analysis. This does not prove the application is secure.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        },
+        "full": {
+          "decision": "no_longer_reported",
+          "reason": "The candidate is absent under compatible supported analysis. This does not prove the application is secure.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        }
+      },
+      "source_inventory_before": "6e3fd949ad556092b7c3ed4c276eeaefc5c84e50e1d24b499064ebf9671d6745",
+      "source_inventory_after": "15827adbf9b51ff519214b1fab7cb0049beaaee1dad71b60d4e87010d9435087"
+    },
+    {
+      "family": "secrets",
+      "scenario": "covered_introduction",
+      "expected": "introduced",
+      "modes": {
+        "line": {
+          "decision": "introduced",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "introduced": 1
+          }
+        },
+        "identity_only": {
+          "decision": "introduced",
+          "reason": "A candidate is newly reported under compatible supported analysis.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "introduced": 1
+          }
+        },
+        "full": {
+          "decision": "introduced",
+          "reason": "A candidate is newly reported under compatible supported analysis.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "introduced": 1
+          }
+        }
+      },
+      "source_inventory_before": "15827adbf9b51ff519214b1fab7cb0049beaaee1dad71b60d4e87010d9435087",
+      "source_inventory_after": "6e3fd949ad556092b7c3ed4c276eeaefc5c84e50e1d24b499064ebf9671d6745"
+    },
+    {
+      "family": "secrets",
+      "scenario": "irrelevant_warning",
+      "expected": "persistent",
+      "modes": {
+        "line": {
+          "decision": "persistent",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "persistent": 1
+          }
+        },
+        "identity_only": {
+          "decision": "persistent",
+          "reason": "Matched the same rule, route, file and operation; line offsets do not determine identity.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "persistent": 1
+          }
+        },
+        "full": {
+          "decision": "unknown",
+          "reason": "Missing/incompatible metadata, incomplete relevant coverage, removed route/file, or analysis limits. No fix claim is made.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "unknown": 1
+          }
+        }
+      },
+      "source_inventory_before": "6e3fd949ad556092b7c3ed4c276eeaefc5c84e50e1d24b499064ebf9671d6745",
+      "source_inventory_after": "6e3fd949ad556092b7c3ed4c276eeaefc5c84e50e1d24b499064ebf9671d6745"
+    },
+    {
+      "family": "secrets",
+      "scenario": "missing_relevant_inventory",
+      "expected": "unknown",
+      "modes": {
+        "line": {
+          "decision": "no_longer_reported",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        },
+        "identity_only": {
+          "decision": "no_longer_reported",
+          "reason": "The candidate is absent under compatible supported analysis. This does not prove the application is secure.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        },
+        "full": {
+          "decision": "unknown",
+          "reason": "Missing/incompatible metadata, incomplete relevant coverage, removed route/file, or analysis limits. No fix claim is made.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "unknown": 1
+          }
+        }
+      },
+      "source_inventory_before": "6e3fd949ad556092b7c3ed4c276eeaefc5c84e50e1d24b499064ebf9671d6745",
+      "source_inventory_after": "15827adbf9b51ff519214b1fab7cb0049beaaee1dad71b60d4e87010d9435087"
+    },
+    {
+      "family": "secrets",
+      "scenario": "incompatible_rule_digest",
+      "expected": "unknown",
+      "modes": {
+        "line": {
+          "decision": "no_longer_reported",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        },
+        "identity_only": {
+          "decision": "no_longer_reported",
+          "reason": "The candidate is absent under compatible supported analysis. This does not prove the application is secure.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        },
+        "full": {
+          "decision": "unknown",
+          "reason": "Missing/incompatible metadata, incomplete relevant coverage, removed route/file, or analysis limits. No fix claim is made.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "unknown": 1
+          }
+        }
+      },
+      "source_inventory_before": "6e3fd949ad556092b7c3ed4c276eeaefc5c84e50e1d24b499064ebf9671d6745",
+      "source_inventory_after": "15827adbf9b51ff519214b1fab7cb0049beaaee1dad71b60d4e87010d9435087"
+    },
+    {
+      "family": "secrets",
+      "scenario": "duplicate_identity",
+      "expected": "unknown",
+      "modes": {
+        "line": {
+          "decision": "unknown",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "unknown": 1
+          }
+        },
+        "identity_only": {
+          "decision": "unknown",
+          "reason": "Ambiguous semantic key; candidates were not paired.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "unknown": 1
+          }
+        },
+        "full": {
+          "decision": "unknown",
+          "reason": "Ambiguous semantic key; candidates were not paired.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "unknown": 1
+          }
+        }
+      },
+      "source_inventory_before": "6e3fd949ad556092b7c3ed4c276eeaefc5c84e50e1d24b499064ebf9671d6745",
+      "source_inventory_after": "15827adbf9b51ff519214b1fab7cb0049beaaee1dad71b60d4e87010d9435087"
+    },
+    {
+      "family": "secrets",
+      "scenario": "path_renamed",
+      "expected": "unknown",
+      "modes": {
+        "line": {
+          "decision": "no_longer_reported",
+          "reason": null,
+          "extra_rows": 1,
+          "all_outcomes": {
+            "no_longer_reported": 1,
+            "introduced": 1
+          }
+        },
+        "identity_only": {
+          "decision": "no_longer_reported",
+          "reason": "The candidate is absent under compatible supported analysis. This does not prove the application is secure.",
+          "extra_rows": 1,
+          "all_outcomes": {
+            "no_longer_reported": 1,
+            "introduced": 1
+          }
+        },
+        "full": {
+          "decision": "unknown",
+          "reason": "Missing/incompatible metadata, incomplete relevant coverage, removed route/file, or analysis limits. No fix claim is made.",
+          "extra_rows": 1,
+          "all_outcomes": {
+            "unknown": 2
+          }
+        }
+      },
+      "source_inventory_before": "6e3fd949ad556092b7c3ed4c276eeaefc5c84e50e1d24b499064ebf9671d6745",
+      "source_inventory_after": "785c3ebe36518b8449eddfb0394d246a1979dadeb818bd93c16ce9a2d2d598b5"
+    },
+    {
+      "family": "secrets",
+      "scenario": "missing_rule_coverage",
+      "expected": "unknown",
+      "modes": {
+        "line": {
+          "decision": "no_longer_reported",
+          "reason": null,
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        },
+        "identity_only": {
+          "decision": "no_longer_reported",
+          "reason": "The candidate is absent under compatible supported analysis. This does not prove the application is secure.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "no_longer_reported": 1
+          }
+        },
+        "full": {
+          "decision": "unknown",
+          "reason": "Missing/incompatible metadata, incomplete relevant coverage, removed route/file, or analysis limits. No fix claim is made.",
+          "extra_rows": 0,
+          "all_outcomes": {
+            "unknown": 1
+          }
+        }
+      },
+      "source_inventory_before": "6e3fd949ad556092b7c3ed4c276eeaefc5c84e50e1d24b499064ebf9671d6745",
+      "source_inventory_after": "15827adbf9b51ff519214b1fab7cb0049beaaee1dad71b60d4e87010d9435087"
+    }
+  ],
+  "evidence": {
+    "evidence_bundles": 6,
+    "untouched_accepted": 6,
+    "consistent_line_shift_accepted": 6,
+    "stale_line_after_shift_rejected": 6,
+    "file_rejected": 6,
+    "end_line_rejected": 6,
+    "snippet_rejected": 6,
+    "alternate_self_consistent_accepted": 6
+  },
+  "fixture_evaluation": {
+    "manifest_version": 1,
+    "manifest_sha256": "d064af57b36f914cd414fadf24c48c02c3f6dcb3ae6a79b8ca74c59354d84a50",
+    "split": "all",
+    "cases": [
+      {
+        "id": "bola-vulnerable",
+        "split": "regression",
+        "expected": {
+          "BOLA001": 1
+        },
+        "actual": {
+          "BOLA001": 1
+        },
+        "supported": true,
+        "passed": true,
+        "rationale": "Existing paired bola fixture; explicit expected rule."
+      },
+      {
+        "id": "bola-fixed",
+        "split": "regression",
+        "expected": {},
+        "actual": {},
+        "supported": true,
+        "passed": true,
+        "rationale": "Existing paired bola fixture; explicit expected rule."
+      },
+      {
+        "id": "injection-vulnerable",
+        "split": "regression",
+        "expected": {
+          "INJ001": 1
+        },
+        "actual": {
+          "INJ001": 1
+        },
+        "supported": true,
+        "passed": true,
+        "rationale": "Existing paired injection fixture; explicit expected rule."
+      },
+      {
+        "id": "injection-fixed",
+        "split": "regression",
+        "expected": {},
+        "actual": {},
+        "supported": true,
+        "passed": true,
+        "rationale": "Existing paired injection fixture; explicit expected rule."
+      },
+      {
+        "id": "secrets-vulnerable",
+        "split": "regression",
+        "expected": {
+          "SEC001": 1
+        },
+        "actual": {
+          "SEC001": 1
+        },
+        "supported": true,
+        "passed": true,
+        "rationale": "Existing paired secrets fixture; explicit expected rule."
+      },
+      {
+        "id": "secrets-fixed",
+        "split": "regression",
+        "expected": {},
+        "actual": {},
+        "supported": true,
+        "passed": true,
+        "rationale": "Existing paired secrets fixture; explicit expected rule."
+      },
+      {
+        "id": "owner-scope",
+        "split": "heldout",
+        "expected": {},
+        "actual": {},
+        "supported": true,
+        "passed": true,
+        "rationale": "Hand-authored frozen supported-pattern case; not independently labeled."
+      },
+      {
+        "id": "unscoped-invoice",
+        "split": "heldout",
+        "expected": {
+          "BOLA001": 1
+        },
+        "actual": {
+          "BOLA001": 1
+        },
+        "supported": true,
+        "passed": true,
+        "rationale": "Hand-authored frozen supported-pattern case; not independently labeled."
+      },
+      {
+        "id": "sensitive-refund",
+        "split": "heldout",
+        "expected": {
+          "BFL001": 1
+        },
+        "actual": {
+          "BFL001": 1
+        },
+        "supported": true,
+        "passed": true,
+        "rationale": "Hand-authored frozen supported-pattern case; not independently labeled."
+      },
+      {
+        "id": "static-execution",
+        "split": "heldout",
+        "expected": {},
+        "actual": {},
+        "supported": true,
+        "passed": true,
+        "rationale": "Hand-authored frozen supported-pattern case; not independently labeled."
+      },
+      {
+        "id": "unsafe-eval",
+        "split": "heldout",
+        "expected": {
+          "INJ001": 1
+        },
+        "actual": {
+          "INJ001": 1
+        },
+        "supported": true,
+        "passed": true,
+        "rationale": "Hand-authored frozen supported-pattern case; not independently labeled."
+      },
+      {
+        "id": "unsupported-fastapi",
+        "split": "heldout",
+        "expected": {},
+        "actual": {},
+        "supported": false,
+        "passed": true,
+        "rationale": "No Express graph is expected; zero findings must not be counted as full framework support."
+      }
+    ],
+    "counts": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "unsupported": 1
+    },
+    "precision": 1.0,
+    "recall": 1.0,
+    "passed": true,
+    "caveat": "Small hand-authored corpus, not independently labeled. Held-out cases are frozen for future changes; these results do not establish general accuracy."
+  },
+  "comparison_batch_ms": {
+    "p50": 53.9674,
+    "p95": 58.2342,
+    "samples": [
+      54.1405,
+      52.7322,
+      53.9674,
+      55.2735,
+      53.8471,
+      55.0261,
+      52.1575,
+      58.2342,
+      59.5088,
+      55.4254,
+      54.0796,
+      53.515,
+      54.1403,
+      52.7673,
+      52.5994,
+      52.5815,
+      52.5585,
+      53.206,
+      52.8669,
+      52.5886,
+      52.4693,
+      53.05,
+      52.8287,
+      52.9868,
+      54.5598,
+      56.3349,
+      54.6946,
+      54.5188,
+      57.3467,
+      54.6896,
+      55.021
+    ]
+  }
+}

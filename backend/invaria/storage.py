@@ -137,6 +137,8 @@ def serialize(scan, db, detail=True):
         "created_at": scan.created_at.isoformat(),
         "updated_at": scan.updated_at.isoformat(),
     }
+    if scan.source == "packet_tracer":
+        result["target"] = scrub(scan.payload.get("target", {"kind": "packet_tracer", "label": scan.repository}))
     if detail:
         result.update(scrub(scan.payload))
         for finding in result.get("findings", []):

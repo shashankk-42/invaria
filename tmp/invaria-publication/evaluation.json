@@ -1,0 +1,149 @@
+{
+  "manifest_version": 1,
+  "manifest_sha256": "d064af57b36f914cd414fadf24c48c02c3f6dcb3ae6a79b8ca74c59354d84a50",
+  "split": "all",
+  "cases": [
+    {
+      "id": "bola-vulnerable",
+      "split": "regression",
+      "expected": {
+        "BOLA001": 1
+      },
+      "actual": {
+        "BOLA001": 1
+      },
+      "supported": true,
+      "passed": true,
+      "rationale": "Existing paired bola fixture; explicit expected rule."
+    },
+    {
+      "id": "bola-fixed",
+      "split": "regression",
+      "expected": {},
+      "actual": {},
+      "supported": true,
+      "passed": true,
+      "rationale": "Existing paired bola fixture; explicit expected rule."
+    },
+    {
+      "id": "injection-vulnerable",
+      "split": "regression",
+      "expected": {
+        "INJ001": 1
+      },
+      "actual": {
+        "INJ001": 1
+      },
+      "supported": true,
+      "passed": true,
+      "rationale": "Existing paired injection fixture; explicit expected rule."
+    },
+    {
+      "id": "injection-fixed",
+      "split": "regression",
+      "expected": {},
+      "actual": {},
+      "supported": true,
+      "passed": true,
+      "rationale": "Existing paired injection fixture; explicit expected rule."
+    },
+    {
+      "id": "secrets-vulnerable",
+      "split": "regression",
+      "expected": {
+        "SEC001": 1
+      },
+      "actual": {
+        "SEC001": 1
+      },
+      "supported": true,
+      "passed": true,
+      "rationale": "Existing paired secrets fixture; explicit expected rule."
+    },
+    {
+      "id": "secrets-fixed",
+      "split": "regression",
+      "expected": {},
+      "actual": {},
+      "supported": true,
+      "passed": true,
+      "rationale": "Existing paired secrets fixture; explicit expected rule."
+    },
+    {
+      "id": "owner-scope",
+      "split": "heldout",
+      "expected": {},
+      "actual": {},
+      "supported": true,
+      "passed": true,
+      "rationale": "Hand-authored frozen supported-pattern case; not independently labeled."
+    },
+    {
+      "id": "unscoped-invoice",
+      "split": "heldout",
+      "expected": {
+        "BOLA001": 1
+      },
+      "actual": {
+        "BOLA001": 1
+      },
+      "supported": true,
+      "passed": true,
+      "rationale": "Hand-authored frozen supported-pattern case; not independently labeled."
+    },
+    {
+      "id": "sensitive-refund",
+      "split": "heldout",
+      "expected": {
+        "BFL001": 1
+      },
+      "actual": {
+        "BFL001": 1
+      },
+      "supported": true,
+      "passed": true,
+      "rationale": "Hand-authored frozen supported-pattern case; not independently labeled."
+    },
+    {
+      "id": "static-execution",
+      "split": "heldout",
+      "expected": {},
+      "actual": {},
+      "supported": true,
+      "passed": true,
+      "rationale": "Hand-authored frozen supported-pattern case; not independently labeled."
+    },
+    {
+      "id": "unsafe-eval",
+      "split": "heldout",
+      "expected": {
+        "INJ001": 1
+      },
+      "actual": {
+        "INJ001": 1
+      },
+      "supported": true,
+      "passed": true,
+      "rationale": "Hand-authored frozen supported-pattern case; not independently labeled."
+    },
+    {
+      "id": "unsupported-fastapi",
+      "split": "heldout",
+      "expected": {},
+      "actual": {},
+      "supported": false,
+      "passed": true,
+      "rationale": "No Express graph is expected; zero findings must not be counted as full framework support."
+    }
+  ],
+  "counts": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "unsupported": 1
+  },
+  "precision": 1.0,
+  "recall": 1.0,
+  "passed": true,
+  "caveat": "Small hand-authored corpus, not independently labeled. Held-out cases are frozen for future changes; these results do not establish general accuracy."
+}

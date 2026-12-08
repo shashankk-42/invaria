@@ -1,0 +1,550 @@
+{
+  "objectives": [
+    "Project objectives and acceptance evidence",
+    [
+      "Objective",
+      "Acceptance evidence"
+    ],
+    [
+      "Bound and identify source",
+      "Scan record, inventory and revision metadata"
+    ],
+    [
+      "Map supported operations",
+      "Resolved route and typed relationship in the graph"
+    ],
+    [
+      "Preserve source evidence",
+      "Rule checks and excerpt correspondence"
+    ],
+    [
+      "Compare conservatively",
+      "Explicit unknown when coverage is inadequate"
+    ],
+    [
+      "Support a reviewer",
+      "Saved review, investigation and export"
+    ]
+  ],
+  "related": [
+    "Related approaches and relevance",
+    [
+      "Approach",
+      "Relevance to Invaria"
+    ],
+    [
+      "Data-flow analysis",
+      "Links source observations to sensitive operations"
+    ],
+    [
+      "Code property graphs",
+      "Motivates typed relationships and graph queries"
+    ],
+    [
+      "Source syntax parsing",
+      "Supplies a structured basis for extraction"
+    ],
+    [
+      "Warning tracking",
+      "Separates matching from new or absent observations"
+    ],
+    [
+      "Data exchange formats",
+      "Defines useful reporting relationships and locations"
+    ]
+  ],
+  "functional": [
+    "Specified functions and acceptance artifacts",
+    [
+      "ID",
+      "Function",
+      "Acceptance artifact"
+    ],
+    [
+      "FR-01 to FR-03",
+      "Intake, bounded analysis and graph",
+      "Completed scan and coverage record"
+    ],
+    [
+      "FR-04 to FR-06",
+      "Evidence, review and export",
+      "Saved excerpt, decision and report"
+    ],
+    [
+      "FR-07 to FR-08",
+      "Investigation and comparison",
+      "Studio result with explicit scope"
+    ],
+    [
+      "FR-09 to FR-10",
+      "Optional explanation and documents",
+      "Advisory status and separate context"
+    ]
+  ],
+  "interfaces": [
+    "Interface inventory",
+    [
+      "Interface",
+      "Transport or data"
+    ],
+    [
+      "Workspace to API",
+      "HTTP and JSON via local service routes"
+    ],
+    [
+      "Worker to persistence",
+      "SQLAlchemy using configured database driver"
+    ],
+    [
+      "API to model runtime",
+      "Local Ollama endpoint when configured"
+    ],
+    [
+      "Export to reviewer",
+      "JSON and Markdown"
+    ],
+    [
+      "Repository input",
+      "Bounded revision-backed source text"
+    ]
+  ],
+  "nfr": [
+    "Quality requirements and indicators",
+    [
+      "Quality concern",
+      "Indicator"
+    ],
+    [
+      "Bounded processing",
+      "Input caps, queue and timeout"
+    ],
+    [
+      "Failure disclosure",
+      "Failed state or coverage warning remains visible"
+    ],
+    [
+      "Reviewability",
+      "Referenced excerpt and rule ledger"
+    ],
+    [
+      "Availability of core path",
+      "Static scan independent of optional inference"
+    ],
+    [
+      "Local boundary",
+      "Loopback deployment and redacted exports"
+    ]
+  ],
+  "deployment": [
+    "Verified software configuration",
+    [
+      "Component",
+      "Configuration or role"
+    ],
+    [
+      "Local dashboard",
+      "Next.js on localhost:3001"
+    ],
+    [
+      "Local API",
+      "FastAPI on localhost:8001"
+    ],
+    [
+      "Database",
+      "PostgreSQL / pgvector demonstrated; SQLite supported"
+    ],
+    [
+      "Static analysis",
+      "Python and Tree-sitter JS/TS"
+    ],
+    [
+      "Optional advisory service",
+      "Host-local Ollama with configured models"
+    ]
+  ],
+  "predicates": [
+    "Formal checks and the scope of their conclusions",
+    [
+      "Check",
+      "Observed condition",
+      "Claim supported"
+    ],
+    [
+      "Evidence kinds",
+      "Required kinds present",
+      "Candidate meets rule evidence gate"
+    ],
+    [
+      "Excerpt match",
+      "Redacted text agrees at cited interval",
+      "Source correspondence"
+    ],
+    [
+      "Compatibility",
+      "Version and rule metadata agree",
+      "Reports can be evaluated together"
+    ],
+    [
+      "Applicable coverage",
+      "Relevant file, rule and route are supported",
+      "Comparison may be interpretable"
+    ]
+  ],
+  "estimates": [
+    "Reconstructed effort estimate by work package",
+    [
+      "Work package",
+      "Estimated team hours",
+      "Outcome"
+    ],
+    [
+      "Scope and architecture",
+      "16–24",
+      "Requirements and design"
+    ],
+    [
+      "Intake and static analysis",
+      "40–56",
+      "Graph and rule evidence"
+    ],
+    [
+      "API, storage and UI",
+      "36–52",
+      "Saved review workspace"
+    ],
+    [
+      "Studio and comparison",
+      "28–40",
+      "Investigation and revision decisions"
+    ],
+    [
+      "Testing and documentation",
+      "30–42",
+      "Tests, measurements and report"
+    ],
+    [
+      "Total planning range",
+      "150–214",
+      "Unlogged estimate"
+    ]
+  ],
+  "risks": [
+    "Technical and operational risk register",
+    [
+      "Risk",
+      "Impact",
+      "Response"
+    ],
+    [
+      "Missed route or handler",
+      "High",
+      "Report extraction coverage and unknown"
+    ],
+    [
+      "Misleading model interpretation",
+      "High",
+      "Keep advice separate; validate references"
+    ],
+    [
+      "Incompatible comparison",
+      "High",
+      "Check versions, scope and coverage"
+    ],
+    [
+      "Stalled or oversized input",
+      "Medium",
+      "Enforce queue, inventory and timeout bounds"
+    ],
+    [
+      "Overstated evidence",
+      "High",
+      "Report sample, method and limitations"
+    ]
+  ],
+  "governance": [
+    "Proposed communication record",
+    [
+      "Review point",
+      "Record"
+    ],
+    [
+      "Implementation checkpoint",
+      "Commit and description of expected behavior"
+    ],
+    [
+      "Fixture review",
+      "Expected and observed output or a recorded discrepancy"
+    ],
+    [
+      "Project demonstration",
+      "Reachability, version and screenshots"
+    ],
+    [
+      "Faculty checkpoint",
+      "Project progress, pending decisions and feedback"
+    ],
+    [
+      "Submission confirmation",
+      "Exam numbers, year and institutional attachments"
+    ]
+  ],
+  "modules": [
+    "Module responsibilities",
+    [
+      "Module",
+      "Responsibility"
+    ],
+    [
+      "Intake and worker",
+      "Inventory source and bound processing"
+    ],
+    [
+      "Parser and engine",
+      "Extract supported structure and candidates"
+    ],
+    [
+      "Policy and verification",
+      "Check evidence kinds and excerpt correspondence"
+    ],
+    [
+      "Storage and export",
+      "Retain scan data, reviews and result artifacts"
+    ],
+    [
+      "Workspace and Studio",
+      "Display review evidence, questions and comparison"
+    ],
+    [
+      "Advisory branch",
+      "Supply optional checked explanation"
+    ]
+  ],
+  "toolchain": [
+    "Toolchain and verification role",
+    [
+      "Technology",
+      "Role"
+    ],
+    [
+      "Python / FastAPI",
+      "HTTP API, analysis and worker"
+    ],
+    [
+      "TypeScript / Next.js",
+      "Workspace presentation and navigation"
+    ],
+    [
+      "Tree-sitter",
+      "Syntax parsing for source frameworks"
+    ],
+    [
+      "PostgreSQL or SQLite",
+      "Scan, document and review persistence"
+    ],
+    [
+      "Ollama / Gemma",
+      "Optional local advisory generation"
+    ],
+    [
+      "pytest / Playwright",
+      "Regression checks and live UI capture"
+    ]
+  ],
+  "trust": [
+    "Inputs and evidence authority",
+    [
+      "Input",
+      "Permitted use",
+      "Boundary"
+    ],
+    [
+      "Revision-backed source",
+      "Extraction and verified excerpt",
+      "Analyzed under file limits"
+    ],
+    [
+      "Project business document",
+      "Context and review questions",
+      "Untrusted, separate extraction"
+    ],
+    [
+      "Curated guidance",
+      "Reference and review support",
+      "Does not populate source evidence"
+    ],
+    [
+      "Model interpretation",
+      "Optional checked commentary",
+      "Cannot alter deterministic decision"
+    ]
+  ],
+  "states": [
+    "Revision comparison classifications",
+    [
+      "Class",
+      "Meaning in the supported analysis"
+    ],
+    [
+      "Introduced",
+      "Candidate appears in the newer comparable scan"
+    ],
+    [
+      "Persistent",
+      "Stable identity and deterministic signature"
+    ],
+    [
+      "Changed",
+      "Same identity with a different signature"
+    ],
+    [
+      "No longer reported",
+      "Candidate absent in a comparable scan"
+    ],
+    [
+      "Unknown",
+      "Insufficient basis for an eligible decision"
+    ]
+  ],
+  "testtypes": [
+    "Verification layers and evidence produced",
+    [
+      "Type",
+      "Focus",
+      "Evidence"
+    ],
+    [
+      "Unit and regression",
+      "Rules, excerpt handling, graph traversal",
+      "Assertions on controlled inputs"
+    ],
+    [
+      "API and storage",
+      "Job lifecycle, review and export",
+      "HTTP and persistence assertions"
+    ],
+    [
+      "Controlled benchmark",
+      "Comparison and timing",
+      "Frozen labels and raw measurements"
+    ],
+    [
+      "Live browser review",
+      "Local screens and fixture workflow",
+      "Timestamped project captures"
+    ]
+  ],
+  "functionaltests": [
+    "Representative acceptance evidence",
+    [
+      "Requirement",
+      "Scenario",
+      "Observed basis"
+    ],
+    [
+      "FR-01 to FR-03",
+      "Completed fixture and resolved route",
+      "Suite and live saved scan"
+    ],
+    [
+      "FR-04 to FR-05",
+      "Evidence admitted and viewable",
+      "Engine assertions and saved excerpts"
+    ],
+    [
+      "FR-06",
+      "Review and export persistence",
+      "API regression checks"
+    ],
+    [
+      "FR-07 to FR-08",
+      "Supported questions and comparisons",
+      "Studio tests and live comparison"
+    ],
+    [
+      "FR-09 to FR-10",
+      "Advisory rejection and context isolation",
+      "Reference and document tests"
+    ]
+  ],
+  "integrity": [
+    "Source correspondence outcomes",
+    [
+      "Control",
+      "Observed result"
+    ],
+    [
+      "Original bundles",
+      "6 of 6 accepted"
+    ],
+    [
+      "Invalid path, range or excerpt",
+      "18 of 18 rejected"
+    ],
+    [
+      "Consistently shifted source and intervals",
+      "6 of 6 accepted"
+    ],
+    [
+      "Stale ranges after line movement",
+      "6 of 6 rejected"
+    ],
+    [
+      "Self-consistent substitute source",
+      "6 of 6 accepted"
+    ]
+  ],
+  "workloads": [
+    "Performance measurement boundaries",
+    [
+      "Study",
+      "Design",
+      "Timed unit"
+    ],
+    [
+      "Parser / direct",
+      "10, 25, 50, 100 and 200 routes",
+      "Analyzer on preloaded input"
+    ],
+    [
+      "Parser / worker",
+      "Same five input sizes",
+      "Launch, inventory, analysis and report transfer"
+    ],
+    [
+      "Comparison",
+      "31 shuffled batches after warm-up",
+      "All 44 prepared pairs per batch"
+    ]
+  ],
+  "comparisons": [
+    "Controlled focal outcomes by comparison method",
+    [
+      "Method",
+      "Exact",
+      "Decided",
+      "Abstain",
+      "Incorrect disappearance"
+    ],
+    [
+      "Rule–file–line",
+      "24",
+      "40",
+      "4",
+      "20"
+    ],
+    [
+      "Semantic only",
+      "28",
+      "40",
+      "4",
+      "16"
+    ],
+    [
+      "Full comparison",
+      "40",
+      "20",
+      "24",
+      "0"
+    ]
+  ]
+}

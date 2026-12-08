@@ -1,7 +1,7 @@
 // Bound request bodies before forwarding them to the API.
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
-const MULTIPART_LIMIT = 27_000_000;
+const MULTIPART_LIMIT = 38_000_000;
 const JSON_LIMIT = 64 * 1024;
 
 function errorResponse(detail: string, status: number) {
@@ -18,7 +18,7 @@ async function proxy(request: Request, context: { params: Promise<{ path: string
     return errorResponse('Invalid API path.', 400);
   }
   const mediaType = request.headers.get('content-type')?.split(';', 1)[0]?.trim().toLowerCase();
-  const isUpload = request.method === 'POST' && path.join('/') === 'scans' && mediaType === 'multipart/form-data';
+  const isUpload = request.method === 'POST' && ['scans', 'network-scans'].includes(path.join('/')) && mediaType === 'multipart/form-data';
   const limit = isUpload ? MULTIPART_LIMIT : JSON_LIMIT;
   const declared = request.headers.get('content-length');
   if (declared !== null && !/^\d+$/.test(declared)) {

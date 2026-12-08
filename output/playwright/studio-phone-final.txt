@@ -1,0 +1,508 @@
+### Page
+- Page URL: http://127.0.0.1:3001/workspace?scan=2b422e7f-43fb-411f-b397-c4431edd2d5c
+- Page Title: Invaria — Application Security
+### Snapshot
+```yaml
+- generic [active] [ref=f3e1]:
+  - banner [ref=f3e2]:
+    - link "Skip to content" [ref=f3e3] [cursor=pointer]:
+      - /url: "#main-content"
+    - navigation "Main navigation" [ref=f3e4]:
+      - link "Invaria home" [ref=f3e5] [cursor=pointer]:
+        - /url: /
+        - text: invaria
+      - button "Open menu" [ref=f3e6] [cursor=pointer]
+  - generic [ref=f3e8]:
+    - navigation "Workspace navigation" [ref=f3e10]:
+      - button "New analysis" [ref=f3e11] [cursor=pointer]
+      - link "History" [ref=f3e13] [cursor=pointer]:
+        - /url: "#history"
+      - link "Results" [ref=f3e14] [cursor=pointer]:
+        - /url: "#results"
+    - main [ref=f3e15]:
+      - generic [ref=f3e52]:
+        - complementary [ref=f3e53]:
+          - generic [ref=f3e54]:
+            - text: ANALYSIS HISTORY
+            - generic [ref=f3e55]: "72"
+          - generic [ref=f3e106]:
+            - button "business-controls Dec 6, 08:24 PM 1" [ref=f3e107] [cursor=pointer]:
+              - generic [ref=f3e108]: business-controls
+              - generic [ref=f3e112]:
+                - generic [ref=f3e113]: Dec 6, 08:24 PM
+                - strong [ref=f3e114]: "1"
+            - button "bola-fixed Dec 6, 08:24 PM 0" [ref=f3e115] [cursor=pointer]:
+              - generic [ref=f3e116]: bola-fixed
+              - generic [ref=f3e120]:
+                - generic [ref=f3e121]: Dec 6, 08:24 PM
+                - strong [ref=f3e122]: "0"
+            - button "bola-vulnerable Dec 6, 08:24 PM 1" [ref=f3e123] [cursor=pointer]:
+              - generic [ref=f3e124]: bola-vulnerable
+              - generic [ref=f3e128]:
+                - generic [ref=f3e129]: Dec 6, 08:24 PM
+                - strong [ref=f3e130]: "1"
+            - button "business-controls Dec 6, 08:20 PM 1" [ref=f3e131] [cursor=pointer]:
+              - generic [ref=f3e132]: business-controls
+              - generic [ref=f3e136]:
+                - generic [ref=f3e137]: Dec 6, 08:20 PM
+                - strong [ref=f3e138]: "1"
+            - button "bola-fixed Dec 6, 08:20 PM 0" [ref=f3e139] [cursor=pointer]:
+              - generic [ref=f3e140]: bola-fixed
+              - generic [ref=f3e144]:
+                - generic [ref=f3e145]: Dec 6, 08:20 PM
+                - strong [ref=f3e146]: "0"
+            - button "bola-vulnerable Dec 6, 08:20 PM 1" [ref=f3e147] [cursor=pointer]:
+              - generic [ref=f3e148]: bola-vulnerable
+              - generic [ref=f3e152]:
+                - generic [ref=f3e153]: Dec 6, 08:20 PM
+                - strong [ref=f3e154]: "1"
+            - button "business-controls Dec 6, 08:12 PM 1" [ref=f3e155] [cursor=pointer]:
+              - generic [ref=f3e156]: business-controls
+              - generic [ref=f3e160]:
+                - generic [ref=f3e161]: Dec 6, 08:12 PM
+                - strong [ref=f3e162]: "1"
+            - button "bola-fixed Dec 6, 08:12 PM 0" [ref=f3e163] [cursor=pointer]:
+              - generic [ref=f3e164]: bola-fixed
+              - generic [ref=f3e168]:
+                - generic [ref=f3e169]: Dec 6, 08:12 PM
+                - strong [ref=f3e170]: "0"
+            - button "bola-vulnerable Dec 6, 08:12 PM 1" [ref=f3e171] [cursor=pointer]:
+              - generic [ref=f3e172]: bola-vulnerable
+              - generic [ref=f3e176]:
+                - generic [ref=f3e177]: Dec 6, 08:12 PM
+                - strong [ref=f3e178]: "1"
+            - button "bola-vulnerable Dec 6, 07:53 PM 1" [ref=f3e179] [cursor=pointer]:
+              - generic [ref=f3e180]: bola-vulnerable
+              - generic [ref=f3e184]:
+                - generic [ref=f3e185]: Dec 6, 07:53 PM
+                - strong [ref=f3e186]: "1"
+            - button "bola-vulnerable Dec 6, 07:51 PM 1" [ref=f3e187] [cursor=pointer]:
+              - generic [ref=f3e188]: bola-vulnerable
+              - generic [ref=f3e192]:
+                - generic [ref=f3e193]: Dec 6, 07:51 PM
+                - strong [ref=f3e194]: "1"
+            - button "secrets-fixed Dec 6, 07:51 PM 0" [ref=f3e195] [cursor=pointer]:
+              - generic [ref=f3e196]: secrets-fixed
+              - generic [ref=f3e200]:
+                - generic [ref=f3e201]: Dec 6, 07:51 PM
+                - strong [ref=f3e202]: "0"
+            - button "secrets-vulnerable Dec 6, 07:51 PM 1" [ref=f3e203] [cursor=pointer]:
+              - generic [ref=f3e204]: secrets-vulnerable
+              - generic [ref=f3e208]:
+                - generic [ref=f3e209]: Dec 6, 07:51 PM
+                - strong [ref=f3e210]: "1"
+            - button "injection-fixed Dec 6, 07:51 PM 0" [ref=f3e211] [cursor=pointer]:
+              - generic [ref=f3e212]: injection-fixed
+              - generic [ref=f3e216]:
+                - generic [ref=f3e217]: Dec 6, 07:51 PM
+                - strong [ref=f3e218]: "0"
+            - button "injection-vulnerable Dec 6, 07:51 PM 1" [ref=f3e219] [cursor=pointer]:
+              - generic [ref=f3e220]: injection-vulnerable
+              - generic [ref=f3e224]:
+                - generic [ref=f3e225]: Dec 6, 07:51 PM
+                - strong [ref=f3e226]: "1"
+            - button "bola-fixed Dec 6, 07:51 PM 0" [ref=f3e227] [cursor=pointer]:
+              - generic [ref=f3e228]: bola-fixed
+              - generic [ref=f3e232]:
+                - generic [ref=f3e233]: Dec 6, 07:51 PM
+                - strong [ref=f3e234]: "0"
+            - button "bola-vulnerable Dec 6, 07:51 PM 1" [ref=f3e235] [cursor=pointer]:
+              - generic [ref=f3e236]: bola-vulnerable
+              - generic [ref=f3e240]:
+                - generic [ref=f3e241]: Dec 6, 07:51 PM
+                - strong [ref=f3e242]: "1"
+            - button "bola-vulnerable Dec 6, 07:51 PM 1" [ref=f3e243] [cursor=pointer]:
+              - generic [ref=f3e244]: bola-vulnerable
+              - generic [ref=f3e248]:
+                - generic [ref=f3e249]: Dec 6, 07:51 PM
+                - strong [ref=f3e250]: "1"
+            - button "bola-fixed Dec 6, 07:46 PM 0" [ref=f3e251] [cursor=pointer]:
+              - generic [ref=f3e252]: bola-fixed
+              - generic [ref=f3e256]:
+                - generic [ref=f3e257]: Dec 6, 07:46 PM
+                - strong [ref=f3e258]: "0"
+            - button "bola-vulnerable Dec 6, 07:43 PM 1" [ref=f3e259] [cursor=pointer]:
+              - generic [ref=f3e260]: bola-vulnerable
+              - generic [ref=f3e264]:
+                - generic [ref=f3e265]: Dec 6, 07:43 PM
+                - strong [ref=f3e266]: "1"
+            - button "bola-vulnerable Dec 6, 07:42 PM 1" [ref=f3e267] [cursor=pointer]:
+              - generic [ref=f3e268]: bola-vulnerable
+              - generic [ref=f3e272]:
+                - generic [ref=f3e273]: Dec 6, 07:42 PM
+                - strong [ref=f3e274]: "1"
+            - button "secrets-fixed Dec 6, 07:42 PM 0" [ref=f3e275] [cursor=pointer]:
+              - generic [ref=f3e276]: secrets-fixed
+              - generic [ref=f3e280]:
+                - generic [ref=f3e281]: Dec 6, 07:42 PM
+                - strong [ref=f3e282]: "0"
+            - button "secrets-vulnerable Dec 6, 07:42 PM 1" [ref=f3e283] [cursor=pointer]:
+              - generic [ref=f3e284]: secrets-vulnerable
+              - generic [ref=f3e288]:
+                - generic [ref=f3e289]: Dec 6, 07:42 PM
+                - strong [ref=f3e290]: "1"
+            - button "injection-fixed Dec 6, 07:42 PM 0" [ref=f3e291] [cursor=pointer]:
+              - generic [ref=f3e292]: injection-fixed
+              - generic [ref=f3e296]:
+                - generic [ref=f3e297]: Dec 6, 07:42 PM
+                - strong [ref=f3e298]: "0"
+            - button "injection-vulnerable Dec 6, 07:42 PM 1" [ref=f3e299] [cursor=pointer]:
+              - generic [ref=f3e300]: injection-vulnerable
+              - generic [ref=f3e304]:
+                - generic [ref=f3e305]: Dec 6, 07:42 PM
+                - strong [ref=f3e306]: "1"
+            - button "bola-fixed Dec 6, 07:42 PM 0" [ref=f3e307] [cursor=pointer]:
+              - generic [ref=f3e308]: bola-fixed
+              - generic [ref=f3e312]:
+                - generic [ref=f3e313]: Dec 6, 07:42 PM
+                - strong [ref=f3e314]: "0"
+            - button "bola-vulnerable Dec 6, 07:42 PM 1" [ref=f3e315] [cursor=pointer]:
+              - generic [ref=f3e316]: bola-vulnerable
+              - generic [ref=f3e320]:
+                - generic [ref=f3e321]: Dec 6, 07:42 PM
+                - strong [ref=f3e322]: "1"
+            - button "bola-vulnerable Dec 6, 07:08 PM 1" [ref=f3e323] [cursor=pointer]:
+              - generic [ref=f3e324]: bola-vulnerable
+              - generic [ref=f3e328]:
+                - generic [ref=f3e329]: Dec 6, 07:08 PM
+                - strong [ref=f3e330]: "1"
+            - button "secrets-fixed Dec 6, 07:08 PM 0" [ref=f3e331] [cursor=pointer]:
+              - generic [ref=f3e332]: secrets-fixed
+              - generic [ref=f3e336]:
+                - generic [ref=f3e337]: Dec 6, 07:08 PM
+                - strong [ref=f3e338]: "0"
+            - button "secrets-vulnerable Dec 6, 07:08 PM 1" [ref=f3e339] [cursor=pointer]:
+              - generic [ref=f3e340]: secrets-vulnerable
+              - generic [ref=f3e344]:
+                - generic [ref=f3e345]: Dec 6, 07:08 PM
+                - strong [ref=f3e346]: "1"
+            - button "injection-fixed Dec 6, 07:08 PM 0" [ref=f3e347] [cursor=pointer]:
+              - generic [ref=f3e348]: injection-fixed
+              - generic [ref=f3e352]:
+                - generic [ref=f3e353]: Dec 6, 07:08 PM
+                - strong [ref=f3e354]: "0"
+            - button "injection-vulnerable Dec 6, 07:08 PM 1" [ref=f3e355] [cursor=pointer]:
+              - generic [ref=f3e356]: injection-vulnerable
+              - generic [ref=f3e360]:
+                - generic [ref=f3e361]: Dec 6, 07:08 PM
+                - strong [ref=f3e362]: "1"
+            - button "bola-fixed Dec 6, 07:08 PM 0" [ref=f3e363] [cursor=pointer]:
+              - generic [ref=f3e364]: bola-fixed
+              - generic [ref=f3e368]:
+                - generic [ref=f3e369]: Dec 6, 07:08 PM
+                - strong [ref=f3e370]: "0"
+            - button "bola-vulnerable Dec 6, 07:08 PM 1" [ref=f3e371] [cursor=pointer]:
+              - generic [ref=f3e372]: bola-vulnerable
+              - generic [ref=f3e376]:
+                - generic [ref=f3e377]: Dec 6, 07:08 PM
+                - strong [ref=f3e378]: "1"
+            - button "bola-vulnerable Dec 6, 06:58 PM 1" [ref=f3e379] [cursor=pointer]:
+              - generic [ref=f3e380]: bola-vulnerable
+              - generic [ref=f3e384]:
+                - generic [ref=f3e385]: Dec 6, 06:58 PM
+                - strong [ref=f3e386]: "1"
+            - button "taskforge-decentralized-compute-marketplace Sep 24, 01:24 AM 21" [ref=f3e387] [cursor=pointer]:
+              - generic [ref=f3e388]: taskforge-decentralized-compute-marketplace
+              - generic [ref=f3e395]:
+                - generic [ref=f3e396]: Sep 24, 01:24 AM
+                - strong [ref=f3e397]: "21"
+            - button "edusense-post-session-emotion-recognition Sep 24, 01:22 AM 1" [ref=f3e398] [cursor=pointer]:
+              - generic [ref=f3e399]: edusense-post-session-emotion-recognition
+              - generic [ref=f3e406]:
+                - generic [ref=f3e407]: Sep 24, 01:22 AM
+                - strong [ref=f3e408]: "1"
+            - button "edusense-post-session-emotion-recognition Sep 24, 01:22 AM 1" [ref=f3e409] [cursor=pointer]:
+              - generic [ref=f3e410]: edusense-post-session-emotion-recognition
+              - generic [ref=f3e417]:
+                - generic [ref=f3e418]: Sep 24, 01:22 AM
+                - strong [ref=f3e419]: "1"
+            - button "edusense-post-session-emotion-recognition Sep 24, 01:20 AM 1" [ref=f3e420] [cursor=pointer]:
+              - generic [ref=f3e421]: edusense-post-session-emotion-recognition
+              - generic [ref=f3e428]:
+                - generic [ref=f3e429]: Sep 24, 01:20 AM
+                - strong [ref=f3e430]: "1"
+            - button "cloud-service-integration-with-MCP Sep 24, 01:19 AM 2" [ref=f3e431] [cursor=pointer]:
+              - generic [ref=f3e432]: cloud-service-integration-with-MCP
+              - generic [ref=f3e439]:
+                - generic [ref=f3e440]: Sep 24, 01:19 AM
+                - strong [ref=f3e441]: "2"
+            - button "edusense-post-session-emotion-recognition Sep 24, 01:10 AM 0" [ref=f3e442] [cursor=pointer]:
+              - generic [ref=f3e443]: edusense-post-session-emotion-recognition
+              - generic [ref=f3e450]:
+                - generic [ref=f3e451]: Sep 24, 01:10 AM
+                - strong [ref=f3e452]: "0"
+            - button "cloud-service-integration-with-MCP Sep 24, 01:09 AM 0" [ref=f3e453] [cursor=pointer]:
+              - generic [ref=f3e454]: cloud-service-integration-with-MCP
+              - generic [ref=f3e461]:
+                - generic [ref=f3e462]: Sep 24, 01:09 AM
+                - strong [ref=f3e463]: "0"
+            - button "SAR-Barkleys Sep 23, 11:19 PM 10" [ref=f3e464] [cursor=pointer]:
+              - generic [ref=f3e465]: SAR-Barkleys
+              - generic [ref=f3e472]:
+                - generic [ref=f3e473]: Sep 23, 11:19 PM
+                - strong [ref=f3e474]: "10"
+            - button "Overclocked_EcoFinds Sep 23, 11:17 PM 8" [ref=f3e475] [cursor=pointer]:
+              - generic [ref=f3e476]: Overclocked_EcoFinds
+              - generic [ref=f3e483]:
+                - generic [ref=f3e484]: Sep 23, 11:17 PM
+                - strong [ref=f3e485]: "8"
+            - button "OverClocked_Appointment_app Sep 23, 11:16 PM failed" [ref=f3e486] [cursor=pointer]:
+              - generic [ref=f3e487]: OverClocked_Appointment_app
+              - generic [ref=f3e494]:
+                - generic [ref=f3e495]: Sep 23, 11:16 PM
+                - generic [ref=f3e496]: failed
+            - button "OverClocked_Appointment_app Sep 23, 11:12 PM failed" [ref=f3e498] [cursor=pointer]:
+              - generic [ref=f3e499]: OverClocked_Appointment_app
+              - generic [ref=f3e506]:
+                - generic [ref=f3e507]: Sep 23, 11:12 PM
+                - generic [ref=f3e508]: failed
+            - button "taskforge-decentralized-compute-marketplace Sep 23, 06:04 PM 16" [ref=f3e510] [cursor=pointer]:
+              - generic [ref=f3e511]: taskforge-decentralized-compute-marketplace
+              - generic [ref=f3e518]:
+                - generic [ref=f3e519]: Sep 23, 06:04 PM
+                - strong [ref=f3e520]: "16"
+            - button "bola-vulnerable Sep 23, 02:00 PM 1" [ref=f3e521] [cursor=pointer]:
+              - generic [ref=f3e522]: bola-vulnerable
+              - generic [ref=f3e526]:
+                - generic [ref=f3e527]: Sep 23, 02:00 PM
+                - strong [ref=f3e528]: "1"
+            - button "example Sep 23, 02:00 PM failed" [ref=f3e529] [cursor=pointer]:
+              - generic [ref=f3e530]: example
+              - generic [ref=f3e534]:
+                - generic [ref=f3e535]: Sep 23, 02:00 PM
+                - generic [ref=f3e536]: failed
+            - button "bola-fixed Sep 23, 02:00 PM 0" [ref=f3e538] [cursor=pointer]:
+              - generic [ref=f3e539]: bola-fixed
+              - generic [ref=f3e543]:
+                - generic [ref=f3e544]: Sep 23, 02:00 PM
+                - strong [ref=f3e545]: "0"
+            - button "bola-vulnerable Sep 23, 02:00 PM 1" [ref=f3e546] [cursor=pointer]:
+              - generic [ref=f3e547]: bola-vulnerable
+              - generic [ref=f3e551]:
+                - generic [ref=f3e552]: Sep 23, 02:00 PM
+                - strong [ref=f3e553]: "1"
+            - button "bola-vulnerable Sep 23, 02:00 PM 1" [ref=f3e554] [cursor=pointer]:
+              - generic [ref=f3e555]: bola-vulnerable
+              - generic [ref=f3e559]:
+                - generic [ref=f3e560]: Sep 23, 02:00 PM
+                - strong [ref=f3e561]: "1"
+            - button "bola-vulnerable Sep 23, 02:00 PM 1" [ref=f3e562] [cursor=pointer]:
+              - generic [ref=f3e563]: bola-vulnerable
+              - generic [ref=f3e567]:
+                - generic [ref=f3e568]: Sep 23, 02:00 PM
+                - strong [ref=f3e569]: "1"
+            - button "bola-fixed Sep 23, 02:00 PM 0" [ref=f3e570] [cursor=pointer]:
+              - generic [ref=f3e571]: bola-fixed
+              - generic [ref=f3e575]:
+                - generic [ref=f3e576]: Sep 23, 02:00 PM
+                - strong [ref=f3e577]: "0"
+            - button "taskforge-decentralized-compute-marketplace Sep 23, 10:48 AM 16" [ref=f3e578] [cursor=pointer]:
+              - generic [ref=f3e579]: taskforge-decentralized-compute-marketplace
+              - generic [ref=f3e586]:
+                - generic [ref=f3e587]: Sep 23, 10:48 AM
+                - strong [ref=f3e588]: "16"
+            - button "taskforge-decentralized-compute-marketplace Sep 23, 10:40 AM 16" [ref=f3e589] [cursor=pointer]:
+              - generic [ref=f3e590]: taskforge-decentralized-compute-marketplace
+              - generic [ref=f3e597]:
+                - generic [ref=f3e598]: Sep 23, 10:40 AM
+                - strong [ref=f3e599]: "16"
+            - button "taskforge-decentralized-compute-marketplace Sep 23, 10:39 AM 16" [ref=f3e600] [cursor=pointer]:
+              - generic [ref=f3e601]: taskforge-decentralized-compute-marketplace
+              - generic [ref=f3e608]:
+                - generic [ref=f3e609]: Sep 23, 10:39 AM
+                - strong [ref=f3e610]: "16"
+            - button "bola-vulnerable Sep 22, 10:37 PM 1" [ref=f3e611] [cursor=pointer]:
+              - generic [ref=f3e612]: bola-vulnerable
+              - generic [ref=f3e616]:
+                - generic [ref=f3e617]: Sep 22, 10:37 PM
+                - strong [ref=f3e618]: "1"
+            - button "taskforge-decentralized-compute-marketplace Sep 9, 12:01 PM 16" [ref=f3e619] [cursor=pointer]:
+              - generic [ref=f3e620]: taskforge-decentralized-compute-marketplace
+              - generic [ref=f3e627]:
+                - generic [ref=f3e628]: Sep 9, 12:01 PM
+                - strong [ref=f3e629]: "16"
+            - button "bola-fixed Sep 9, 12:25 AM 0" [ref=f3e630] [cursor=pointer]:
+              - generic [ref=f3e631]: bola-fixed
+              - generic [ref=f3e635]:
+                - generic [ref=f3e636]: Sep 9, 12:25 AM
+                - strong [ref=f3e637]: "0"
+            - button "taskforge-decentralized-compute-marketplace Sep 9, 12:24 AM 16" [ref=f3e638] [cursor=pointer]:
+              - generic [ref=f3e639]: taskforge-decentralized-compute-marketplace
+              - generic [ref=f3e646]:
+                - generic [ref=f3e647]: Sep 9, 12:24 AM
+                - strong [ref=f3e648]: "16"
+            - button "taskforge-decentralized-compute-marketplace Sep 9, 12:24 AM 16" [ref=f3e649] [cursor=pointer]:
+              - generic [ref=f3e650]: taskforge-decentralized-compute-marketplace
+              - generic [ref=f3e657]:
+                - generic [ref=f3e658]: Sep 9, 12:24 AM
+                - strong [ref=f3e659]: "16"
+            - button "taskforge-decentralized-compute-marketplace Sep 8, 03:17 PM 16" [ref=f3e660] [cursor=pointer]:
+              - generic [ref=f3e661]: taskforge-decentralized-compute-marketplace
+              - generic [ref=f3e668]:
+                - generic [ref=f3e669]: Sep 8, 03:17 PM
+                - strong [ref=f3e670]: "16"
+            - button "bola-vulnerable Sep 8, 03:16 PM 1" [ref=f3e671] [cursor=pointer]:
+              - generic [ref=f3e672]: bola-vulnerable
+              - generic [ref=f3e676]:
+                - generic [ref=f3e677]: Sep 8, 03:16 PM
+                - strong [ref=f3e678]: "1"
+            - button "secrets-fixed Sep 8, 03:16 PM 0" [ref=f3e679] [cursor=pointer]:
+              - generic [ref=f3e680]: secrets-fixed
+              - generic [ref=f3e684]:
+                - generic [ref=f3e685]: Sep 8, 03:16 PM
+                - strong [ref=f3e686]: "0"
+            - button "secrets-vulnerable Sep 8, 03:16 PM 1" [ref=f3e687] [cursor=pointer]:
+              - generic [ref=f3e688]: secrets-vulnerable
+              - generic [ref=f3e692]:
+                - generic [ref=f3e693]: Sep 8, 03:16 PM
+                - strong [ref=f3e694]: "1"
+            - button "injection-fixed Sep 8, 03:16 PM 0" [ref=f3e695] [cursor=pointer]:
+              - generic [ref=f3e696]: injection-fixed
+              - generic [ref=f3e700]:
+                - generic [ref=f3e701]: Sep 8, 03:16 PM
+                - strong [ref=f3e702]: "0"
+            - button "injection-vulnerable Sep 8, 03:16 PM 1" [ref=f3e703] [cursor=pointer]:
+              - generic [ref=f3e704]: injection-vulnerable
+              - generic [ref=f3e708]:
+                - generic [ref=f3e709]: Sep 8, 03:16 PM
+                - strong [ref=f3e710]: "1"
+            - button "bola-fixed Sep 8, 03:16 PM 0" [ref=f3e711] [cursor=pointer]:
+              - generic [ref=f3e712]: bola-fixed
+              - generic [ref=f3e716]:
+                - generic [ref=f3e717]: Sep 8, 03:16 PM
+                - strong [ref=f3e718]: "0"
+            - button "bola-vulnerable Sep 8, 03:16 PM 1" [ref=f3e719] [cursor=pointer]:
+              - generic [ref=f3e720]: bola-vulnerable
+              - generic [ref=f3e724]:
+                - generic [ref=f3e725]: Sep 8, 03:16 PM
+                - strong [ref=f3e726]: "1"
+            - button "injection-vulnerable Sep 8, 03:11 PM failed" [ref=f3e727] [cursor=pointer]:
+              - generic [ref=f3e728]: injection-vulnerable
+              - generic [ref=f3e732]:
+                - generic [ref=f3e733]: Sep 8, 03:11 PM
+                - generic [ref=f3e734]: failed
+            - button "bola-vulnerable Sep 8, 03:08 PM 1" [ref=f3e736] [cursor=pointer]:
+              - generic [ref=f3e737]: bola-vulnerable
+              - generic [ref=f3e741]:
+                - generic [ref=f3e742]: Sep 8, 03:08 PM
+                - strong [ref=f3e743]: "1"
+          - button "New analysis" [ref=f3e57] [cursor=pointer]
+        - region "Analysis results" [ref=f3e59]:
+          - generic [ref=f3e60]:
+            - generic [ref=f3e61]:
+              - generic "Test fixture" [ref=f3e744]
+              - generic [ref=f3e747]:
+                - generic [ref=f3e748]:
+                  - text: WorkspaceAnalysis
+                  - code [ref=f3e751]: 2b422e7f
+                - heading "Authorization · vulnerable" [level=2] [ref=f3e752]
+                - generic [ref=f3e753]:
+                  - generic [ref=f3e754]: completed
+                  - generic [ref=f3e756]: fixture-
+                  - generic [ref=f3e761]: Dec 6, 08:12 PM
+                  - generic [ref=f3e762]: 4.3s
+            - generic [ref=f3e67]:
+              - button "Report" [ref=f3e763] [cursor=pointer]
+              - button "JSON" [ref=f3e764] [cursor=pointer]
+          - generic "Choose dashboard lens" [ref=f3e765]:
+            - generic [ref=f3e766]:
+              - generic [ref=f3e767]: View this scan through
+              - strong [ref=f3e768]: Business risk
+            - generic [ref=f3e769]:
+              - button "Business risk" [pressed] [ref=f3e770] [cursor=pointer]
+              - button "Technical evidence" [ref=f3e771] [cursor=pointer]
+          - generic [ref=f3e772]:
+            - generic [ref=f3e773]:
+              - tablist [ref=f3e774]:
+                - tab "Investigation Studio" [ref=f3e775] [cursor=pointer]
+                - tab "Decision briefing" [selected] [ref=f3e776] [cursor=pointer]
+                - tab "Product map" [ref=f3e777] [cursor=pointer]
+              - generic [ref=f3e778]: Source references checked
+            - tabpanel "Decision briefing" [ref=f3e782]:
+              - region "Business risk briefing" [ref=f3e783]:
+                - generic [ref=f3e784]:
+                  - generic [ref=f3e785]:
+                    - generic [ref=f3e786]: Business risk briefing
+                    - heading "Here is what needs a product decision." [level=3] [ref=f3e787]
+                    - paragraph [ref=f3e788]: The system may allow unauthorized viewing of private customer order details by manipulating the order ID in the request URL, bypassing intended access restrictions. This exposes sensitive customer transaction data. Confirmation of the correct access policy and implementation of ownership checks (e.g., row-level security) is required.
+                  - generic [ref=f3e789]:
+                    - generic [ref=f3e790]: Start here
+                    - strong [ref=f3e791]: 1 potential risk need a decision
+                    - button "Review the evidence" [ref=f3e792] [cursor=pointer]
+                - region "Business review steps" [ref=f3e793]:
+                  - article [ref=f3e794]:
+                    - generic [ref=f3e795]: "1"
+                    - generic [ref=f3e796]:
+                      - generic [ref=f3e797]: What we saw
+                      - strong [ref=f3e798]: 1 priority items need review
+                      - paragraph [ref=f3e799]: These are source-backed candidates, not confirmed breaches.
+                  - article [ref=f3e800]:
+                    - generic [ref=f3e801]: "2"
+                    - generic [ref=f3e802]:
+                      - generic [ref=f3e803]: What could be affected
+                      - strong [ref=f3e804]: Order Viewing and API Endpoint Security
+                      - paragraph [ref=f3e805]: Business areas are advisory context used to organize the review.
+                  - article [ref=f3e806]:
+                    - generic [ref=f3e807]: "3"
+                    - generic [ref=f3e808]:
+                      - generic [ref=f3e809]: What to do now
+                      - strong [ref=f3e810]: Decide whether the recorded control is sufficient
+                      - paragraph [ref=f3e811]: Open a scenario, inspect its evidence, then confirm, dismiss, or keep it open.
+                - region "The conversations to have first" [ref=f3e812]:
+                  - generic [ref=f3e813]:
+                    - generic [ref=f3e814]:
+                      - generic [ref=f3e815]: All business areas
+                      - heading "The conversations to have first" [level=4] [ref=f3e816]
+                    - generic [ref=f3e817]: 1 potential review item
+                  - group "Filter scenarios by business area" [ref=f3e818]:
+                    - button "All areas 1" [pressed] [ref=f3e819] [cursor=pointer]:
+                      - text: All areas
+                      - generic [ref=f3e820]: "1"
+                    - button "Order Viewing 1" [ref=f3e821] [cursor=pointer]:
+                      - text: Order Viewing
+                      - generic [ref=f3e822]: "1"
+                    - button "API Endpoint Security 1" [ref=f3e823] [cursor=pointer]:
+                      - text: API Endpoint Security
+                      - generic [ref=f3e824]: "1"
+                    - button "Customer Data Access 1" [ref=f3e825] [cursor=pointer]:
+                      - text: Customer Data Access
+                      - generic [ref=f3e826]: "1"
+                  - article [ref=f3e828]:
+                    - generic [ref=f3e829]: "01"
+                    - generic [ref=f3e830]:
+                      - generic [ref=f3e831]: Potential outcome · Customer-facing operation
+                      - heading "A signed-in user could try a different identifier at GET /api/orders/:id to reach an order record. If ownership or tenant scope is not enforced separately, another customer’s an order record could be viewed or changed." [level=5] [ref=f3e832]
+                      - paragraph [ref=f3e833]:
+                        - strong [ref=f3e834]: "What creates this possibility:"
+                        - text: The lookup for an order record at GET /api/orders/:id accepts an identifier without a proven matching ownership or tenant check.
+                    - generic [ref=f3e835]:
+                      - generic [ref=f3e836]: Priority review
+                      - button "See evidence" [ref=f3e838] [cursor=pointer]
+                - generic [ref=f3e839]:
+                  - generic [ref=f3e840]:
+                    - generic [ref=f3e841]: A simple way to use this view
+                    - heading "Start with the consequence, then verify the proof." [level=4] [ref=f3e842]
+                    - paragraph [ref=f3e843]: Select a conversation above to see its related source path, INVARIANT decision ledger, assumptions, and remediation.
+                  - button "Open the first review" [ref=f3e844] [cursor=pointer]
+  - contentinfo [ref=f3e91]:
+    - generic [ref=f3e92]:
+      - link "invaria" [ref=f3e93] [cursor=pointer]:
+        - /url: /
+      - paragraph [ref=f3e94]: Protect the business logicthat makes your product work.
+      - navigation "Footer navigation" [ref=f3e95]:
+        - link "Product" [ref=f3e96] [cursor=pointer]:
+          - /url: /product
+        - link "INVARIANT" [ref=f3e97] [cursor=pointer]:
+          - /url: /invariant
+        - link "Customers" [ref=f3e98] [cursor=pointer]:
+          - /url: /customers
+        - link "Pricing" [ref=f3e99] [cursor=pointer]:
+          - /url: /pricing
+        - link "Workspace" [ref=f3e100] [cursor=pointer]:
+          - /url: /workspace
+    - generic [ref=f3e101]:
+      - generic [ref=f3e102]: © 2026 Invaria
+      - generic [ref=f3e103]: Built for evidence. Designed for people.
+      - generic [ref=f3e104]: Local-first · Developer preview
+  - alert [ref=f3e105]
+```

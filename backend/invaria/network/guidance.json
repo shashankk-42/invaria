@@ -1,0 +1,20 @@
+[
+  {
+    "rule_id": "NET001",
+    "title": "Cisco IOS SSH configuration guidance",
+    "url": "https://www.cisco.com/c/en/us/support/docs/security-vpn/secure-shell-ssh/4145-ssh.html",
+    "summary": "Cisco SSH guidance recommends SSHv2 and restricting VTY transport to SSH. A saved configuration does not prove that management access is reachable."
+  },
+  {
+    "rule_id": "NET002",
+    "title": "IOS credential storage review",
+    "url": "https://www.cisco.com/c/en/us/support/docs/security-vpn/secure-shell-ssh/4145-ssh.html",
+    "summary": "Review credential storage and access to exported or shared configuration artifacts. This reference does not make a claim about a particular device's operational security."
+  },
+  {
+    "rule_id": "NET003",
+    "title": "SNMP management access review",
+    "url": "https://www.cisco.com/c/en/us/support/docs/ip/simple-network-management-protocol-snmp/7282-12.html",
+    "summary": "SNMP management access should be restricted and secured. A community command is evidence of configuration only, not proof of reachability."
+  }
+]
