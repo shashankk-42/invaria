@@ -116,7 +116,7 @@ export class InvariaStack extends Stack {
       assumedBy: new iam.FederatedPrincipal(oidc.openIdConnectProviderArn, {
         StringEquals: {
           "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
-          "token.actions.githubusercontent.com:sub": "repo:shashankk-42/invaria:environment:invaria-pilot",
+          "token.actions.githubusercontent.com:sub": "repo:shashankk-42@112227783/invaria@1365311002:environment:invaria-pilot",
         },
       }, "sts:AssumeRoleWithWebIdentity"),
     });
